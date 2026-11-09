@@ -255,7 +255,7 @@
 	damage_flags = DAM_LASER
 	damage = 20
 	eyeblur = 2
-	agony = 450
+	agony = 850
 	armor_penetration = ARMOR_LASER_SMALL
 	embed = FALSE
 	penetrating = FALSE
