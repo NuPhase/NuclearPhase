@@ -47,8 +47,8 @@
 /mob/living/carbon/human/shelter_npc
 	var/list/possible_outfits = list(/decl/hierarchy/outfit/job/cargo/cargo_tech)
 
-/mob/living/carbon/human/shelter_npc/Initialize(mapload, species_name, datum/dna/new_dna)
-	. = ..(mapload, SPECIES_HUMAN)
+/mob/living/carbon/human/shelter_npc/setup(species_name, datum/dna/new_dna)
+	. = ..(SPECIES_HUMAN)
 	randomize_gender()
 	var/decl/pronouns/new_pronouns = get_pronouns_by_gender(get_sex())
 	pronouns = new_pronouns
@@ -59,7 +59,7 @@
 	randomize_facial_hair_style()
 	randomize_eye_color()
 	var/decl/cultural_info/culture = get_cultural_value(TAG_CULTURE)
-	SetName(src, culture.get_random_name(gender))
+	SetName(culture.get_random_name(gender))
 	real_name = name
 	var/decl/hierarchy/outfit/corpse_outfit = outfit_by_type(pickweight(possible_outfits))
 	corpse_outfit.equip(src)

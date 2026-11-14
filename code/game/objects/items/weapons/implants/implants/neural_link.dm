@@ -5,9 +5,45 @@
 	var/corruption = 0 //0-100
 	var/serial_number
 
+/obj/item/implant/neural_link/islegal()
+	return TRUE
+
 /obj/item/implant/neural_link/Initialize(ml, material_key)
 	. = ..()
 	serial_number = rand(111111, 999999)
+
+/obj/item/implant/neural_link/disable()
+	. = ..()
+	if(.)
+		STOP_PROCESSING(SSobj, src)
+
+/obj/item/implant/neural_link/restore()
+	. = ..()
+	if(.)
+		START_PROCESSING(SSobj, src)
+
+/obj/item/implant/neural_link/removed()
+	..()
+	STOP_PROCESSING(SSobj, src)
+
+/obj/item/implant/neural_link/Process()
+	if (!implanted) return
+	var/mob/M = imp_in
+
+	if(isnull(M)) // If the mob got gibbed
+		send_lifesign_alert(M)
+	else
+		var/obj/item/organ/internal/brain = GET_INTERNAL_ORGAN(M, BP_BRAIN)
+		if(brain.oxygen_deprivation > 20)
+			send_lifesign_alert(M)
+
+/obj/item/implant/neural_link/proc/send_lifesign_alert(mob/M)
+	STOP_PROCESSING(SSobj, src)
+	var/area/A = get_area(src)
+	if(M)
+		fcontrol.report_lifesign_cessation(M.real_name, A.name)
+	else
+		fcontrol.report_lifesign_cessation("UNKNOWN", A.name)
 
 /obj/item/implant/neural_link/get_data()
 	return {"
@@ -39,6 +75,7 @@
 			to_chat(source, SPAN_ERP("|[bootup_progress]%|"))
 		to_chat(source, SPAN_OCCULT("You feel as if you can access more parts of your brain than before."))
 		source.remove_client_color(/datum/client_color/tritanopia)
+		START_PROCESSING(SSobj, src)
 	return TRUE
 
 /obj/item/implant/neural_link/meltdown()
@@ -53,6 +90,7 @@
 	desc = "Charred circuit in melted plastic case. Wonder what that used to be..."
 	icon_state = "implant_melted"
 	malfunction = MALFUNCTION_PERMANENT
+	STOP_PROCESSING(SSobj, src)
 
 /obj/item/implanter/neural_link
 	name = "neural link implanter"

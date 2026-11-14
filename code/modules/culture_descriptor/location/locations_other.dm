@@ -31,3 +31,4 @@
 	installed_implant.part = head
 	LAZYADD(head.implants, installed_implant)
 	H.StoreMemory("You've had a neural link implant installed.", /decl/memory_options/system)
+	START_PROCESSING(SSobj, installed_implant)

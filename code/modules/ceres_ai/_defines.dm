@@ -50,7 +50,7 @@
 
 	var/list/logs = list()
 
-	var/list/permissions = list()
+	var/list/permissions = list(PERMISSION_OPEN_DOORS, PERMISSION_ANNOUNCE, PERMISSION_CORE_SYSTEMS)
 	var/list/servers = list()
 
 	var/list/worker_drones = list()

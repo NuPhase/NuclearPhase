@@ -28,6 +28,16 @@
 	to_chat(source, SPAN_OCCULT("You feel as if you can access more parts of your brain than before."))
 	return TRUE
 
+/obj/item/implant/neural_control/trigger(emote, mob/source)
+	if(emote == "look")
+		activate()
+
+/obj/item/implant/neural_control/activate()
+	var/mob/living/carbon/human/owner = imp_in
+	for(var/mob/living/carbon/human/H in oview(2, owner))
+		owner.mind_control(H)
+		break
+
 /obj/item/implant/neural_control/meltdown()
 	if(malfunction == MALFUNCTION_PERMANENT) return
 	var/obj/item/organ/external/head/explodey_head = GET_EXTERNAL_ORGAN(imp_in, BP_HEAD)

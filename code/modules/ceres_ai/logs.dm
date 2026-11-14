@@ -154,3 +154,8 @@
 
 /datum/facility_ai/proc/compile_logs()
 	return jointext(logs, "<BR>")
+
+/datum/facility_ai/proc/report_lifesign_cessation(char_name, area_name)
+	make_log("Lifesigns lost: [char_name] in [area_name]", LOG_CLASS_ALERT, CREEPY_FLAG_SAVAGE)
+	if(has_permission(PERMISSION_ANNOUNCE))
+		announcer.Announce("Lifesigns lost: [char_name] in [area_name].", "AI Log", 'sound/voice/combat_drone/blip1.mp3')
