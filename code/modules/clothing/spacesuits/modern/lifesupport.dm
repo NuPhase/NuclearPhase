@@ -115,7 +115,10 @@
 
 	if(abs(owner.temperature - T20C) > 1)
 		power_draw += owner.weight * HEATING_PER_KG
-		Interpolate(owner.temperature, T20C, 0.1)
+		owner.temperature = Interpolate(owner.temperature, T20C, 0.2)
+		var/obj/item/clothing/helmet = owner.wearer.get_equipped_item(slot_head_str)
+		if(helmet)
+			helmet.temperature = Interpolate(helmet.temperature, T20C, 0.2)
 
 	battery.drain_power(0, 0, power_draw)
 

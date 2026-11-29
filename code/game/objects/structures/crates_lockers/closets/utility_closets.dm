@@ -125,8 +125,10 @@
 		/obj/item/storage/med_pouch/radiation = 2,
 		/obj/item/clothing/suit/radiation,
 		/obj/item/clothing/head/radiation,
+		/obj/item/clothing/mask/gas/half,
 		/obj/item/clothing/suit/radiation,
 		/obj/item/clothing/head/radiation,
+		/obj/item/clothing/mask/gas/half,
 		/obj/item/geiger = 2)
 
 /*

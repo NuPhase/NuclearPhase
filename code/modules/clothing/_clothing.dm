@@ -199,6 +199,23 @@
 	if(LAZYLEN(new_overlays))
 		add_overlay(new_overlays)
 
+// If we are covered by another piece of clothing, we're only in contact with it, not the outside air.
+/obj/item/clothing/get_ambient_temperature()
+	if(!ismob(loc))
+		return ..()
+	var/mob/M = loc
+	if(istype(src, /obj/item/clothing/suit) || istype(src, /obj/item/clothing/head))
+		return ..() // nothing above us, process as usual
+	if(istype(src, /obj/item/clothing/ears) || istype(src, /obj/item/clothing/glasses) || istype(src, /obj/item/clothing/mask))
+		var/obj/item/clothing/C = M.get_equipped_item(slot_head_str) // check whether we're covered by a helmet
+		if(istype(C) && (C.body_parts_covered & SLOT_HEAD))
+			return C.temperature // covered
+		return ..() // not covered
+	var/obj/item/clothing/C = M.get_equipped_item(slot_wear_suit_str) // check whether we're covered by a suit
+	if(istype(C) && (C.body_parts_covered & SLOT_BELOWHEAD))
+		return C.temperature // covered
+	return ..() // not covered
+
 /obj/item/clothing/proc/change_smell(smell = SMELL_DEFAULT)
 	smell_state = smell
 
