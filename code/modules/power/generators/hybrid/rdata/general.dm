@@ -23,6 +23,12 @@
 		ui.set_autoupdate(1)
 
 /obj/machinery/reactor_monitor/general/tgui_data(mob/user)
+	var/obj/machinery/reactor_control_node/cnode = reactor_components["control_node"]
+	if(cnode && !cnode.check_controllability())
+		return get_inoperable_data()
+	return get_operable_data()
+
+/obj/machinery/reactor_monitor/general/proc/get_operable_data()
 	var/obj/machinery/power/hybrid_reactor/rcore = reactor_components["core"]
 	var/datum/gas_mixture/core_air = rcore.containment_field
 	var/list/data = list(
@@ -42,6 +48,29 @@
 		"containment_volume" = round(rcore.containment_field.volume / 1000, 0.1),
 		"moderator_position" = rcore.moderator_position,
 		"reflector_position" = rcore.reflector_position
+	)
+	return data
+
+/obj/machinery/reactor_monitor/general/proc/get_inoperable_data() // assume worst possible conditions
+	var/obj/machinery/power/hybrid_reactor/rcore = reactor_components["core"]
+	var/datum/gas_mixture/core_air = rcore.containment_field
+	var/list/data = list(
+		"alarmlist" = assemble_tgui_alarm_list(),
+		"gases" = assemble_tgui_gas_list(core_air),
+		"total_gas" = core_air.total_moles,
+		"power_load" = 999999999,
+		"thermal_load" = 999999999,
+		"thermal_power" = 999999999,
+		"energy_rate" = 1000,
+		"xray_flux" = 1000,
+		"radiation" = 999999999,
+		"chamber_temperature" = 99999999999999.9,
+		"containment_consumption" = 999999999,
+		"containment_temperature" = T100C,
+		"containment_charge" = 0,
+		"containment_volume" = 0,
+		"moderator_position" = 0,
+		"reflector_position" = 0
 	)
 	return data
 

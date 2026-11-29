@@ -22,11 +22,11 @@
 
 	// Meltdown stuff
 	var/meltdown_state = FALSE // On-off, to prevent some actions
-	var/pulled_cells = 0 // How many cells did we pull?
 	var/was_shut_down = FALSE // Did we succesfully pull out all 3 cells?
 	var/shutdown_failure = FALSE
 	var/point_of_no_return = FALSE
 	var/burning = FALSE
+	var/list/smoke_generators = list()
 	var/ann_name
 	var/ann_count = 0
 
@@ -208,7 +208,7 @@
 	if(!superstructure.sound_token)
 		superstructure.startsound()
 
-	if(!meltdown_state && field_battery_charge == 0) // Ran out, MELTDOWN
+	if(!meltdown_state && field_battery_charge == 0 && radiative_heat_loss > 10000000) // Ran out, MELTDOWN
 		meltdown_state = TRUE
 		start_meltdown()
 
@@ -228,7 +228,7 @@
 	if(containment_field.temperature < T100C)
 		radiative_heat_loss = 0
 		return
-	radiative_heat_loss += (((containment_field.get_mass()**2)/containment_field.volume) * sqrt(containment_field.temperature) * RADIATIVE_LOSS_K) * (1.1 - (reflector_position * blanket_integrity))
+	radiative_heat_loss += (((containment_field.get_mass()**2)/containment_field.volume) * sqrt(containment_field.temperature) * RADIATIVE_LOSS_K) * (((1 - reflector_position) * 5) + 0.1) * (2 - blanket_integrity)
 
 /obj/machinery/power/hybrid_reactor/proc/process_fusion(datum/gas_mixture/containment_field)
 	xray_flux = 0
@@ -329,6 +329,25 @@
 /obj/machinery/power/hybrid_reactor/proc/update_fuel_status()
 	if(!containment)
 		return
+	if(meltdown_state) // special check, verify that all three are out
+		var/pulled_count = 0
+		var/list/ids_to_check = list("fuel1", "fuel2", "fuel3")
+		for(var/id_to_check in ids_to_check)
+			var/obj/machinery/reactor_fuelport/fuelport = reactor_components[id_to_check]
+			if(!fuelport.sealed)
+				pulled_count += 1
+		if(pulled_count == 3)
+			stop_meltdown()
+			rcontrol.purge()
+			containment = FALSE
+			var/list/our_mobs = mobs_on_main_map()
+			for(var/mob/living/carbon/human/H in our_mobs)
+				shake_camera(H, 10, 0.2)
+			playsound(src, "explosion", 100, TRUE, 15)
+			spawn(1 SECOND)
+				playsound(src, "explosion", 80, TRUE, 10)
+		return
+
 	var/compromised = FALSE
 	var/list/ids_to_check = list("fuel1", "fuel2", "fuel3")
 	for(var/id_to_check in ids_to_check)
@@ -359,11 +378,14 @@
 		rcontrol.do_message("PURGE ATTEMPT UNSUCCESSFUL", 3)
 
 /obj/machinery/power/hybrid_reactor/proc/process_meltdown()
-	damage_structure(1)
+	damage_structure(0.27)
 	process_meltdown_messages()
 	process_meltdown_visuals()
-	if(!point_of_no_return && field_battery_charge > 1)
+	if(!point_of_no_return && (field_battery_charge > 1 || radiative_heat_loss < 10000000))
 		stop_meltdown()
+	if(!structure_integrity && !shutdown_failure)
+		shutdown_failure = TRUE
+		meltdown_final()
 
 /obj/machinery/power/hybrid_reactor/proc/process_meltdown_visuals()
 	switch(structure_integrity)
@@ -390,6 +412,8 @@
 		if(3)
 			if(structure_integrity < 0.5)
 				rcontrol.do_message("CONTROLS IRRESPONSIVE. PURGE SYSTEM COMPROMISED.", 3)
+				var/obj/machinery/reactor_control_node/cnode = reactor_components["control_node"]
+				cnode.operable = FALSE
 				point_of_no_return = TRUE
 				var/list/ids_to_check = list("fuel1", "fuel2", "fuel3")
 				for(var/id_to_check in ids_to_check)
@@ -407,7 +431,7 @@
 				sleep(30)
 				radio_announce("THIS IS OUR LAST CHANCE TO PREVENT THE UNCONTROLLABLE DETONATION OF THE H.S.S.R.", ann_name)
 				sleep(50)
-				radio_announce("CLIMB UP THE REACTOR UNIT, AND EJECT ALL FUEL CELLS WITHIN 5 SECONDS OF EACH OTHER.", ann_name)
+				radio_announce("CLIMB UP THE REACTOR UNIT, AND EJECT ALL FUEL CELLS WITHIN 10 SECONDS OF EACH OTHER.", ann_name)
 				sleep(30)
 				radio_announce("TO INVOKE A REACTION STALL AND STOP THE THERMAL RUNAWAY. YOU HAVE A MINUTE, GOOD LUCK.", ann_name)
 				for(var/mob/living/carbon/human/H in human_mob_list)
@@ -460,8 +484,9 @@
 	for(var/thing in animate_targets)
 		var/atom/movable/AM = thing
 		var/obj/effect/abstract/particle_holder/our_particle_holder = new(AM.loc, /particles/smoke_continuous/fire/reactor)
-		our_particle_holder.pixel_x = 200
-		our_particle_holder.pixel_y = 120
+		smoke_generators += our_particle_holder
+		//our_particle_holder.pixel_x = 200
+		//our_particle_holder.pixel_y = 120
 		our_particle_holder.alpha = 220
 		var/current_spawn_time = 2 SECOND
 		for(var/i=0, i<20, i++)
@@ -487,6 +512,9 @@
 /obj/machinery/power/hybrid_reactor/proc/stop_burning()
 	set waitfor = FALSE
 	burning = TRUE
+	for(var/obj/effect/abstract/particle_holder/holder in smoke_generators)
+		qdel(holder)
+		smoke_generators -= holder
 	var/list/animate_targets = superstructure.get_above_oo() + superstructure
 	for(var/thing in animate_targets)
 		var/atom/movable/AM = thing
@@ -517,7 +545,7 @@
 	magnet_integrity = Clamp(magnet_integrity - amount * 0.01 * (magnet_integrity + 0.1), 0, 1)
 
 /obj/machinery/power/hybrid_reactor/proc/damage_structure(amount)
-	structure_integrity = Clamp(structure_integrity - amount * 0.01 * (structure_integrity + 0.1), 0, 1)
+	structure_integrity = Clamp(structure_integrity - (amount * 0.01), 0, 1)
 
 /obj/machinery/power/hybrid_reactor/proc/close_blastdoors()
 	return
@@ -547,8 +575,9 @@
 		animate(AM, transform = matrix()*10, time = 490, easing = CIRCULAR_EASING)
 
 /obj/machinery/power/hybrid_reactor/proc/produce_explosion()
+	stop_burning() // remove smoke
 	var/turf/T = superstructure.loc
-	cell_explosion(get_turf(superstructure), 5000, 20)
+	cell_explosion(get_turf(superstructure), 15000, 20)
 	var/list/our_mobs = mobs_on_main_map()
 	for(var/mob/living/carbon/human/H in our_mobs)
 		H.playsound_local(H.loc, 'sound/effects/explosion_huge.ogg', 20, 0)
@@ -571,21 +600,36 @@
 
 /obj/machinery/power/hybrid_reactor/proc/meltdown_final()
 	radio_announce("I believe it's too late... We're all gonna die.", ann_name)
-	addtimer(CALLBACK(src, PROC_REF(stop_alarms)), 3 MINUTES)
-	addtimer(CALLBACK(src, PROC_REF(produce_explosion)), 2 MINUTES)
+	addtimer(CALLBACK(src, PROC_REF(stop_alarms)), 2 MINUTES)
+	var/compromised = FALSE
+	var/list/ids_to_check = list("fuel1", "fuel2", "fuel3")
+	for(var/id_to_check in ids_to_check)
+		var/obj/machinery/reactor_fuelport/fuelport = reactor_components[id_to_check]
+		if(!fuelport.sealed)
+			compromised = TRUE
+	if(compromised)
+		addtimer(CALLBACK(src, PROC_REF(meltdown_final_plasmaball)), 1 MINUTE)
+	else
+		addtimer(CALLBACK(src, PROC_REF(produce_explosion)), 1 MINUTE)
 
 /obj/machinery/power/hybrid_reactor/proc/meltdown_final_plasmaball()
 	set waitfor = 0
+	var/list/our_mobs = mobs_on_main_map()
+	for(var/mob/living/carbon/human/H in our_mobs)
+		H.playsound_local(H.loc, 'sound/effects/explosion_huge.ogg', 20, 0)
+		shake_camera(H, 140, 3)
+	radio_announce("REACTOR CONTAINMENT FAILURE.", rcontrol.name)
+	stop_burning() // remove smoke
 	make_plasmaball()
 	visible_message("<span class=bigdanger>The reactor implodes on itself, creating something that cannot be described with any language!</span>", range = 20)
-	for(var/mob/living/carbon/human/H in human_mob_list)
+	for(var/mob/living/carbon/human/H in our_mobs)
 		H.playsound_local(H, 'sound/music/criticalmass.ogg', 50, 0)
 		to_chat(H, SPAN_ERPBOLD("Here comes true fusion, the kind that destroys whole worlds. Born with technology, the first of its kind."))
 	sleep(49 SECONDS)
-	for(var/mob/living/carbon/human/H in human_mob_list)
+	for(var/mob/living/carbon/human/H in our_mobs)
 		to_chat(H, SPAN_ERPBOLD("Destined to starve and die, far from being controlled nor sustained."))
 	sleep(27 SECONDS)
-	for(var/mob/living/carbon/human/H in human_mob_list)
+	for(var/mob/living/carbon/human/H in our_mobs)
 		to_chat(H, SPAN_ERPBOLD("Everything comes to an end, as with your own existence."))
 	var/list/animate_targets = superstructure.get_above_oo() + superstructure
 	for(var/thing in animate_targets)

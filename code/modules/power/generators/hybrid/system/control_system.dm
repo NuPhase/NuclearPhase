@@ -189,14 +189,14 @@
 	current_switch.state = 0
 	current_switch.icon_state = current_switch.off_icon_state
 
-	spawn(4 SECONDS)
-		containment_shutdown(TRUE)
+	if(!R.meltdown_state)
+		spawn(4 SECONDS)
+			containment_shutdown(TRUE)
+		R.reflector_position = 0
+		R.moderator_position = 0
 
 	mode = REACTOR_CONTROL_MODE_MANUAL
 	scram_control = FALSE
-
-	R.reflector_position = 0
-	R.moderator_position = 0
 
 /datum/reactor_control_system/proc/containment_shutdown(emergency=FALSE)
 	do_message("CONTAINMENT SHUTDOWN", 3)

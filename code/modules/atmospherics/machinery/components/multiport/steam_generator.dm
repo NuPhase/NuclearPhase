@@ -55,7 +55,8 @@
 
 	// Backpressure isn't influencing it atm since we don't simulate hydraulics
 	// TODO: Simulate hydraulics
-	air_contents.merge(water_inlet.remove_ratio(0.1))
+	var/input_moles = (water_inlet.total_moles*0.1) + (water_inlet.net_flow_mass / water_inlet.specific_mass())
+	air_contents.merge(water_inlet.remove(input_moles))
 
 	if(air_contents.pressure > water_outlet.pressure)
 		water_outlet.merge(air_contents.remove_phase(8000, MAT_PHASE_LIQUID))

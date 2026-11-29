@@ -258,6 +258,7 @@
 	var/list/return_list = pump_fluid(src, air1, air2, mass_transfer, flow_capacity, power_rating)
 	power_draw = return_list[1]
 	last_mass_flow = return_list[2]
+	air2.add_thermal_energy(power_draw)
 
 	var/flow_coefficient = last_mass_flow / initial_flow_capacity
 

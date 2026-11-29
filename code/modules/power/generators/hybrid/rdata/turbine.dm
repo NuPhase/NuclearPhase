@@ -77,9 +77,13 @@
 			rcontrol.turbine_trip("OPERATOR REQUEST", 2)
 			return
 		if("turb1adjust")
-			rcontrol.turbine1.feeder_valve_openage = params["entry"] * 0.01
+			if(rcontrol.has_trip("TURBINE #1 TRIP"))
+				return
+			rcontrol.turbine1.feeder_valve_openage = Clamp(params["entry"], 0, 100) * 0.01
 		if("turb2adjust")
-			rcontrol.turbine2.feeder_valve_openage = params["entry"] * 0.01
+			if(rcontrol.has_trip("TURBINE #2 TRIP"))
+				return
+			rcontrol.turbine2.feeder_valve_openage = Clamp(params["entry"], 0, 100) * 0.01
 
 /obj/machinery/reactor_display/group/turbine
 	name = "turbine monitoring displays"

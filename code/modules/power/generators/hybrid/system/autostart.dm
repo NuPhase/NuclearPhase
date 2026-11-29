@@ -13,6 +13,12 @@
 	current_switch.do_action()
 	current_switch = reactor_buttons["F-CP 2V-EX"]
 	current_switch.do_action()
+	current_switch = reactor_buttons["ISO-T-SUPERHEATER-EX"]
+	current_switch.do_action()
+	current_switch = reactor_buttons["ISO-T-EXCHANGER-EX"]
+	current_switch.do_action()
+	current_switch = reactor_buttons["ISO-T-CP-EX"]
+	current_switch.do_action()
 	current_switch = reactor_buttons["perimeter"] //lights
 	current_switch.do_action()
 

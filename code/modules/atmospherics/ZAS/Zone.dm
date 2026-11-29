@@ -236,7 +236,7 @@ Class Procs:
 			if(!spawned_dust)
 				spawned_dust = new(T)
 			var/decl/material/mat = GET_DECL(solid)
-			var/condense_amt = min(air.solids[solid], (air.solids[solid] * 0.01) + 0.0001)
+			var/condense_amt = min(air.solids[solid], (air.solids[solid] * 0.01))
 			if(condense_amt < 1)
 				break
 			air.adjust_gas(solid, -condense_amt)
