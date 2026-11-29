@@ -104,9 +104,11 @@ Abilities:
 	return
 
 /datum/ai/proc/idle()
+	walk_to(body, 0)
 	return
 
 /datum/ai/Destroy()
+	walk_to(body, 0) // halt walking
 	STOP_PROCESSING(SSai, src)
 	if(body.ai == src) body.ai = null
 	body = null

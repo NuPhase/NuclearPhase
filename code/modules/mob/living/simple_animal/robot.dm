@@ -127,6 +127,7 @@
 	if(our_ai)
 		return
 	our_ai = new(src)
+	our_ai.target_list = fcontrol.targets.Copy()
 	anchored = FALSE
 	update_icon()
 	playsound(src, 'sound/effects/alarms/robot_powerup.ogg', 50, 1)
