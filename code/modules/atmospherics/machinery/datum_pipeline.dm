@@ -17,6 +17,11 @@
 	var/list/obj/machinery/atmospherics/pipe/members
 	var/list/obj/machinery/atmospherics/pipe/edges //Used for building networks
 
+	var/list/sound_loops
+	var/list/sounds = list()
+	var/network_id
+	var/sound_file = 'sound/machines/pipeleak.ogg'
+
 	var/datum/pipe_network/network
 	// Leaking nodes
 	var/list/leaks = list()
@@ -25,6 +30,7 @@
 
 /datum/pipeline/New()
 	START_PROCESSING(SSprocessing, src)
+	network_id = "[/obj/machinery/atmospherics/pipe]_[sequential_id(/obj/machinery/atmospherics/pipe)]"
 
 /datum/pipeline/Destroy()
 	STOP_PROCESSING(SSprocessing, src)
@@ -52,6 +58,7 @@
 			if(!member.check_pressure(pressure))
 				members.Remove(member)
 				break //Only delete 1 pipe per process
+	update_sound()
 
 /datum/pipeline/proc/temporarily_store_fluids()
 	//Update individual gas_mixtures by volume ratio
@@ -130,8 +137,60 @@
 
 			possible_expansions -= borderline
 
+	regen_sound_loops()
 	air.volume = volume
 	liquid.maximum_volume = length(members) * REAGENT_UNITS_PER_PIPE
+
+// Regenerate sound emitters
+/datum/pipeline/proc/regen_sound_loops()
+	if(sound_loops)
+		for(var/sound_loop in sound_loops)
+			qdel(sound_loop)
+			sound_loops -= sound_loop
+	else
+		sound_loops = list()
+	for(var/obj/machinery/atmospherics/pipe/member in members)
+		if(member.level == 1)
+			continue
+		var/sound_id = "[/obj/machinery/atmospherics/pipe]_[sequential_id(/obj/machinery/atmospherics/pipe)]"
+		sound_loops += play_looping_sound(member, sound_id, sound_file, 80, 5)
+
+// Check flow conditions and adjust sound type based on it
+/datum/pipeline/proc/update_sound()
+	var/new_sound_file = get_flow_sound()
+	if(sound_file == new_sound_file)
+		return
+	if(sound_file)
+		if(length(sound_loops))
+			for(var/datum/sound_token/sound_loop in sound_loops)
+				sound_loop.sound.file = new_sound_file
+				sound_loop.PrivUpdateListeners()
+		else
+			regen_sound_loops()
+	else
+		for(var/datum/sound_token/sound_loop in sound_loops)
+			qdel(sound_loop)
+			sound_loops -= sound_loop
+
+/datum/pipeline/proc/get_flow_sound()
+	if(network.net_flow_mass < 0.1)
+		return null
+	if(air.gas_moles > air.total_moles*0.5)
+		switch(network.net_flow_mass)
+			if(0.1 to 5)
+				return 'sound/ambience/pipe/gas-slow.ogg'
+			if(5 to 50)
+				return 'sound/ambience/pipe/gas-medium.ogg'
+			if(50 to INFINITY)
+				return 'sound/ambience/pipe/gas-fast.ogg'
+	else
+		switch(network.net_flow_mass)
+			if(0.1 to 50)
+				return 'sound/ambience/pipe/liquid-slow.ogg'
+			if(50 to 500)
+				return 'sound/ambience/pipe/liquid-medium.ogg'
+			if(500 to INFINITY)
+				return 'sound/ambience/pipe/liquid-fast.ogg'
 
 /datum/pipeline/proc/network_expand(datum/pipe_network/new_network, obj/machinery/atmospherics/pipe/reference)
 	if(new_network.line_members.Find(src))
@@ -151,6 +210,7 @@
 		for(var/obj/machinery/atmospherics/result in edge.pipeline_expansion())
 			if(!istype(result,/obj/machinery/atmospherics/pipe))
 				result.network_expand(new_network, edge)
+	regen_sound_loops()
 
 /datum/pipeline/proc/return_network(obj/machinery/atmospherics/reference)
 	if(!network)

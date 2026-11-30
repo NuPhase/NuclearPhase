@@ -117,14 +117,6 @@
 	if(streaming)
 		src.status |= SOUND_STREAM
 
-	if(sound.repeat) // Non-looping sounds may not reserve a sound channel due to the risk of not hearing when someone forgets to stop the token
-		var/channel = get_sound_channel(src) //Attempt to find a channel
-		if(!isnum(channel))
-			CRASH("All available sound channels are in active use.")
-		sound.channel = channel
-	else
-		sound.channel = 0
-
 	listeners = list()
 	listener_status = list()
 
@@ -215,6 +207,15 @@
 	if(listener in listeners)
 		return
 
+	if(!length(listeners)) // our first one
+		if(sound.repeat) // Non-looping sounds may not reserve a sound channel due to the risk of not hearing when someone forgets to stop the token
+			var/channel = get_sound_channel(src) //Attempt to find a channel
+			if(!isnum(channel))
+				CRASH("All available sound channels are in active use.")
+			sound.channel = channel
+		else
+			sound.channel = 0
+
 	listeners += listener
 
 	events_repository.register(/decl/observ/moved, listener, src, /datum/sound_token/proc/PrivUpdateListenerLoc)
@@ -228,6 +229,9 @@
 	events_repository.unregister(/decl/observ/moved, listener, src, /datum/sound_token/proc/PrivUpdateListenerLoc)
 	events_repository.unregister(/decl/observ/destroyed, listener, src, /datum/sound_token/proc/PrivRemoveListener)
 	listeners -= listener
+	if(!length(listeners)) // don't have anyone no more
+		var/decl/sound_player/sound_player = GET_DECL(/decl/sound_player)
+		sound_player.PrivStopSound(src)
 
 /datum/sound_token/proc/PrivUpdateListenerLoc(var/atom/listener, var/update_sound = TRUE)
 	var/turf/source_turf = get_turf(source)
