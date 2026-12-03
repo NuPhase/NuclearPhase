@@ -1074,6 +1074,12 @@
 	name = "Long Overeye"
 	icon_state = "hair_longovereye_slim"
 
+/decl/sprite_accessory/hair/female/yuuna
+	name = "Yuuna"
+	icon_state = "hair_yuuna"
+
+
+
 /decl/sprite_accessory/hair_gradient
 	icon = 'icons/mob/species/human/hair_gradients.dmi'
 

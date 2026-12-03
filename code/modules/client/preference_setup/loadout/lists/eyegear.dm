@@ -1,13 +1,17 @@
 /decl/loadout_category/eyes
 	name = "Eyewear"
-	
+
 /decl/loadout_option/eyes
 	category = /decl/loadout_category/eyes
 	slot = slot_glasses_str
 
 /decl/loadout_option/eyes/eyepatch
-	name = "eyepatch"
+	name = "black eyepatch"
 	path = /obj/item/clothing/glasses/eyepatch
+
+/decl/loadout_option/eyes/eyepatch_white
+	name = "white eyepatch"
+	path = /obj/item/clothing/glasses/eyepatch/white
 
 /decl/loadout_option/eyes/glasses
 	name = "glasses selection"

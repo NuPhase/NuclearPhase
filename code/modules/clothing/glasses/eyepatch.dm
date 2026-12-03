@@ -5,6 +5,11 @@
 	icon = 'icons/clothing/eyes/eyepatch.dmi'
 	var/flipped_icon = 'icons/clothing/eyes/eyepatch_right.dmi'
 
+/obj/item/clothing/glasses/eyepatch/white
+	name = "white eyepatch"
+	icon = 'icons/clothing/eyes/eyepatch_white.dmi'
+	flipped_icon = 'icons/clothing/eyes/eyepatch_white_right.dmi'
+
 /obj/item/clothing/glasses/eyepatch/verb/flip_patch()
 	set name = "Flip Patch"
 	set category = "Object"
@@ -47,7 +52,7 @@
 /obj/item/clothing/glasses/eyepatch/hud/dropped(mob/user)
 	. = ..()
 	update_icon()
-	
+
 /obj/item/clothing/glasses/eyepatch/hud/on_update_icon()
 	. = ..()
 	if(active && check_state_in_icon("[icon_state]-eye", icon))
