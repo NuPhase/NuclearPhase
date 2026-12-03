@@ -71,6 +71,10 @@
 /obj/machinery/multitile/backup_generator/Initialize()
 	. = ..()
 	sound_id = "[type]_[sequential_id(/obj/machinery/multitile/backup_generator)]"
+	var/datum/gas_mixture/fuel = port_gases["Fuel"]
+	var/datum/gas_mixture/oxidizer = port_gases["Oxidizer"]
+	fuel.adjust_gas(/decl/material/liquid/methanol, 10000)
+	oxidizer.adjust_gas_temp(/decl/material/gas/oxygen, 100000, 60)
 
 /obj/machinery/multitile/backup_generator/Process()
 	last_load = 0

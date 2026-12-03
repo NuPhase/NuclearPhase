@@ -22,7 +22,6 @@
 
 	var/flow_capacity = 30 //kg/s
 	var/initial_flow_capacity = 0
-	var/last_mass_flow = 0
 	var/mode = REACTOR_PUMP_MODE_OFF
 	var/rpm = 0
 	var/target_rpm = 0

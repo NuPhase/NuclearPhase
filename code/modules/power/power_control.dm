@@ -12,6 +12,7 @@
 	// ID = reference
 	var/list/feeder_transformers = list() // GEN to BUS | TURBINE to BUS
 	var/list/sector_transformers = list() // BUS to SEC A/B/C/D/E
+	var/list/our_transformers = list() // All transformers we control.
 	var/list/all_transformers = list() // All switchable transformers. Not associative.
 
 	var/list/sector_ids = list("A", "B", "C", "D")
@@ -33,14 +34,17 @@
 	var/list/sector_transformers_ids = list()
 	for(var/sector_id in sector_ids)
 		sector_transformers_ids += "BUS to SEC [sector_id]"
+	sector_transformers += "BUS to SEC D HV"
 
 	// Find the required transformers and toss them into their respective lists
 	for(var/obj/machinery/power/generator/transformer/switchable/our_trans in all_transformers)
 		if(our_trans.uid in list("GEN to BUS", "TURBINE to BUS"))
 			feeder_transformers[our_trans.uid] = our_trans
+			our_transformers[our_trans.uid] = our_trans
 			continue
 		if(our_trans.uid in sector_transformers_ids)
 			sector_transformers[our_trans.uid] = our_trans
+			our_transformers[our_trans.uid] = our_trans
 
 // Makes a log on the console. If critical, sends a message on the tech radio frequency.
 /datum/power_control_system/proc/make_report(message, is_critical)
@@ -53,16 +57,18 @@
 
 /datum/power_control_system/proc/enable_noncritical_transformers()
 	var/list/sector_transformers_ids = list()
-	for(var/sector_id in list("A", "D"))
+	for(var/sector_id in list("A", "B", "D"))
 		sector_transformers_ids += "BUS to SEC [sector_id]"
+	sector_transformers += "BUS to SEC D HV"
 	for(var/sector_id in sector_transformers_ids)
 		var/obj/machinery/power/generator/transformer/switchable/our_trans = sector_transformers[sector_id]
 		our_trans.switch_on()
 
 /datum/power_control_system/proc/disable_noncritical_transformers()
 	var/list/sector_transformers_ids = list()
-	for(var/sector_id in list("A", "D"))
+	for(var/sector_id in list("A", "B", "D"))
 		sector_transformers_ids += "BUS to SEC [sector_id]"
+	sector_transformers += "BUS to SEC D HV"
 	for(var/sector_id in sector_transformers_ids)
 		var/obj/machinery/power/generator/transformer/switchable/our_trans = sector_transformers[sector_id]
 		our_trans.switch_off()
@@ -74,10 +80,10 @@
 	make_report("Mode switched to [new_mode]")
 	fcontrol.make_log("Power control reports mode switch to: [new_mode].", LOG_CLASS_SYSTEM)
 	if(new_mode == MODE_OFFLINE)
-		for(var/obj/machinery/power/generator/transformer/switchable/our_trans in all_transformers)
+		for(var/obj/machinery/power/generator/transformer/switchable/our_trans in our_transformers)
 			our_trans.busy = FALSE
 	else
-		for(var/obj/machinery/power/generator/transformer/switchable/our_trans in all_transformers)
+		for(var/obj/machinery/power/generator/transformer/switchable/our_trans in our_transformers)
 			our_trans.busy = TRUE
 	switch(new_mode)
 		if(MODE_NOMINAL)

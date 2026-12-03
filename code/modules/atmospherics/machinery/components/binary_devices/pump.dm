@@ -30,6 +30,7 @@ Thus, the two variables affect pump operation are set in New():
 	identifier = "AGP"
 
 	var/max_pressure_setting = MAX_PUMP_PRESSURE
+	var/last_mass_flow = 0
 
 	connect_types = CONNECT_TYPE_REGULAR|CONNECT_TYPE_FUEL|CONNECT_TYPE_WATER
 	build_icon_state = "pump"
@@ -83,6 +84,7 @@ Thus, the two variables affect pump operation are set in New():
 /obj/machinery/atmospherics/binary/pump/Process()
 	last_power_draw = 0
 	last_flow_rate = 0
+	last_mass_flow = 0
 
 	if((stat & (NOPOWER|BROKEN)) || !use_power)
 		return
@@ -95,6 +97,7 @@ Thus, the two variables affect pump operation are set in New():
 		var/datum/pipe_network/output = network_in_dir(dir)
 		var/transfer_moles = calculate_transfer_moles(air1, air2, pressure_delta, output?.volume)
 		power_draw = pump_gas(src, air1, air2, transfer_moles, power_rating)
+		last_mass_flow = transfer_moles * air1.specific_mass()
 
 		if(transfer_moles > 0)
 			update_networks()

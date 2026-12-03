@@ -7,8 +7,8 @@
 	)
 
 /obj/item/stock_parts/circuitboard/binary_atmos/cryocooler
-	name = "circuitboard (cryocooler)"
-	build_path = /obj/machinery/atmospherics/binary/cryocooler
+	name = "circuitboard (vapor-compression refrigerator)"
+	build_path = /obj/machinery/multitile/refrigerator
 	req_components = list(
 							/obj/item/stack/cable_coil = 20,
 							/obj/item/stock_parts/motor = 3)

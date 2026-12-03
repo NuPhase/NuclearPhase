@@ -45,8 +45,9 @@
 
 	var/pcd_connected = FALSE
 
+	var/computing = FALSE
 	var/computational_power = 0
-	var/computation_selected // a decl or null
+	var/computation_selected = /decl/computation_type/simulation
 
 	var/list/logs = list()
 
@@ -67,7 +68,8 @@
 /datum/facility_ai/Process()
 	if(prob(0.33))
 		make_random_log() // flavor
-	if(computation_selected)
+	if(computing && computation_selected)
+		check_all_servers()
 		var/decl/computation_type/compute = GET_DECL(computation_selected)
 		compute.handle_compute(computational_power)
 
