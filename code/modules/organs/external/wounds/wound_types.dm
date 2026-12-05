@@ -246,7 +246,7 @@
 
 	bleed_threshold = 20
 	max_bleeding_stage = 3 //only large bruise and above can bleed.
-	germ_attaining_speed = 0.5
+	germ_attaining_speed = 0
 	autoheal_cutoff = 30
 	damage_type = BRUISE
 	wound_type = WOUND_TYPE_BANDAGEABLE

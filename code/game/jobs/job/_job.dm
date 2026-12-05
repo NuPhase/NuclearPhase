@@ -102,7 +102,7 @@
 	if(!QDELETED(H))
 		var/obj/item/card/id/id = H.GetIdCard()
 		if(id)
-			id.rank = title
+			id.rank = alt_title
 			id.assignment = id.rank
 			id.access |= get_access()
 			if(!id.detail_color)
