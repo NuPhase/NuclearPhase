@@ -108,8 +108,9 @@
 					status_warning_cooldown = FALSE
 		if(oxygen_tank)
 			var/pressure_delta = target_pressure - owner.internal_atmosphere.return_pressure()
-			var/transfer_moles = calculate_transfer_moles(oxygen_tank.air_contents, owner.internal_atmosphere, pressure_delta)
-			power_draw += pump_gas(src, oxygen_tank.air_contents, owner.internal_atmosphere, transfer_moles)
+			if(pressure_delta > 0)
+				var/transfer_moles = calculate_transfer_moles(oxygen_tank.air_contents, owner.internal_atmosphere, pressure_delta)
+				power_draw += pump_gas(src, oxygen_tank.air_contents, owner.internal_atmosphere, transfer_moles)
 
 	power_draw += owner.weight * KWH_PER_KG_WEIGHT
 
@@ -211,6 +212,8 @@
 		return
 
 	var/new_targ_pressure = input(usr, "Set the target pressure for \the [src].", "Pressurization target setting", target_pressure) as null|num
+	if(!new_targ_pressure)
+		return
 	target_pressure = Clamp(new_targ_pressure, 0, 15000)
 	to_chat(usr, "<span class='notice'>You've set the target pressure to [target_pressure]kPa.</span>")
 	user.playsound_local(user, 'sound/effects/fastbeep.ogg', 50, 0)
