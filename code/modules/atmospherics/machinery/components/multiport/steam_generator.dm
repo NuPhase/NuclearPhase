@@ -37,7 +37,7 @@
 
 	air_contents = new(300000)
 	air_contents.adjust_gas(/decl/material/gas/nitrogen, 10)
-	air_contents.adjust_gas(/decl/material/liquid/water, (300000 * 0.6) / 0.018)
+	air_contents.adjust_gas(/decl/material/liquid/water, (300000 * 0.55) / 0.018)
 	air_contents.temperature = 400
 	air_contents.update_values()
 	reactor_components["steam_generator"] = src
@@ -55,8 +55,9 @@
 
 	// Backpressure isn't influencing it atm since we don't simulate hydraulics
 	// TODO: Simulate hydraulics
-	var/input_moles = (water_inlet.total_moles*0.1) + (water_inlet.net_flow_mass / water_inlet.specific_mass())
-	air_contents.merge(water_inlet.remove(input_moles))
+	if(water_inlet.total_moles)
+		var/input_moles = (water_inlet.total_moles*0.1) + (water_inlet.net_flow_mass / water_inlet.specific_mass())
+		air_contents.merge(water_inlet.remove(input_moles))
 
 	if(air_contents.pressure > water_outlet.pressure)
 		water_outlet.merge(air_contents.remove_phase(8000, MAT_PHASE_LIQUID))

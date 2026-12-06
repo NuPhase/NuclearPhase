@@ -6,7 +6,7 @@
 #define STATUS_MESSAGE_COOLDOWN 100
 #define KWH_PER_KG_WEIGHT 1.2
 
-#define HEATING_PER_KG 5.5
+#define HEATING_PER_KG 25.5
 
 /obj/item/storage/backpack/lifesupportpack
 	name = "life support unit"

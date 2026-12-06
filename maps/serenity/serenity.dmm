@@ -8370,6 +8370,19 @@
 	},
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/engineering/pumps_b)
+"efP" = (
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	map_on = 1;
+	flow_capacity = 8000;
+	uid = "A-CIRC 5"
+	},
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/serenity/shelter/engineering/atmos/cryogenic)
 "ega" = (
 /obj/machinery/atmospherics/pipe/zpipe/down/scrubbers{
 	dir = 8
@@ -8896,6 +8909,19 @@
 /obj/structure/flora/bush/sparsegrass,
 /turf/simulated/floor/grass,
 /area/serenity/shelter/labs/biodome)
+"esX" = (
+/obj/effect/floor_decal/corner/white/border{
+	color = "#2A91C9";
+	dir = 4
+	},
+/obj/machinery/reactor_display/group/pumps{
+	pixel_x = 22;
+	title = "Feedwater Pumps";
+	pump_id_list = list("T-CP 1", "T-CP 2", "T-FEEDWATER CP-MAKEUP");
+	dir = 8
+	},
+/turf/simulated/floor/concrete/light_gray,
+/area/serenity/shelter/engineering/pumps_a)
 "etj" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
@@ -13231,10 +13257,12 @@
 /obj/effect/floor_decal/corner/yellow/border{
 	dir = 8
 	},
-/obj/item/scanner/gas,
-/obj/item/scanner/gas,
-/obj/item/scanner/gas,
-/obj/item/scanner/gas,
+/obj/machinery/reactor_display/group/pumps{
+	pixel_x = -5;
+	title = "Coolant Circulation Pumps";
+	pump_id_list = list("A-CIRC 1", "A-CIRC 2", "A-CIRC 3", "A-CIRC 4", "A-CIRC 5");
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/atmos)
 "gAa" = (
@@ -13517,6 +13545,7 @@
 /obj/item/clothing/head/earmuffs,
 /obj/item/clothing/head/earmuffs,
 /obj/item/clothing/head/earmuffs,
+/obj/item/scanner/gas,
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/atmos)
 "gGv" = (
@@ -18932,7 +18961,8 @@
 "jiD" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/machinery/atmospherics/binary/pump/adv/large/on{
-	dir = 4
+	dir = 4;
+	uid = "Switchgear-Circ Inlet"
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical/aux)
@@ -21251,6 +21281,19 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos)
+"kvQ" = (
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	map_on = 1;
+	flow_capacity = 8000;
+	uid = "A-CIRC 1"
+	},
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/serenity/shelter/engineering/atmos/cryogenic)
 "kwb" = (
 /obj/structure/wall_frame/standard,
 /obj/structure/window/reinforced/full,
@@ -22250,7 +22293,8 @@
 	pixel_x = -32;
 	pixel_y = -32;
 	map_on = 1;
-	flow_capacity = 8000
+	flow_capacity = 8000;
+	uid = "A-CIRC 4"
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/engineering/atmos/cryogenic)
@@ -22508,6 +22552,12 @@
 /obj/effect/floor_decal/corner/white/border{
 	color = "#C9612A";
 	dir = 2
+	},
+/obj/machinery/reactor_display/group/pumps{
+	pixel_y = -22;
+	title = "Metal Circulation Pumps";
+	pump_id_list = list("F-CP 1", "F-CP 2");
+	dir = 1
 	},
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/engineering/pumps_b)
@@ -23517,6 +23567,19 @@
 /obj/effect/catwalk_plated/white,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/atmos/climatecontrol)
+"lJL" = (
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	map_on = 1;
+	flow_capacity = 8000;
+	uid = "A-CIRC 3"
+	},
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/serenity/shelter/engineering/atmos/cryogenic)
 "lKq" = (
 /obj/machinery/door/blast/regular/radlock,
 /obj/machinery/atmospherics/pipe/simple/hidden/red,
@@ -24605,7 +24668,8 @@
 /area/serenity/shelter/medbay/floor2/ward)
 "mla" = (
 /obj/machinery/atmospherics/binary/pump/adv/on{
-	dir = 4
+	dir = 4;
+	max_pressure = 1000
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical/generator_bay)
@@ -26175,7 +26239,9 @@
 	},
 /obj/machinery/reactor_display/group/pumps{
 	pixel_x = -6;
-	pixel_y = 6
+	pixel_y = 6;
+	title = "Feedwater Pumps";
+	pump_id_list = list("T-CP 1", "T-CP 2", "T-FEEDWATER CP-MAKEUP")
 	},
 /obj/machinery/reactor_button/rswitch/valve/pump4v1{
 	layer = 3.062;
@@ -29540,6 +29606,16 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/serenity/shelter/habitationdeck/kitchen)
+"oBh" = (
+/obj/structure/table/steel_reinforced,
+/obj/effect/floor_decal/corner/yellow/half,
+/obj/machinery/reactor_display/group/pumps{
+	title = "Equipment Cooling Pumps";
+	pump_id_list = list("Switchgear-Circ Inlet", "Switchgear-Circ Outlet");
+	pixel_y = 4
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/engineering/electrical)
 "oBq" = (
 /obj/structure/railing/mapped{
 	dir = 4
@@ -30794,7 +30870,8 @@
 /area/serenity/shelter/engineering/reactor_operations/office/changing_room)
 "pku" = (
 /obj/machinery/atmospherics/binary/pump/adv/medium/on{
-	dir = 8
+	dir = 8;
+	uid = "Switchgear-Circ Outlet"
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/textured/monotile,
@@ -45383,6 +45460,19 @@
 	},
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/engineering/atmos)
+"vZG" = (
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	map_on = 1;
+	flow_capacity = 8000;
+	uid = "A-CIRC 2"
+	},
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/serenity/shelter/engineering/atmos/cryogenic)
 "vZH" = (
 /obj/structure/table/woodentable/walnut,
 /obj/effect/decal/cleanable/dirt,
@@ -49428,7 +49518,9 @@
 	},
 /obj/machinery/reactor_display/group/pumps{
 	pixel_x = 1;
-	pixel_y = 6
+	pixel_y = 6;
+	title = "Metal Circulation Pumps";
+	pump_id_list = list("F-CP 1", "F-CP 2")
 	},
 /obj/machinery/reactor_button/pump/fcp1{
 	layer = 3.061;
@@ -290416,13 +290508,13 @@ jKZ
 jKZ
 kJN
 pXA
-myZ
+esX
 nRE
 kJN
 lAe
 qgs
 myZ
-myZ
+esX
 myZ
 rSv
 mby
@@ -360827,7 +360919,7 @@ shc
 qTR
 qTR
 onY
-wFN
+oBh
 wqC
 wqC
 bov
@@ -397550,19 +397642,19 @@ eMu
 ikJ
 hdO
 dwb
-kXi
+kvQ
+dwb
+dwb
+vZG
+dwb
+dwb
+lJL
 dwb
 dwb
 kXi
 dwb
 dwb
-kXi
-dwb
-dwb
-kXi
-dwb
-dwb
-kXi
+efP
 cwu
 iSp
 hdO

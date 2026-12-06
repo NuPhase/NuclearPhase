@@ -337,6 +337,7 @@
 			if(!fuelport.sealed)
 				pulled_count += 1
 		if(pulled_count == 3)
+			point_of_no_return = FALSE
 			stop_meltdown()
 			rcontrol.purge()
 			containment = FALSE
@@ -511,7 +512,7 @@
 
 /obj/machinery/power/hybrid_reactor/proc/stop_burning()
 	set waitfor = FALSE
-	burning = TRUE
+	burning = FALSE
 	for(var/obj/effect/abstract/particle_holder/holder in smoke_generators)
 		qdel(holder)
 		smoke_generators -= holder
@@ -520,7 +521,7 @@
 		var/atom/movable/AM = thing
 		AM.set_light(4, 1, "#fcac77")
 		animate(AM, color = null, time = 20 SECONDS, easing = CUBIC_EASING|EASE_IN)
-		AM.animate_filter("glow", list(color = null, time = 20 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL))
+		AM.animate_filter("glow", list(color = null, time = 10 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL))
 
 /obj/machinery/power/hybrid_reactor/proc/damage_blanket(amount)
 	blanket_integrity = Clamp(blanket_integrity - amount * 0.01 * (blanket_integrity + 0.1), 0, 1)

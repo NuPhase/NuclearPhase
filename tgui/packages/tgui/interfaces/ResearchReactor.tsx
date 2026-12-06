@@ -1,5 +1,3 @@
-import { sortBy } from 'es-toolkit';
-import { useState } from 'react';
 import { toFixed } from 'tgui-core/math';
 import { formatSiUnit } from "tgui-core/format";
 import {

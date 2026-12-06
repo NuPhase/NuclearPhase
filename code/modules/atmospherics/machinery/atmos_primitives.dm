@@ -68,9 +68,10 @@
 	return power_draw
 
 // Returns a list(power_draw, mass_flow)
-/proc/pump_fluid(var/obj/machinery/M, var/datum/gas_mixture/source, var/datum/gas_mixture/sink, var/transfer_mass = 0, var/kgs_rating = 0, var/npower_rating = 0, var/efficiency = 0.79)
+/proc/pump_fluid(var/obj/machinery/M, var/datum/gas_mixture/source, var/datum/gas_mixture/node/sink, var/transfer_mass = 0, var/kgs_rating = 0, var/npower_rating = 0, var/efficiency = 0.79, var/max_pressure = 15000)
 	var/source_mass = source.get_mass()
-	if(source_mass < MINIMUM_MOLES_TO_PUMP) //if we cant transfer enough fluid just stop to avoid further processing
+	if(source_mass < MINIMUM_MOLES_TO_PUMP || (sink.pressure - source.pressure) > max_pressure) //if we cant transfer enough fluid just stop to avoid further processing
+		sink.forced_moles = 0
 		return list(0, 0)
 
 	if(isnull(transfer_mass))
@@ -78,6 +79,7 @@
 	var/source_density = source.get_density()
 	var/source_specific_mass = source.specific_mass()
 	if(!source_density || !source_specific_mass)
+		sink.forced_moles = 0
 		return list(0, 0)
 
 	var/head = max(1, sink.pressure / source.pressure)
@@ -85,14 +87,18 @@
 
 	transfer_mass = min(npower_rating/power_per_kg, transfer_mass, kgs_rating, (sink.available_volume - (sink.volume*0.001)) * 0.001 * source_density)
 	if(!transfer_mass)
+		sink.forced_moles = 0
 		return list(0, 0)
 
-	var/datum/gas_mixture/removed = source.remove(transfer_mass / source_specific_mass, FALSE)
+	var/transfer_moles = transfer_mass / source_specific_mass
+	var/datum/gas_mixture/removed = source.remove(transfer_moles, FALSE)
 	if (!removed) //Just in case
+		sink.forced_moles = 0
 		return list(0, 0)
 
 	var/power_draw = transfer_mass * power_per_kg
 
+	sink.forced_moles = transfer_moles
 	sink.merge(removed)
 
 	return list(power_draw, transfer_mass)

@@ -70,7 +70,7 @@
 		air_contents.exchange_heat(coolant_pass)
 		coolant_outlet.merge(coolant_pass)
 
-	air_contents.pressure = 40 + (noncondensible_moles * R_IDEAL_GAS_EQUATION * air_contents.temperature / air_contents.available_volume)
+	air_contents.pressure = 45 + (noncondensible_moles * R_IDEAL_GAS_EQUATION * air_contents.temperature / air_contents.available_volume)
 	if(air_contents.temperature > 300)
 		air_contents.pressure += (((air_contents.temperature - 300) / 150)**2) * ONE_ATMOSPHERE
 

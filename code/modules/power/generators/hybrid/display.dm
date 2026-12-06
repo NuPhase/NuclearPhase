@@ -19,8 +19,6 @@
 /obj/machinery/reactor_display/proc/get_display_data()
 	if(!powered())
 		return "<span class='warning'>The [name] is blank.</span>"
-	if(emagged)
-		return "<span class='warning'>The [name] reads: 'NIGGER ALARM'.</span>"
 
 /obj/machinery/reactor_display/examine(mob/user)
 	. = ..()
@@ -70,8 +68,6 @@
 /obj/machinery/reactor_monitor/proc/get_display_data()
 	if(!powered())
 		return "<span class='warning'>The [name] is blank.</span>"
-	if(emagged)
-		return "<span class='warning'>The [name] reads: 'NIGGER ALARM'.</span>"
 
 /obj/machinery/reactor_monitor/examine(mob/user)
 	. = ..()

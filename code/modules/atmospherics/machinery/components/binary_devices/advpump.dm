@@ -254,7 +254,7 @@
 			molar_mass = 0.06
 		air1.suction_moles = deficit / molar_mass
 
-	var/list/return_list = pump_fluid(src, air1, air2, mass_transfer, flow_capacity, power_rating)
+	var/list/return_list = pump_fluid(src, air1, air2, mass_transfer, flow_capacity, power_rating, max_pressure = max_pressure)
 	power_draw = return_list[1]
 	last_mass_flow = return_list[2]
 	air2.add_thermal_energy(power_draw)
