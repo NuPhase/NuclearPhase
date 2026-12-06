@@ -11,8 +11,6 @@
 	var/common_stylesheet = 'html/browser/common.css'
 	var/list/stylesheets = list()
 	var/list/scripts = list()
-	var/head_elements
-	var/body_elements
 	var/head_content = ""
 	var/content = ""
 	var/title_buttons = ""
@@ -49,7 +47,7 @@
 		add_stylesheet("common", common_stylesheet)
 
 /datum/browser/proc/set_title(ntitle)
-	title = replacetext(replacetext(ntitle,"\proper ",""),"\improper ","")
+	title = sanitize(ntitle)
 
 /datum/browser/proc/add_head_content(nhead_content)
 	head_content = nhead_content
@@ -68,9 +66,6 @@
 
 /datum/browser/proc/set_content(ncontent)
 	content = ncontent
-
-/datum/browser/proc/add_content(ncontent)
-	content += ncontent
 
 /datum/browser/proc/get_header()
 	var/key
@@ -155,7 +150,7 @@
 		return
 
 	var/param = ref ? "\ref[ref]" : "null"
-	addtimer(CALLBACK(user, /mob/proc/post_onclose, windowid, param), 2)
+	addtimer(CALLBACK(user, TYPE_PROC_REF(/mob, post_onclose), windowid, param), 2)
 
 /mob/proc/post_onclose(windowid, param)
 	if(client)
