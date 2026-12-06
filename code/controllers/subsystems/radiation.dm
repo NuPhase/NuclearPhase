@@ -1,6 +1,6 @@
 SUBSYSTEM_DEF(radiation)
 	name = "Radiation"
-	wait = 2 SECONDS
+	wait = 4 SECONDS
 	priority = SS_PRIORITY_RADIATION
 	flags = SS_NO_INIT
 
