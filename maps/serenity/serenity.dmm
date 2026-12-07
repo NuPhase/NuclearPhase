@@ -2060,19 +2060,18 @@
 /turf/simulated/wall/concrete/nano,
 /area/serenity)
 "bbb" = (
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line";
-	dir = 4
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	map_on = 1;
+	flow_capacity = 8000;
+	uid = "A-CIRC 4"
 	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 6
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/obj/structure/railing/mapped,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/serenity/shelter/engineering/atmos/cryogenic)
 "bbc" = (
 /obj/structure/railing/mapped,
 /obj/effect/floor_decal/corner/yellow/line,
@@ -2368,12 +2367,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/surgery_prep)
-"bje" = (
-/obj/machinery/atmospherics/pipe/simple/visible/cyan{
-	dir = 6
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "bji" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-8"
@@ -3587,12 +3580,6 @@
 	},
 /turf/simulated/open,
 /area/serenity/shelter/mining/staircase)
-"bPR" = (
-/obj/machinery/atmospherics/pipe/simple/visible/cyan{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "bPS" = (
 /obj/machinery/light/ceiling,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -6040,11 +6027,18 @@
 /turf/simulated/floor/carpet/green,
 /area/serenity/shelter/habitationdeck/crew)
 "cZs" = (
-/obj/machinery/atmospherics/pipe/simple/visible/cyan{
-	dir = 5
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	map_on = 1;
+	flow_capacity = 8000;
+	uid = "A-CIRC 3"
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/serenity/shelter/engineering/atmos/cryogenic)
 "cZI" = (
 /obj/structure/railing/mapped,
 /obj/structure/railing/mapped{
@@ -6145,16 +6139,6 @@
 "dee" = (
 /turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/engineering/reactor)
-"deo" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line";
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "det" = (
 /obj/effect/floor_decal/corner/white/line{
 	dir = 8;
@@ -7823,12 +7807,6 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/engineering/pumps_a)
-"dRX" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 5
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "dSd" = (
 /obj/structure/cable/heavy{
 	icon_state = "1-2"
@@ -8001,15 +7979,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/entrance_zone/offices)
-"dWE" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/visible/cyan{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "dWO" = (
 /obj/structure/cable/heavy{
 	icon_state = "4-8"
@@ -8370,19 +8339,6 @@
 	},
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/engineering/pumps_b)
-"efP" = (
-/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
-	dir = 4;
-	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
-	layer = 3.01;
-	pixel_x = -32;
-	pixel_y = -32;
-	map_on = 1;
-	flow_capacity = 8000;
-	uid = "A-CIRC 5"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/serenity/shelter/engineering/atmos/cryogenic)
 "ega" = (
 /obj/machinery/atmospherics/pipe/zpipe/down/scrubbers{
 	dir = 8
@@ -8909,19 +8865,6 @@
 /obj/structure/flora/bush/sparsegrass,
 /turf/simulated/floor/grass,
 /area/serenity/shelter/labs/biodome)
-"esX" = (
-/obj/effect/floor_decal/corner/white/border{
-	color = "#2A91C9";
-	dir = 4
-	},
-/obj/machinery/reactor_display/group/pumps{
-	pixel_x = 22;
-	title = "Feedwater Pumps";
-	pump_id_list = list("T-CP 1", "T-CP 2", "T-FEEDWATER CP-MAKEUP");
-	dir = 8
-	},
-/turf/simulated/floor/concrete/light_gray,
-/area/serenity/shelter/engineering/pumps_a)
 "etj" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
@@ -9299,12 +9242,6 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/messhall)
-"eCz" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/cyan{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "eCJ" = (
 /obj/effect/floor_decal/carpet/blue{
 	dir = 4
@@ -9891,12 +9828,6 @@
 "eRy" = (
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/biolab_annex)
-"eRO" = (
-/obj/machinery/atmospherics/pipe/simple/visible/violet{
-	dir = 10
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "eSn" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/yellow,
 /obj/structure/catwalk,
@@ -11032,19 +10963,18 @@
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/engineering/reactor_operations/cavern)
 "fua" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 10
+/obj/effect/floor_decal/corner/white/border{
+	color = "#2A91C9";
+	dir = 4
 	},
-/obj/structure/railing/mapped{
+/obj/machinery/reactor_display/group/pumps{
+	pixel_x = 22;
+	title = "Feedwater Pumps";
+	pump_id_list = list("T-CP 1", "T-CP 2", "T-FEEDWATER CP-MAKEUP");
 	dir = 8
 	},
-/obj/structure/railing/mapped,
-/obj/machinery/atmospherics/pipe/manifold/visible/yellow{
-	dir = 2;
-	name = "Surface Discharge Line"
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
+/turf/simulated/floor/concrete/light_gray,
+/area/serenity/shelter/engineering/pumps_a)
 "fud" = (
 /obj/structure/table/steel_reinforced,
 /obj/item/toy/desk/dippingbird,
@@ -12658,17 +12588,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/surgery_prep)
-"gkZ" = (
-/obj/machinery/atmospherics/portables_connector,
-/obj/machinery/portable_atmospherics/canister,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 5
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "glo" = (
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 8
@@ -12679,13 +12598,6 @@
 /obj/machinery/deployable/barrier,
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_three)
-"glM" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/violet{
-	dir = 4
-	},
-/obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "glR" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/door/firedoor/autoset,
@@ -13128,18 +13040,6 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/it_operations)
-"gxx" = (
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line"
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 9
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "gxz" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/green{
 	dir = 10
@@ -14397,11 +14297,6 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical/generator_bay)
-"gYH" = (
-/obj/machinery/atmospherics/pipe/manifold4w/visible/violet,
-/obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "gYV" = (
 /obj/effect/floor_decal/industrial/warning/dust/corner{
 	dir = 4
@@ -15848,15 +15743,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/pumps_a)
-"hJk" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 9
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "hJv" = (
 /obj/structure/lattice,
 /obj/structure/railing/mapped,
@@ -16748,19 +16634,6 @@
 /obj/machinery/power/generator/port_gen/liquid/diesel/large,
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_one)
-"ifC" = (
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line";
-	dir = 6
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "ifG" = (
 /obj/structure/hygiene/toilet{
 	dir = 4
@@ -21281,19 +21154,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos)
-"kvQ" = (
-/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
-	dir = 4;
-	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
-	layer = 3.01;
-	pixel_x = -32;
-	pixel_y = -32;
-	map_on = 1;
-	flow_capacity = 8000;
-	uid = "A-CIRC 1"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/serenity/shelter/engineering/atmos/cryogenic)
 "kwb" = (
 /obj/structure/wall_frame/standard,
 /obj/structure/window/reinforced/full,
@@ -22201,13 +22061,18 @@
 	},
 /area/serenity/shelter/engineering/reactor_operations)
 "kVy" = (
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line";
-	dir = 4
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	map_on = 1;
+	flow_capacity = 8000;
+	uid = "A-CIRC 1"
 	},
-/obj/machinery/atmospherics/pipe/simple/visible/cyan,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/serenity/shelter/engineering/atmos/cryogenic)
 "kVE" = (
 /obj/structure/cable/heavy{
 	icon_state = "0-2"
@@ -22294,7 +22159,7 @@
 	pixel_y = -32;
 	map_on = 1;
 	flow_capacity = 8000;
-	uid = "A-CIRC 4"
+	uid = "A-CIRC 5"
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/engineering/atmos/cryogenic)
@@ -23157,16 +23022,6 @@
 	dir = 1
 	},
 /area/serenity/shelter/engineering/reactor_operations)
-"luX" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 10
-	},
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line";
-	dir = 5
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "luZ" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -23567,19 +23422,6 @@
 /obj/effect/catwalk_plated/white,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/atmos/climatecontrol)
-"lJL" = (
-/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
-	dir = 4;
-	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
-	layer = 3.01;
-	pixel_x = -32;
-	pixel_y = -32;
-	map_on = 1;
-	flow_capacity = 8000;
-	uid = "A-CIRC 3"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/serenity/shelter/engineering/atmos/cryogenic)
 "lKq" = (
 /obj/machinery/door/blast/regular/radlock,
 /obj/machinery/atmospherics/pipe/simple/hidden/red,
@@ -23975,17 +23817,6 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical/generator_bay)
-"lUI" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line";
-	dir = 6
-	},
-/obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "lUP" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers/layer3{
 	dir = 10
@@ -25693,14 +25524,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/concrete,
 /area/serenity/shelter/engineering/electrical/turbinehall)
-"mEU" = (
-/obj/structure/railing/mapped,
-/obj/effect/floor_decal/industrial/outline/orange,
-/obj/machinery/atmospherics/binary/phase_filter/liquid{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "mFf" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
@@ -25926,9 +25749,6 @@
 	},
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/reactor_operations)
-"mMv" = (
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "mMw" = (
 /obj/effect/catwalk_plated/white,
 /obj/machinery/atmospherics/pipe/manifold/visible{
@@ -26335,13 +26155,6 @@
 /obj/machinery/space_heater/on,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos/climatecontrol)
-"mXV" = (
-/obj/machinery/atmospherics/binary/pump/high_power/on/max_pressure{
-	dir = 1
-	},
-/obj/effect/floor_decal/industrial/outline/orange,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "mYs" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -27098,13 +26911,6 @@
 /obj/item/mobile_ladder,
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/mining/staircase)
-"ntF" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/violet{
-	dir = 8
-	},
-/obj/machinery/meter,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "ntM" = (
 /obj/effect/floor_decal/corner/white/border{
 	color = "#2A91C9";
@@ -29112,13 +28918,6 @@
 /obj/effect/floor_decal/corner/black/border,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/bottom)
-"ooO" = (
-/obj/machinery/atmospherics/pipe/simple/visible/cyan{
-	dir = 4
-	},
-/obj/structure/railing/mapped,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "opm" = (
 /obj/machinery/light/ceiling{
 	dir = 4
@@ -29606,16 +29405,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/serenity/shelter/habitationdeck/kitchen)
-"oBh" = (
-/obj/structure/table/steel_reinforced,
-/obj/effect/floor_decal/corner/yellow/half,
-/obj/machinery/reactor_display/group/pumps{
-	title = "Equipment Cooling Pumps";
-	pump_id_list = list("Switchgear-Circ Inlet", "Switchgear-Circ Outlet");
-	pixel_y = 4
-	},
-/turf/simulated/floor/tiled/dark/textured/half,
-/area/serenity/shelter/engineering/electrical)
 "oBq" = (
 /obj/structure/railing/mapped{
 	dir = 4
@@ -30199,12 +29988,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/surgery_one)
-"oVd" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 9
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "oVf" = (
 /obj/effect/floor_decal/spline/fancy/black{
 	dir = 1
@@ -30661,18 +30444,6 @@
 /obj/machinery/camera/network/engineering,
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels/heat_exchanger)
-"pfy" = (
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line";
-	dir = 4
-	},
-/obj/machinery/atmospherics/binary/pump/high_power/on/max_pressure{
-	dir = 1;
-	target_pressure = 2000
-	},
-/obj/effect/floor_decal/industrial/outline/orange,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "pfH" = (
 /obj/machinery/vending/coffee{
 	dir = 4
@@ -31436,11 +31207,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/surgery_prep)
-"pzN" = (
-/obj/machinery/atmospherics/pipe/simple/visible/cyan,
-/obj/machinery/meter,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "pzT" = (
 /obj/structure/railing/mapped,
 /obj/structure/railing/mapped{
@@ -31764,15 +31530,6 @@
 	dir = 1
 	},
 /area/serenity/shelter/admin/annex)
-"pJL" = (
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line";
-	dir = 4
-	},
-/obj/effect/floor_decal/industrial/warning,
-/obj/structure/railing/mapped,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "pJP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/bed/sofa/l/beige{
@@ -33168,12 +32925,18 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos/processing)
 "qjx" = (
-/obj/machinery/atmospherics/binary/cryocooler{
-	dir = 8;
-	target_temperature = 95
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	map_on = 1;
+	flow_capacity = 8000;
+	uid = "A-CIRC 2"
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/serenity/shelter/engineering/atmos/cryogenic)
 "qjD" = (
 /obj/effect/floor_decal/corner/red/bordercorner{
 	dir = 4
@@ -33835,11 +33598,15 @@
 /turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/habitationdeck/crew)
 "qyr" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
+/obj/structure/table/steel_reinforced,
+/obj/effect/floor_decal/corner/yellow/half,
+/obj/machinery/reactor_display/group/pumps{
+	title = "Equipment Cooling Pumps";
+	pump_id_list = list("Switchgear-Circ Inlet", "Switchgear-Circ Outlet");
+	pixel_y = 4
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/engineering/electrical)
 "qyx" = (
 /obj/structure/cable/blue{
 	icon_state = "4-8"
@@ -33976,10 +33743,11 @@
 /obj/machinery/light/ceiling{
 	dir = 4
 	},
-/obj/machinery/atmospherics/binary/relief_valve{
-	dir = 8;
-	close_pressure = 500;
-	open_pressure = 600
+/obj/machinery/atmospherics/pipe/cap/visible{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/cap/visible{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical/generator_bay)
@@ -34103,18 +33871,6 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical)
-"qDI" = (
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line"
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 10
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "qDL" = (
 /obj/machinery/atmospherics/pipe/simple/visible/blue{
 	dir = 9;
@@ -36112,10 +35868,6 @@
 	},
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/engineering/pumps_b)
-"rzf" = (
-/obj/effect/floor_decal/industrial/warning,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "rzn" = (
 /obj/machinery/door/blast/regular{
 	id_tag = "lab_c_ext"
@@ -40841,10 +40593,6 @@
 	},
 /turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/engineering/reactor_operations)
-"tKB" = (
-/obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "tLb" = (
 /turf/simulated/open,
 /area/serenity/shelter/entrance_zone)
@@ -41044,14 +40792,6 @@
 	},
 /turf/simulated/floor/concrete/black/surface,
 /area/surface)
-"tPA" = (
-/obj/effect/floor_decal/industrial/warning,
-/obj/machinery/atmospherics/pipe/simple/visible/yellow{
-	name = "Surface Discharge Line";
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "tPT" = (
 /obj/structure/table/steel,
 /obj/item/paper/guide/emergencies,
@@ -42664,11 +42404,6 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/medbay/floor3)
-"uGE" = (
-/obj/machinery/atmospherics/pipe/simple/visible/violet,
-/obj/machinery/meter,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "uGR" = (
 /obj/structure/window/reinforced{
 	dir = 4;
@@ -45460,19 +45195,6 @@
 	},
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/engineering/atmos)
-"vZG" = (
-/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
-	dir = 4;
-	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
-	layer = 3.01;
-	pixel_x = -32;
-	pixel_y = -32;
-	map_on = 1;
-	flow_capacity = 8000;
-	uid = "A-CIRC 2"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/serenity/shelter/engineering/atmos/cryogenic)
 "vZH" = (
 /obj/structure/table/woodentable/walnut,
 /obj/effect/decal/cleanable/dirt,
@@ -45504,10 +45226,6 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/lab_airlock)
-"way" = (
-/obj/machinery/atmospherics/pipe/simple/visible/cyan,
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "waN" = (
 /obj/structure/cable/blue{
 	icon_state = "1-2"
@@ -46034,15 +45752,6 @@
 	},
 /turf/simulated/floor/wood/yew,
 /area/serenity/shelter/admin/operations_cso)
-"wmf" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 6
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "wmi" = (
 /obj/effect/floor_decal/corner/blue/bordercorner{
 	dir = 8
@@ -46693,19 +46402,6 @@
 /obj/machinery/ai_server/large,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/it_operations/server)
-"wAg" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/yellow{
-	dir = 8;
-	name = "Surface Discharge Line"
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "wAs" = (
 /obj/structure/catwalk,
 /obj/machinery/atmospherics/pipe/simple/visible,
@@ -47782,16 +47478,6 @@
 /obj/structure/flora/bush/leafybush,
 /turf/simulated/floor/grass,
 /area/serenity/shelter/labs/biodome)
-"xdF" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/violet,
-/obj/effect/floor_decal/industrial/warning{
-	dir = 4
-	},
-/obj/structure/railing/mapped{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "xdR" = (
 /obj/machinery/atmospherics/pipe/manifold/visible{
 	dir = 1
@@ -47968,12 +47654,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/entrance_zone)
-"xhT" = (
-/obj/machinery/atmospherics/pipe/simple/visible/violet{
-	dir = 5
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/space)
 "xij" = (
 /obj/structure/stairs/long/west,
 /turf/simulated/floor/tiled/dark/monotile,
@@ -290508,13 +290188,13 @@ jKZ
 jKZ
 kJN
 pXA
-esX
+fua
 nRE
 kJN
 lAe
 qgs
 myZ
-esX
+fua
 myZ
 rSv
 mby
@@ -360919,7 +360599,7 @@ shc
 qTR
 qTR
 onY
-oBh
+qyr
 wqC
 wqC
 bov
@@ -392785,19 +392465,19 @@ eph
 eph
 eph
 eph
-mMv
-mMv
-mMv
-tKB
-mMv
-mMv
-tKB
-mMv
-oVd
-lUI
-luX
-mMv
-mMv
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
 eph
 eph
 eph
@@ -392979,19 +392659,19 @@ beF
 beF
 eph
 eph
-mMv
-mMv
-mMv
-mMv
-mMv
-mMv
-mMv
-mMv
-qyr
-qjx
-tPA
-mMv
-mMv
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
 eph
 eph
 eph
@@ -393173,19 +392853,19 @@ rav
 beF
 eph
 eph
-mMv
-mMv
-mMv
-mMv
-mMv
-mMv
-mMv
-mMv
-dRX
-dWE
-deo
-mMv
-mMv
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
 eph
 eph
 eph
@@ -393367,19 +393047,19 @@ rav
 beF
 eph
 eph
-mMv
-bje
-way
-way
-way
-way
-pzN
-way
-way
-eCz
-kVy
-way
-cZs
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
 eph
 eph
 eph
@@ -393561,19 +393241,19 @@ rav
 beF
 eph
 eph
-mMv
-ooO
-hJk
-ifC
-qDI
-gxx
-wAg
-qDI
-gxx
-wAg
-fua
-mMv
-bPR
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
 eph
 eph
 eph
@@ -393755,19 +393435,19 @@ rav
 beF
 eph
 eph
-mMv
-ooO
-qyr
-qjx
-rzf
-qyr
-qjx
-rzf
-qyr
-qjx
-pJL
-mMv
-bPR
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
 eph
 eph
 eph
@@ -393949,19 +393629,19 @@ rav
 beF
 eph
 eph
-mMv
-mEU
-gkZ
-xdF
-wmf
-gkZ
-xdF
-wmf
-gkZ
-xdF
-bbb
-mMv
-bPR
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
 eph
 eph
 eph
@@ -394143,19 +393823,19 @@ rav
 beF
 eph
 eph
-mMv
-eRO
-ntF
-glM
-mXV
-uGE
-glM
-mXV
-uGE
-gYH
-pfy
-xhT
-bPR
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
+eph
 eph
 eph
 eph
@@ -397642,19 +397322,19 @@ eMu
 ikJ
 hdO
 dwb
-kvQ
+kVy
 dwb
 dwb
-vZG
+qjx
 dwb
 dwb
-lJL
+cZs
+dwb
+dwb
+bbb
 dwb
 dwb
 kXi
-dwb
-dwb
-efP
 cwu
 iSp
 hdO
