@@ -98,7 +98,7 @@
 
 	var/power_draw = transfer_mass * power_per_kg
 
-	sink.forced_moles = transfer_moles
+	sink.forced_moles = values_sum(removed.gas)
 	sink.merge(removed)
 
 	return list(power_draw, transfer_mass)
