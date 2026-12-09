@@ -1,7 +1,7 @@
 /datum/reactor_control_system/proc/moderate_turbine_loop()
 	control_exchanging()
 	control_condenser()
-	if(turbine1.feeder_valve_openage || turbine2.feeder_valve_openage)
+	if(turbine1.feeder_valve_openage || turbine2.feeder_valve_openage || generator1.connected || generator2.connected)
 		control_turbine_rpm()
 		check_trip_conditions()
 
@@ -15,10 +15,30 @@
 		should_trip = TRUE
 		trip_reason = "INTAKE CONDENSATION"
 
+	if(get_meter_pressure("T-M-TURB IN") < 2500)
+		should_trip = TRUE
+		trip_reason = "LOW PRESSURE"
+
 	var/obj/machinery/multitile/condenser/cond = reactor_components["condenser"]
 	if(cond.air_contents.pressure > ONE_ATMOSPHERE) //low vacuum
 		should_trip = TRUE
 		trip_reason = "LOW CONDENSER VACUUM"
+
+	if(generator1.connected && turbine1.rpm < 1200)
+		var/obj/machinery/reactor_button/rswitch/current_switch = reactor_buttons["generator1"]
+		current_switch.do_action()
+		current_switch = reactor_buttons["BATTERY CHARGER"]
+		current_switch.state = TRUE
+		current_switch.do_action()
+		register_trip("GENERATOR #1 TRIP: LOW RPM", "GENERATOR #1 TRIP")
+
+	if(generator2.connected && turbine2.rpm < 1200)
+		var/obj/machinery/reactor_button/rswitch/current_switch = reactor_buttons["generator2"]
+		current_switch.do_action()
+		current_switch = reactor_buttons["BATTERY CHARGER"]
+		current_switch.state = TRUE
+		current_switch.do_action()
+		register_trip("GENERATOR #2 TRIP: LOW RPM", "GENERATOR #2 TRIP")
 
 	if(turbine1.vibration > 50)
 		turbine_trip("CRITICAL VIBRATION", 1)

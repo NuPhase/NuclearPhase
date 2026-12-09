@@ -81,4 +81,5 @@
 		current_switch.do_action()
 		current_switch = reactor_buttons["generator1"]
 		current_switch.do_action()
+		R.containment_field.temperature = 130 MEGAKELVIN
 		switch_program(/decl/control_program/reduced_power)

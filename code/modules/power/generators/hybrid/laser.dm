@@ -70,11 +70,13 @@
 
 /obj/machinery/rlaser/proc/switch_nmode(nnmode)
 	set_light(0, 0, null)
-	rcontrol.neutron_marker.alpha = 0
-	switch(nnmode)
-		if(NEUTRON_MODE_BOMBARDMENT)
-			set_light(20, 1, "#1ebefd", 15)
-			rcontrol.neutron_marker.alpha = 255
+	var/list/change_targets = rcontrol.neutron_marker.get_above_oo() + rcontrol.neutron_marker
+	for(var/obj/thing in change_targets)
+		thing.alpha = 0
+	if(nmode == NEUTRON_MODE_BOMBARDMENT)
+		set_light(20, 1, "#1ebefd", 15)
+		for(var/obj/thing in change_targets)
+			thing.alpha = 255
 	nmode = nnmode
 
 /obj/machinery/rlaser/Process()
@@ -82,7 +84,7 @@
 		return
 	if(nmode == NEUTRON_MODE_BOMBARDMENT)
 		var/obj/machinery/power/hybrid_reactor/R = reactor_components["core"]
-		R.fast_neutrons += rand(1, 5) * 0.001 //neutron generators are extremely unpredictable and inaccurate
+		R.fast_neutrons += 0.0025
 		use_power_oneoff(70000, EQUIP)
 		SSradiation.radiate(src, 9000)
 	else if(nmode == NEUTRON_MODE_MODERATION)

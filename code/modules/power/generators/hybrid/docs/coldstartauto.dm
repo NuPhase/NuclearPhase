@@ -39,6 +39,7 @@
 	WAIT UNTIL CHARGED TO 50%<BR> \
 	<BR>\
 	-IGNITION-<BR>\
+	-AUTOSCRAM to ON<BR>\
 	-FUEL V-MAIN to 1mg/s<BR>\
 	-LAS-ARM to ARMED<BR>\
 	WAIT 10s<BR>\

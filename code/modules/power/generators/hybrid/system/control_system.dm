@@ -42,6 +42,11 @@
 	moderate_turbine_loop()
 
 /datum/reactor_control_system/proc/check_autoscram()
+	var/obj/machinery/power/hybrid_reactor/rcore = reactor_components["core"]
+	if(rcore.field_battery_charge < MAX_MAGNET_CHARGE * 0.05) // 5% margin
+		scram("LOW BATTERY CHARGE")
+		return
+
 	return
 
 /datum/reactor_control_system/proc/do_alarms()
@@ -80,6 +85,16 @@
 		register_alarm("CONTAINMENT FIELD DISABLED", "CONTAINMENT FIELD OFFLINE")
 	else
 		clear_alarm("CONTAINMENT FIELD OFFLINE")
+
+	if(R.field_battery_charge < MAX_MAGNET_CHARGE * 0.5)
+		register_alarm("MAGNET CHARGE LOW", "MAGNET CHARGE LOW", 2)
+	else
+		clear_alarm("MAGNET CHARGE LOW")
+
+	if(R.field_battery_charge < MAX_MAGNET_CHARGE * 0.2)
+		register_alarm("MAGNET CHARGE LOW-LOW", "MAGNET CHARGE LOW-LOW", 3)
+	else
+		clear_alarm("MAGNET CHARGE LOW-LOW")
 
 	if(generator1.connected && generator1.last_load < 50000)
 		register_alarm("GENERATOR #1 FULL LOAD REJECTION", "GENERATOR #1 FULL LOAD REJECTION", 3)
@@ -291,12 +306,15 @@
 	return 0
 
 /datum/reactor_control_system/proc/perform_laser_ignition()
+	set waitfor = 0
 	make_log("LASER IGNITION.", 1)
 	if(laser_animating)
 		return
 	laser_animating = TRUE
 	spawn(30)
 		laser_animating = FALSE
-	animate(laser_marker, alpha = 255, 15, easing = CUBIC_EASING|EASE_OUT)
-	spawn(15)
-		animate(laser_marker, alpha = 0, 10, easing = BOUNCE_EASING|EASE_IN)
+	var/list/animate_targets = laser_marker.get_above_oo() + laser_marker
+	for(var/thing in animate_targets)
+		animate(thing, alpha = 255, 15, easing = CUBIC_EASING|EASE_OUT)
+		spawn(15)
+			animate(thing, alpha = 0, 10, easing = BOUNCE_EASING|EASE_IN)
