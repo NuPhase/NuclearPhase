@@ -32,26 +32,20 @@ PROCESSING_SUBSYSTEM_DEF(fission)
 	var/recirc_flow = 10 // 10-100
 
 	var/datum/gas_mixture/fuel
-	var/datum/gas_mixture/constant_pressure/core
 	var/datum/gas_mixture/vessel
 
 /datum/fission_matrix/New()
 	generate_matrix()
 	assign_neighbors()
 
-	fuel = new(6000, 3500)
+	fuel = new(6000, 3000)
 	fuel.solids[/decl/material/solid/metal/depleted_uranium] = 300000 * 0.9
 	fuel.solids[/decl/material/solid/metal/plutonium] = 300000 * 0.1
 	fuel.gas[/decl/material/gas/helium] = 100
 	fuel.gas[/decl/material/gas/xenon] = 0.01
 	fuel.gas[/decl/material/solid/iodine/isotope135] = 0.15
 	fuel.update_values()
-	fuel.temperature = 3500
-
-	core = new(3000, 2700)
-	core.liquids[/decl/material/solid/metal/tin] = 176000
-	core.gas[/decl/material/gas/helium] = 1
-	core.update_values()
+	fuel.temperature = 3000
 
 	vessel = new(800000, 2700)
 	vessel.liquids[/decl/material/solid/metal/tin] = 42400000
@@ -72,7 +66,7 @@ PROCESSING_SUBSYSTEM_DEF(fission)
 	var/rod_flux_average = rod_flux_sum / length(assemblies)
 
 	if(rod_flux_average)
-		var/core_temp = core.temperature
+		var/core_temp = vessel.temperature
 		var/temp_diff = fuel.temperature - core_temp
 		for(var/datum/fission_assembly/A in assemblies)
 			A.hotness = A.flux / rod_flux_average
@@ -103,8 +97,7 @@ PROCESSING_SUBSYSTEM_DEF(fission)
 	fast_neutrons = max(returned_list["fast_neutrons_changed"], 0)
 	thermal_power = ((fuel.temperature - pre_temp) * fuel.heat_capacity) / 100000
 
-	handle_thermal()
-	handle_mixing()
+	handle_heat_transfer()
 
 	last_neutrons = total_neutrons
 	total_neutrons = fast_neutrons + slow_neutrons
@@ -118,25 +111,12 @@ PROCESSING_SUBSYSTEM_DEF(fission)
 
 	//to_world("[thermal_power]")
 
-/datum/fission_matrix/proc/handle_mixing()
-	core.pressure = vessel.pressure
-	if(core.available_volume > 1000)
-		var/fill_moles = (core.available_volume * 0.99) / 0.018 * (recirc_flow * 0.01)
-		core.merge(vessel.remove_phase(fill_moles, MAT_PHASE_LIQUID))
-	var/moved_moles = recirc_flow * 100000
-	core.merge(vessel.remove_phase(moved_moles, MAT_PHASE_LIQUID))
-	vessel.merge(core.remove_phase(core.gas[/decl/material/solid/metal/tin], MAT_PHASE_GAS))
-	vessel.merge(core.remove(moved_moles))
-
-/datum/fission_matrix/proc/handle_thermal()
-	handle_heat_transfer()
-
 /datum/fission_matrix/proc/handle_heat_transfer()
-	var/temp_diff = fuel.temperature - core.temperature
+	var/temp_diff = fuel.temperature - vessel.temperature
 	if(temp_diff < 1)
 		return
 	var/heat_transfer = temp_diff * (4000 * recirc_flow)
-	core.add_thermal_energy(heat_transfer)
+	vessel.add_thermal_energy(heat_transfer)
 	fuel.add_thermal_energy(heat_transfer * -1)
 
 /datum/fission_matrix/proc/change_rod(nrod)
