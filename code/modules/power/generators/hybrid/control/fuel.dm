@@ -14,6 +14,8 @@
 	for(var/id_to_check in ids_to_check)
 		var/obj/machinery/reactor_fuelport/fuelport = reactor_components[id_to_check]
 		fuelport.injection_ratio = injection_setting/3
+	var/obj/machinery/power/hybrid_reactor/rcore = reactor_components["core"]
+	rcore.make_fusion_projections(TRUE)
 
 /obj/machinery/reactor_button/fuel_select
 	name = "FUEL V-SELECT"
@@ -33,6 +35,8 @@
 		rcontrol.make_log("FUEL INJECTION FOR [id_to_check] SET TO [injection_setting]mg/s.", 1)
 		var/obj/machinery/reactor_fuelport/fuelport = reactor_components[id_to_check]
 		fuelport.injection_ratio = injection_setting
+	var/obj/machinery/power/hybrid_reactor/rcore = reactor_components["core"]
+	rcore.make_fusion_projections(TRUE)
 
 /obj/machinery/reactor_button/fuel_read
 	name = "FUEL READ"
@@ -71,6 +75,7 @@
 	var/obj/machinery/power/hybrid_reactor/rcore = reactor_components["core"]
 	if(panel_type == "Reflectors")
 		rcore.reflector_position = panel_setting * 0.01
+		rcore.make_fusion_projections(TRUE)
 	else
 		rcore.moderator_position = panel_setting * 0.01
 	rcontrol.make_log("[capitalize(panel_type)] EXPOSURE SWITCHED TO [panel_setting]%.", 1)

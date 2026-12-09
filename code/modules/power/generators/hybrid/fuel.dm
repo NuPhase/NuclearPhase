@@ -142,6 +142,7 @@
 	var/sealed = FALSE
 	var/melted = FALSE
 	var/injection_ratio = 0 // milligrams per second
+	var/inserted_specific_mass = 0
 
 /obj/machinery/reactor_fuelport/examine(mob/user)
 	. = ..()
@@ -173,13 +174,15 @@
 		injection_ratio = 50
 	if(!injection_ratio)
 		return
-	var/removing = min(inserted.reagents.total_volume, injection_ratio / (1000000 * inserted.reagents.specific_mass()))
+	inserted_specific_mass = inserted.reagents.specific_mass()
+	var/removing = min(inserted.reagents.total_volume, injection_ratio / (1000000 * inserted_specific_mass))
 	for(var/moving in inserted.reagents.reagent_volumes)
 		if(moving in rcontrol.unwanted_materials)
 			continue //we don't want that
 		var/decl/material/smat = GET_DECL(moving)
-		reactor.containment_field.adjust_gas_temp(moving, removing / smat.molar_volume, 5000)
-		inserted.reagents.remove_reagent(moving, removing)
+		var/actually_removing = removing * (inserted.reagents.reagent_volumes[moving] / inserted.reagents.total_volume)
+		reactor.containment_field.adjust_gas_temp(moving, actually_removing / smat.molar_volume, 5000)
+		inserted.reagents.remove_reagent(moving, actually_removing)
 
 /obj/machinery/reactor_fuelport/Initialize()
 	. = ..()

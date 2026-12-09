@@ -283,8 +283,8 @@
 	uptake_moles = min(uptake_moles, minimum_reactant)
 	return uptake_moles
 
-/obj/machinery/power/hybrid_reactor/proc/make_fusion_projections()
-	if(world.time >= next_record)
+/obj/machinery/power/hybrid_reactor/proc/make_fusion_projections(forced)
+	if(world.time >= next_record || forced)
 		next_record = world.time + record_interval
 		var/list/t_power = graphs["thermal_power"]
 		t_power.Cut()
@@ -292,6 +292,11 @@
 		field_energy.Cut()
 		var/list/energy_loss = graphs["energy_loss"]
 		energy_loss.Cut()
+		var/list/ids_to_check = list("fuel1", "fuel2", "fuel3")
+		var/total_injection_moles = 0
+		for(var/id_to_check in ids_to_check)
+			var/obj/machinery/reactor_fuelport/fuelport = reactor_components[id_to_check]
+			total_injection_moles += (fuelport.injection_ratio / 1000000) / 0.002 // assume hydrogen
 		for(var/temp_point in 90 to 490)
 			var/actual_temp = temp_point * 1000000
 			var/total_energy_release = 0
@@ -313,7 +318,9 @@
 				field_energy_release += total_energy_release * 0.1
 			t_power += total_energy_release
 			field_energy += field_energy_release
-			energy_loss += (((containment_field.get_mass()**2)/containment_field.volume) * sqrt(actual_temp) * RADIATIVE_LOSS_K) * (1.1 - (reflector_position * blanket_integrity))
+			var/injection_energy_loss = total_injection_moles * 28.84 * actual_temp
+			var/radiative_energy_loss = (((containment_field.get_mass()**2)/containment_field.volume) * sqrt(actual_temp) * RADIATIVE_LOSS_K) * (((1 - reflector_position) * 5) + 0.1) * (2 - blanket_integrity)
+			energy_loss += injection_energy_loss + (radiative_energy_loss * REACTOR_PROJECTION_COMP)
 #undef RADIATIVE_LOSS_K
 
 #define PASSIVE_INSTABILITY_DECAY 0.15 // coefficient

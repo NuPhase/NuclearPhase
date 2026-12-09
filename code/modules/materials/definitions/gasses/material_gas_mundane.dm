@@ -465,7 +465,7 @@
 	flags = MAT_FLAG_FUSION_FUEL
 	wall_name = "bulkhead"
 	construction_difficulty = MAT_VALUE_HARD_DIY
-	gas_specific_heat = 100
+	gas_specific_heat = 28.84
 	molar_mass = 0.002
 	latent_heat = 449
 	boiling_point = 20.2
