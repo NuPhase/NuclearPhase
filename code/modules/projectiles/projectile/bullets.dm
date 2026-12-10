@@ -165,6 +165,31 @@
 	playsound(target.loc, 'sound/effects/smoke.ogg', 50, 1, -3)
 	new /obj/effect/effect/smoke/mustard(get_turf(target))
 
+// 6 gauge large shotgun -- WILL NEED BALANCING
+/obj/item/projectile/bullet/large_shotgun
+	name = "large slug"
+	fire_sound = 'sound/weapons/gunshot/shotgun.ogg'
+	damage = 90
+	armor_penetration = 35
+
+/obj/item/projectile/bullet/pellet/large_shotgun
+	name = "large shrapnel"
+	fire_sound = 'sound/weapons/gunshot/shotgun.ogg'
+	damage = 60
+	pellets = 6
+	range_step = 4
+
+/obj/item/projectile/bullet/large_shotgun/beanbag
+	name = "large beanbag"
+	damage = 45
+	damage_flags = 0
+	agony = 900
+	embed = 1
+	armor_penetration = 0
+	stun = 3
+	weaken = 2
+	distance_falloff = 2
+
 /* "Rifle" rounds */
 
 /obj/item/projectile/bullet/rifle
@@ -261,7 +286,7 @@
 	penetrating = FALSE
 	impact_sounds = list(BULLET_IMPACT_MEAT = SOUNDS_LASER_MEAT, BULLET_IMPACT_METAL = SOUNDS_LASER_METAL)
 
-// 6mm caseless medium rifle
+// 5mm caseless medium rifle
 /obj/item/projectile/bullet/modern/medium_rifle
 	fire_sound = 'sound/weapons/gunshot/gunshot_heavy.ogg'
 	damage = 35
@@ -271,6 +296,10 @@
 /obj/item/projectile/bullet/modern/medium_rifle/hp
 	armor_penetration = ARMOR_BALLISTIC_SMALL
 	damage = 50
+/obj/item/projectile/bullet/modern/medium_rifle/practice
+	armor_penetration = ARMOR_BALLISTIC_MINOR
+	damage = 16
+	penetration_modifier = 0.2
 
 //7.62 heavy rifle
 /obj/item/projectile/bullet/modern/heavy_rifle
@@ -282,6 +311,10 @@
 /obj/item/projectile/bullet/modern/heavy_rifle/hp
 	armor_penetration = ARMOR_BALLISTIC_SMALL
 	damage = 65
+/obj/item/projectile/bullet/modern/heavy_rifle/practice
+	armor_penetration = ARMOR_BALLISTIC_MINOR
+	damage = 20
+	penetration_modifier = 0.2
 
 /obj/item/projectile/bullet/modern/plinker_pistol
 	fire_sound = 'sound/weapons/gunshot/gunshot_smg.ogg'
@@ -291,21 +324,28 @@
 
 /obj/item/projectile/bullet/modern/plinker_pistol/rubber
 	damage = 8
-	agony = 20
+	agony = 40
 	penetration_modifier = 0.3
+
+/obj/item/projectile/bullet/modern/plinker_pistol/practice
+	damage = 10
+	penetration_modifier = 0
 
 // 9mm Borschevik
 /obj/item/projectile/bullet/modern/light_pistol //this is AP by default
 	fire_sound = 'sound/weapons/gunshot/gunshot_smg.ogg'
 	damage = 35
 	armor_penetration = 15
-/obj/item/projectile/bullet/modern/c11x25/srec //same armor penetration, larger damage and higher falloff
-	armor_penetration = ARMOR_BALLISTIC_RESISTANT
 
 /obj/item/projectile/bullet/modern/light_pistol/fhp
 	armor_penetration = ARMOR_BALLISTIC_MINOR
 	damage = 50
 	penetration_modifier = 2
+
+/obj/item/projectile/bullet/modern/light_pistol/practice
+	armor_penetration = 0
+	damage = 10
+	penetration_modifier = 0
 
 /obj/item/projectile/bullet/modern/light_pistol/srec
 	damage = 50
@@ -329,6 +369,19 @@
 	armor_penetration = ARMOR_BALLISTIC_MINOR
 	damage = 50
 	penetration_modifier = 2
+
+/obj/item/projectile/bullet/modern/medium_pistol/practice
+	armor_penetration = 0
+	damage = 10
+	penetration_modifier = 0
+
+/obj/item/projectile/bullet/modern/medium_pistol/rubber
+	name = "rubber bullet"
+	damage_flags = 0
+	damage = 20
+	agony = 75
+	penetration_modifier = 0.3
+	embed = 0
 
 /obj/item/projectile/bullet/modern/medium_pistol/srec
 	damage = 50
@@ -403,3 +456,11 @@
 /obj/item/projectile/bullet/modern/heavy_sniper/tracer/explosive/on_hit(atom/target, blocked)
 	cell_explosion(target, 200, 150, z_transfer = null)
 	. = ..()
+
+/obj/item/projectile/bullet/pellet/heavy_sniper //joke type basically
+	name = "canister shot"
+	fire_sound = 'sound/weapons/gunshot/m82.ogg'
+	damage = 15 //a larger number of small pellets
+	pellets = 8
+	range_step = 3
+	spread_step = 8

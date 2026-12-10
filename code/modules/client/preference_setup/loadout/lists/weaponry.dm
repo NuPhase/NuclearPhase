@@ -28,8 +28,8 @@
 	cost = 170
 
 /decl/loadout_option/weaponry/lowcaliberpistol
-	name = "VPS pistol"
-	description = "A simple 7mm pistol. Comes with a full magazine."
+	name = "Mark VI V/T pistol"
+	description = "A simple 6mm pistol, best used for hunting rats. Comes with a full magazine."
 	path = /obj/item/gun/projectile/pistol/low_caliber/loadout
 	cost = 80
 
@@ -40,15 +40,15 @@
 	cost = 410
 
 /decl/loadout_option/weaponry/cefmagazine
-	name = "CEF pistol magazine"
-	description = "An 11x25 15-round magazine."
-	path = /obj/item/ammo_magazine/pistol
+	name = "service pistol magazine"
+	description = "A 16-round .40 Auto magazine for service pistols."
+	path = /obj/item/ammo_magazine/medium_pistol
 	cost = 30
 
 /decl/loadout_option/weaponry/vpsmagazine
 	name = "VPS pistol magazine"
-	description = "A 7mm 8-round magazine."
-	path = /obj/item/ammo_magazine/pistol/small
+	description = "A 12-round .23 Plinker magazine for practice pistols."
+	path = /obj/item/ammo_magazine/plinker_pistol
 	cost = 20
 
 /decl/loadout_option/weaponry/smgmagazine

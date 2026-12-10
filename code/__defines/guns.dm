@@ -14,6 +14,7 @@
 
 #define CALIBER_SHOTGUN           "12x60mm"
 #define CALIBER_SHOTGUN6          "23x65mm"
+#define CALIBER_TASER			  "stun cartridge"
 #define CALIBER_CAPS              "caps"
 #define CALIBER_DART              "darts"
 

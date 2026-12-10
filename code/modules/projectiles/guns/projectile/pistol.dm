@@ -4,7 +4,7 @@
 	icon = 'icons/obj/guns/pistol.dmi'
 	load_method = MAGAZINE
 	caliber = CALIBER_PISTOL
-	allowed_magazines = /obj/item/ammo_magazine/pistol
+	allowed_magazines = /obj/item/ammo_magazine/medium_pistol
 	accuracy_power = 7
 	safety_icon = "safety"
 	ammo_indicator = TRUE
@@ -31,7 +31,7 @@
 	silenced = 0
 	fire_delay = 4
 	origin_tech = @'{"combat":2,"materials":2,"esoteric":8}'
-	allowed_magazines = /obj/item/ammo_magazine/pistol/small
+	allowed_magazines = /obj/item/ammo_magazine/plinker_pistol
 
 /obj/item/gun/projectile/pistol/holdout/attack_hand(mob/user)
 	if(silenced && user.is_holding_offhand(src))
@@ -81,15 +81,15 @@
 	w_class = ITEM_SIZE_NORMAL
 	weight = 0.82
 //	jam_chance = 1 //find out later if it's supposed to be that
-	magazine_type = /obj/item/ammo_magazine/pistol //ffs just use var/starts_loaded
-	allowed_magazines = list(/obj/item/ammo_magazine/pistol, /obj/item/ammo_magazine/pistol/rubber, /obj/item/ammo_magazine/pistol/srec) //GOD FORBID
+	magazine_type = /obj/item/ammo_magazine/medium_pistol //ffs just use var/starts_loaded
+	allowed_magazines = list(/obj/item/ammo_magazine/medium_pistol, /obj/item/ammo_magazine/medium_pistol/rubber, /obj/item/ammo_magazine/medium_pistol/srec) //GOD FORBID
 	ammo_indicator = FALSE
 	waterproof = TRUE
 	fire_delay = 5
 	muzzle_flash_intensity = 5
 
 /obj/item/gun/projectile/pistol/military_service/loadout
-	magazine_type = /obj/item/ammo_magazine/pistol/oneround
+	magazine_type = /obj/item/ammo_magazine/medium_pistol/oneround
 
 /obj/item/gun/projectile/pistol/military_service/empty
 	starts_loaded = 0
@@ -103,18 +103,43 @@
 	caliber = CALIBER_PISTOL_SMALL
 	silenced = 1
 	weight = 0.85
-	magazine_type = /obj/item/ammo_magazine/pistol/small
-	allowed_magazines = list(/obj/item/ammo_magazine/pistol/small)
+	magazine_type = /obj/item/ammo_magazine/plinker_pistol
+	allowed_magazines = list(/obj/item/ammo_magazine/plinker_pistol)
 	ammo_indicator = FALSE
 	waterproof = TRUE
 	fire_delay = 2
 	muzzle_flash_intensity = 3
 
 /obj/item/gun/projectile/pistol/low_caliber/loadout
-	magazine_type = /obj/item/ammo_magazine/pistol/small
+	magazine_type = /obj/item/ammo_magazine/plinker_pistol/practice
 
 /obj/item/gun/projectile/pistol/low_caliber/empty
 	starts_loaded = 0
+
+/obj/item/gun/projectile/pistol/taser
+	name = "Zeus stun gun"
+	desc = "A ShakTac Zeus taser, proudly labeled as a \"ranged non-lethal takedown tool\" by the manufacturer. Fires some electrodes to incapacitate the target, commonly used by cops all across Sirius. Warning: may cause serious injury or death in certain cases."
+	russian_desc = "Тазер ШахТак \"Зевс\", описываемый производителем, как \"дальнобойное нелетальное средство задержания\". Выстреливает в цель заряженными электродами, часто используется полицией по всему Сириусу. Внимание: в некоторых случаях может привести к серьёзным ранениям и смерти."
+	icon = 'icons/obj/guns/zeus_taser.dmi'
+	load_method = SINGLE_CASING
+	max_shells = 2
+	w_class = ITEM_SIZE_NORMAL
+	weight = 0.5
+	ammo_type = /obj/item/ammo_casing/taser
+	waterproof = FALSE
+	fire_delay = 20
+	muzzle_flash_intensity = 0
+	silenced = TRUE
+
+/obj/item/gun/projectile/taser/update_base_icon()
+	var/base_state = get_world_inventory_state()
+	if(length(loaded))
+		if(length(loaded) == 2)
+			icon_state = base_state
+		else
+			icon_state = "[base_state]-1"
+	else
+		icon_state = "[base_state]-empty"
 
 /obj/item/gun/projectile/pistol/gyro_rocket
 	name = "REF-V4"
@@ -123,8 +148,8 @@
 	w_class = ITEM_SIZE_NORMAL
 	weight = 1.7
 	magazine_type = null
-	allowed_magazines = list(/obj/item/ammo_magazine/pistol)
-	magazine_type = /obj/item/ammo_magazine/pistol
+	allowed_magazines = list(/obj/item/ammo_magazine/medium_pistol)
+	magazine_type = /obj/item/ammo_magazine/medium_pistol
 	ammo_indicator = FALSE
 	waterproof = TRUE
 	fire_delay = 3

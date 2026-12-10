@@ -22,9 +22,9 @@
 								/obj/item/gun/projectile/shotgun/pump= TRADER_SUBTYPES_ONLY,
 								/obj/item/ammo_magazine                     = TRADER_SUBTYPES_ONLY,
 								/obj/item/ammo_magazine/rifle/empty          = TRADER_BLACKLIST,
-								/obj/item/ammo_magazine/pistol/small/empty         = TRADER_BLACKLIST,
-								/obj/item/ammo_magazine/pistol/empty         = TRADER_BLACKLIST,
-								/obj/item/ammo_magazine/box/pistol/empty       = TRADER_BLACKLIST,
+								/obj/item/ammo_magazine/plinker_pistol/empty         = TRADER_BLACKLIST,
+								/obj/item/ammo_magazine/medium_pistol/empty         = TRADER_BLACKLIST,
+								/obj/item/ammo_magazine/box/medium_pistol/empty       = TRADER_BLACKLIST,
 								/obj/item/ammo_magazine/smg/empty        = TRADER_BLACKLIST,
 								/obj/item/clothing/accessory/storage/holster        = TRADER_ALL)
 

@@ -19,7 +19,7 @@
 	hands = list(/obj/item/gun/projectile/pistol/gyro_rocket)
 	l_pocket = /obj/item/communications/pocket_radio
 	backpack_contents = list(
-		/obj/item/ammo_magazine/pistol = 2,
+		/obj/item/ammo_magazine/medium_pistol = 2,
 		/obj/item/clothing/head/helmet/merc/lima_guard = 1,
 		/obj/item/clothing/suit/armor/vest/heavy/lima_guard = 1
 	)

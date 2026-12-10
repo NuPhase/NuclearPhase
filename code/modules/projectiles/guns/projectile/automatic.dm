@@ -1,10 +1,11 @@
 /obj/item/gun/projectile/automatic/smg
 	name = "Viper 7 SMG"
 	desc = "A BlasTech Viper 7. A full-size submachine gun chambered in 10x21mm Auto and a premier choice for up-arming law enforcement officers. Well-balanced and reliable - the staple of rebel cops."
+	russian_desc = "БласТэк Вайпер 7. Полноразмерный ПП под патрон 10x21мм Авто, часто встречающийся в арсенале полиции и других организаций. Сбалансированный и надёжный."
 	icon = 'icons/obj/guns/viper_smg.dmi'
 	icon_state = ICON_STATE_WORLD
 	safety_icon = "safety"
-	w_class = ITEM_SIZE_NORMAL
+	w_class = ITEM_SIZE_LARGE
 	caliber = CALIBER_PISTOL
 	origin_tech = @'{"combat":5,"materials":2}'
 	slot_flags = SLOT_LOWER_BODY|SLOT_BACK
@@ -49,6 +50,7 @@
 /obj/item/gun/projectile/automatic/smg/piercer
 	name = "Borschevik SMG"
 	desc = "A ShakTac Borschevik. A compact, versatile submachine gun chambered in 9x20mm, excellent for any close quarters engagements, as well as occasional infantry use."
+	russian_desc = "ШахТак Борщевик. Компактный многоцелевой ПП под патрон 9x20мм, прекрасно подходящий для боя в закрытых пространствах. Изредка встречается в руках пехоты."
 	icon = 'icons/obj/guns/mp16.dmi'
 	icon_state = ICON_STATE_WORLD
 	safety_icon = "safety"
@@ -83,9 +85,9 @@
 	starts_loaded = 0
 
 /obj/item/gun/projectile/automatic/assault_rifle
-	name = "M8 automatic carbine"
-	desc = "An Arisaka Arms M8. A fully automatic infantry carbine chambered in 6.5x35mm SSA caseless and the first new design to ever pass Sirius Standard Arms regulations. Widespread, widely used and plentiful in surplus stocks."
-	russian_desc = "Арисака Армс М8. Полностью автоматический пехотный карабин под безгильзовый патрон 6.5x35мм SSA и первая модель производства Сириуса, прошедшая требования госкоммиссии. Встречается повсеместно."
+	name = "M8/C automatic carbine"
+	desc = "An Arisaka Arms M8/C. A fully automatic infantry carbine chambered in 5.5x35mm SSA caseless and the first new design to ever pass Sirius Standard Arms regulations. Widespread, widely used and plentiful in surplus stocks."
+	russian_desc = "Арисака Армс M8/C. Полностью автоматический пехотный карабин под безгильзовый патрон 5.5x35мм SSA и первая модель производства Сириуса, прошедшая требования госкоммиссии. Встречается повсеместно."
 	icon = 'icons/obj/guns/automatic_rifle.dmi'
 	w_class = ITEM_SIZE_HUGE
 	force = 10
@@ -127,6 +129,18 @@
 			icon_state = "[get_world_inventory_state()]-empty"
 	else
 		icon_state = get_world_inventory_state()
+
+/obj/item/gun/projectile/automatic/assault_rifle/proc/toggle_auto_eject(mob/user)
+	set category = "Object"
+	set name = "Toggle Mag Auto-Ejection"
+	set popup_menu = 1
+
+	if(!auto_eject)
+		to_chat(user, SPAN_NOTICE("You press a button on [src] and switch the magazine auto-ejector off."))
+	else
+		to_chat(user, SPAN_NOTICE("You press a button on [src] and switch the magazine auto-ejector on."))
+	playsound(src.loc, 'sound/weapons/flipblade.ogg', 50, 1)
+	auto_eject = !auto_eject
 
 /obj/item/gun/projectile/automatic/assault_rifle/empty
 	starts_loaded = 0
@@ -179,9 +193,9 @@
 	w_class = ITEM_SIZE_NORMAL
 	caliber = CALIBER_PISTOL_SMALL
 	slot_flags = SLOT_LOWER_BODY
-	ammo_type = /obj/item/ammo_casing/pistol/small
+	ammo_type = /obj/item/ammo_casing/plinker_pistol
 	load_method = MAGAZINE
-	allowed_magazines = list(/obj/item/ammo_magazine/pistol/small, /obj/item/ammo_magazine/pistol/small/shock)
+	allowed_magazines = list(/obj/item/ammo_magazine/plinker_pistol)
 	accuracy_power = 7
 	one_hand_penalty = 2
 	bulk = 1.5

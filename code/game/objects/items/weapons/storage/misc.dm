@@ -198,7 +198,9 @@
 	max_storage_space = DEFAULT_LARGEBOX_STORAGE
 	startswith = list(
 		/obj/item/gun/projectile/pistol/military_service/empty = 1,
-		/obj/item/ammo_magazine/pistol = 6
+		/obj/item/ammo_magazine/medium_pistol = 3,
+		/obj/item/ammo_magazine/medium_pistol/fhp = 1,
+		/obj/item/ammo_magazine/medium_pistol/rubber = 2
 	)
 
 /obj/item/storage/guncase/small_pistol
@@ -207,15 +209,57 @@
 	max_storage_space = DEFAULT_LARGEBOX_STORAGE
 	startswith = list(
 		/obj/item/gun/projectile/pistol/low_caliber/empty = 1,
-		/obj/item/ammo_magazine/pistol/small = 6
+		/obj/item/ammo_magazine/plinker_pistol = 4,
+		/obj/item/ammo_magazine/plinker_pistol/rubber = 2,
+	)
+
+/obj/item/storage/guncase/pocket_revolver
+	name = "pocket revolver case"
+	desc = "A sturdy storage case for firearms. This one is labeled \"Pocket Special .40 Auto\"."
+	max_storage_space = DEFAULT_LARGEBOX_STORAGE
+	startswith = list(
+		/obj/item/gun/projectile/revolver/pocket/empty = 1,
+		/obj/item/ammo_magazine/speedloader/medium_pistol = 3,
+		/obj/item/ammo_magazine/speedloader/medium_pistol/fhp = 2
+	)
+
+/obj/item/storage/guncase/heavy_revolver
+	name = "heavy revolver case"
+	desc = "A sturdy storage case for firearms. This one is labeled \"M33 Harry .45 NMag\"."
+	max_storage_space = DEFAULT_LARGEBOX_STORAGE
+	startswith = list(
+		/obj/item/gun/projectile/revolver/empty = 1,
+		/obj/item/ammo_magazine/speedloader = 3,
+		/obj/item/ammo_magazine/speedloader/jhp = 2
+	)
+
+/obj/item/storage/guncase/bolt_action
+	name = "bolt-action rifle case"
+	desc = "A sturdy storage case for firearms. This one is labeled \"M3 Mosin .308 SSA\"."
+	startswith = list(
+		/obj/item/gun/projectile/bolt_action/empty = 1,
+		/obj/item/ammo_magazine/shotholder/heavy_rifle = 3,
+		/obj/item/ammo_magazine/shotholder/heavy_rifle/hp = 1
+	)
+
+/obj/item/storage/guncase/lever_action
+	name = "lever-action rifle case"
+	desc = "A sturdy storage case for firearms. This one is labeled \"M13 Armstrong .45 NMag\"."
+	startswith = list(
+		/obj/item/gun/projectile/bolt_action/lever_action/empty = 1,
+		/obj/item/ammo_magazine/shotholder/heavy_pistol = 3,
+		/obj/item/ammo_magazine/shotholder/heavy_pistol/jhp = 1
 	)
 
 /obj/item/storage/guncase/blue/smg
 	name = "police SMG case"
 	desc = "A sturdy storage case for firearms. This one is labeled \"Viper 7 .40 Auto\"."
 	startswith = list(
-		/obj/item/gun/projectile/automatic/smg = 1,
-		/obj/item/ammo_magazine/smg/medium_pistol = 6
+		/obj/item/gun/projectile/automatic/smg/empty = 1,
+		/obj/item/ammo_magazine/smg/medium_pistol = 3,
+		/obj/item/ammo_magazine/smg/medium_pistol/ap = 1,
+		/obj/item/ammo_magazine/smg/medium_pistol/fhp = 1,
+		/obj/item/ammo_magazine/smg/medium_pistol/rubber = 1
 	)
 
 /obj/item/storage/guncase/blue/smg_piercer
@@ -229,13 +273,14 @@
 
 /obj/item/storage/guncase/blue/assault_rifle
 	name = "automatic carbine case"
-	desc = "A sturdy storage case for firearms. This one is labeled \"M8 Carbine .255 SSA\"."
+	desc = "A sturdy storage case for firearms. This one is labeled \"M8 Carbine .223 SSA\"."
 	startswith = list(
 		/obj/item/gun/projectile/automatic/assault_rifle/empty = 1,
 		/obj/item/ammo_magazine/medium_rifle = 3,
 		/obj/item/ammo_magazine/medium_rifle/ap = 2,
 		/obj/item/ammo_magazine/medium_rifle/hp = 1
 	)
+
 /*
 /obj/item/storage/guncase/blue/snapdragon
 	name = "snapdragon rifle case"

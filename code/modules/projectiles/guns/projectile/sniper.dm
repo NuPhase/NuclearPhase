@@ -64,8 +64,9 @@
 	weight = 8.9
 
 /obj/item/gun/projectile/sniper/semiauto
-	name = "AMR GEN-1"
-	desc = "A semi-automatic sniper rifle. Chambered in 50BMG."
+	name = "Dozor AM rifle"
+	desc = "A ShakTac Dozor Model IV. A semi-automatic anti-materiel rifle chambered in .416 Magnum - the prime choice for making golfball-sized holes in people and vehicles at extreme ranges."
+	russian_desc = "ШахТак \"Дозор\" модели IV. Полуавтоматическая крупнокалиберная винтовка под патрон .416 Магнум - лучший инструмент для прорубания больших дырок в людях и транспортных средствах на огромном расстоянии."
 	icon = 'icons/obj/guns/m82.dmi'
 	w_class = ITEM_SIZE_HUGE
 	force = 10
@@ -96,6 +97,9 @@
 
 /obj/item/gun/projectile/sniper/semiauto/update_base_icon()
 	if(ammo_magazine)
-		icon_state = "[get_world_inventory_state()]-loaded"
+		if(ammo_magazine.stored_ammo.len)
+			icon_state = "[get_world_inventory_state()]-loaded"
+		else
+			icon_state = "[get_world_inventory_state()]-empty"
 	else
 		icon_state = get_world_inventory_state()
