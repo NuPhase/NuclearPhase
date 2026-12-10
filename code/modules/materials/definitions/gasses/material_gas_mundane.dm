@@ -299,6 +299,7 @@
 	gas_flags = XGM_GAS_OXIDIZER
 	oxidizer_power = 8
 	gas_overlay_limit = 0.01
+	toxicity = 800
 
 /decl/material/gas/methane
 	name = "methane"

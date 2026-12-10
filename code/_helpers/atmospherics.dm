@@ -25,5 +25,21 @@
 	var/kj_kg = a + (b*temperature) - (temperature**c) //kj/kg
 	return kj_kg * 1000 * 0.018015 // convert to j/mol
 
+// takes in an assoclist of mat_decl = moles and vomits out mat_decl = ml
+/proc/mole_assoc_to_ml(list/mole_pairs)
+	var/list/return_list = list()
+	for(var/mat_type in mole_pairs)
+		var/decl/material/mat = GET_DECL(mat_type)
+		return_list[mat_type] = mole_pairs[mat_type] * mat.molar_volume
+	return return_list
+
+// takes in an assoclist of mat_decl = ml and vomits out mat_decl = moles
+/proc/ml_assoc_to_moles(list/mole_pairs)
+	var/list/return_list = list()
+	for(var/mat_type in mole_pairs)
+		var/decl/material/mat = GET_DECL(mat_type)
+		return_list[mat_type] = mole_pairs[mat_type] / mat.molar_volume
+	return return_list
+
 #define KJ * 1000
 #define MJ * 1000000

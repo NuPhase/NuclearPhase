@@ -722,7 +722,8 @@
 			for(var/obj/item/I in src)
 				if(I.contaminated)
 					total_contamination += vsc.contaminant_control.CONTAMINATION_LOSS
-			adjustToxLoss(total_contamination)
+			if(total_contamination)
+				adjustToxLoss(total_contamination)
 
 		// nutrition decrease
 		if(nutrition > 0)

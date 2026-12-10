@@ -81,6 +81,14 @@ var/global/obj/temp_reagents_holder = new
 		act_coef = R.reactivity_coefficient
 	return min(act_coef + ((t_diff**2) * c_mod), 1)
 
+/datum/reagents/proc/process_oxidation_reactions(obj/owner, temperature)
+	var/list/return_list = SSreactions.process_reaction_oxidation(ml_assoc_to_moles(reagent_volumes), temperature, total_volume*4.17, get_pressure(), maximum_volume*0.001)
+	if(!return_list)
+		CRASH("process_oxidation_reactions didn't return a list")
+	reagent_volumes = mole_assoc_to_ml(return_list[1])
+	if(owner)
+		owner.temperature = return_list[2]
+
 /datum/reagents/proc/process_reactions()
 
 	var/atom/location = get_reaction_loc()
@@ -93,6 +101,8 @@ var/global/obj/temp_reagents_holder = new
 	var/list/eligible_reactions = list()
 
 	var/temperature = location?.temperature || T20C
+	if(temperature > 40 CELSIUS && total_volume)
+		process_oxidation_reactions(location, temperature)
 	for(var/thing in reagent_volumes)
 		var/decl/material/R = GET_DECL(thing)
 
