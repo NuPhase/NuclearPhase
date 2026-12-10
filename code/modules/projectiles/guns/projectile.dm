@@ -92,18 +92,18 @@
 			if(M.get_sound_volume_multiplier() <= 0.5)
 				ear_safety += 2
 			if(istype(M.get_equipped_item(slot_head_str), /obj/item/clothing/head/helmet))
-				ear_safety += 1
+				ear_safety += 2
 
 		//Now applying sound
 		if(ear_safety)
 			if(ear_safety < 2 && get_dist(M, T) <= 2)
-				//SET_STATUS_MAX(M, STAT_CONFUSE, 3)
+				SET_STATUS_MAX(M, STAT_CONFUSE, 3)
 				SET_STATUS_MAX(M, STAT_TINNITUS, rand(0, 5))
 				SET_STATUS_MAX(M, STAT_DEAF, 10)
 
 		else if(get_dist(M, T) <= 2)
-			//SET_STATUS_MAX(M, STAT_STUN, 3)
-			//SET_STATUS_MAX(M, STAT_CONFUSE, 8)
+			SET_STATUS_MAX(M, STAT_STUN, 3)
+			SET_STATUS_MAX(M, STAT_CONFUSE, 8)
 			SET_STATUS_MAX(M, STAT_TINNITUS, rand(0, 5))
 			SET_STATUS_MAX(M, STAT_DEAF, 10)
 

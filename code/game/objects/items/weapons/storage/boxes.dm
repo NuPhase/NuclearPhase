@@ -194,7 +194,7 @@
 	startswith = list(/obj/item/ammo_magazine/heavy_sniper/ratshot = 6)
 
 /obj/item/storage/box/ammo/smg
-	name = "box of .35 FMJ SMG magazines"
+	name = "box of .40 FMJ SMG magazines"
 	desc = "A sturdy metal box labeled .40 AUTO - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
 	startswith = list(/obj/item/ammo_magazine/smg/medium_pistol = 6)
 

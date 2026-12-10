@@ -130,6 +130,10 @@
 	else
 		icon_state = get_world_inventory_state()
 
+/obj/item/gun/projectile/shotgun/automatic/assault_rifle/Initialize()
+	..()
+	verbs += /obj/item/gun/projectile/automatic/assault_rifle/proc/toggle_auto_eject
+
 /obj/item/gun/projectile/automatic/assault_rifle/proc/toggle_auto_eject(mob/user)
 	set category = "Object"
 	set name = "Toggle Mag Auto-Ejection"

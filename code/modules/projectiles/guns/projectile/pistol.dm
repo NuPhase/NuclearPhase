@@ -124,6 +124,7 @@
 	load_method = SINGLE_CASING
 	max_shells = 2
 	w_class = ITEM_SIZE_NORMAL
+	caliber = CALIBER_TASER
 	weight = 0.5
 	ammo_type = /obj/item/ammo_casing/taser
 	waterproof = FALSE
@@ -131,15 +132,18 @@
 	muzzle_flash_intensity = 0
 	silenced = TRUE
 
-/obj/item/gun/projectile/taser/update_base_icon()
+/obj/item/gun/projectile/pistol/taser/update_base_icon()
 	var/base_state = get_world_inventory_state()
 	if(length(loaded))
 		if(length(loaded) == 2)
-			icon_state = base_state
+			icon_state = "[base_state]-2"
 		else
 			icon_state = "[base_state]-1"
 	else
-		icon_state = "[base_state]-empty"
+		icon_state = base_state
+
+/obj/item/gun/projectile/pistol/taser/empty
+	starts_loaded = 0
 
 /obj/item/gun/projectile/pistol/gyro_rocket
 	name = "REF-V4"

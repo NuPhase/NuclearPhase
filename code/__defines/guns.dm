@@ -7,7 +7,7 @@
 #define CALIBER_PISTOL_LASBULB   "11mm lasbulb"
 
 #define CALIBER_RIFLE_PIERCER	 "4.7x31mm"
-#define CALIBER_RIFLE            "6.5x35mm"
+#define CALIBER_RIFLE            "5.5x35mm"
 #define CALIBER_RIFLE_SNAPDRAGON "5.56mm"
 #define CALIBER_RIFLE_HEAVY		 "7.62x40mm"
 #define CALIBER_ANTI_MATERIEL    "10.56x66mm"

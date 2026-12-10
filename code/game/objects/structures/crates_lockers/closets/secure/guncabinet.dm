@@ -61,9 +61,10 @@
 		/obj/item/storage/guncase/blue/smg,
 		/obj/item/storage/guncase/blue/smg,
 		/obj/item/storage/guncase/blue/smg,
-		/obj/item/storage/guncase/blue/smg,
 		/obj/item/storage/box/ammo/smg,
-		/obj/item/storage/box/ammo/smg
+		/obj/item/storage/box/ammo/smg,
+		/obj/item/storage/box/ammo/smg_ap,
+		/obj/item/storage/box/ammo/smg_fhp
 	)
 
 /obj/structure/closet/secure_closet/guncabinet/shotgun
@@ -71,8 +72,13 @@
 
 /obj/structure/closet/secure_closet/guncabinet/shotgun/WillContain()
 	return list(
-		/obj/item/gun/projectile/shotgun/pump,
-		/obj/item/ammo_magazine/shotholder/riot
+		/obj/item/gun/projectile/shotgun/pump/semiauto/empty,
+		/obj/item/gun/projectile/shotgun/pump/semiauto/empty,
+		/obj/item/gun/projectile/shotgun/pump/empty,
+		/obj/item/storage/box/ammo/shotgunammo,
+		/obj/item/storage/box/ammo/shotgunshells,
+		/obj/item/storage/box/ammo/shotgunshells,
+		/obj/item/storage/box/ammo/beanbags
 	)
 
 /obj/structure/closet/secure_closet/guncabinet/rifle
