@@ -19,8 +19,8 @@
 	color = COLOR_BABY_BLUE
 
 /obj/item/clothing/suit/storage/toggle/labcoat/cmoalt
-	name = "chief medical officer labcoat"
-	desc = "A labcoat with command blue highlights."
+	name = "LO labcoat"
+	desc = "A labcoat with blue LO highlights."
 	icon = 'icons/clothing/suit/labcoat/cmo.dmi'
 
 /obj/item/clothing/suit/storage/toggle/labcoat/mad
@@ -60,4 +60,3 @@
 	body_parts_covered = SLOT_UPPER_BODY|SLOT_LOWER_BODY|SLOT_LEGS|SLOT_ARMS
 	markings_color = COLOR_BOTTLE_GREEN
 	markings_icon = "_marking"
-	

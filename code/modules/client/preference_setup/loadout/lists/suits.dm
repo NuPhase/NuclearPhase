@@ -48,7 +48,8 @@
 	LAZYINITLIST(.[/datum/gear_tweak/path/specified_types_list])
 	.[/datum/gear_tweak/path/specified_types_list] |= list(
 		/obj/item/clothing/suit/storage/toggle/labcoat,
-		/obj/item/clothing/suit/storage/toggle/labcoat/blue
+		/obj/item/clothing/suit/storage/toggle/labcoat/blue,
+		/obj/item/clothing/suit/storage/toggle/labcoat/cmoalt
 	)
 
 
