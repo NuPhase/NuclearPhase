@@ -454,3 +454,8 @@
 	material = /decl/material/solid/graphene_cloth
 	ironed_state = WRINKLES_NONE
 	temperature_coefficient = CLOTHING_TEMP_COEF_ABOVE_AVG
+
+/obj/item/clothing/under/custom/xingchen_suit
+	name = "modified RO suit"
+	desc = "A heavily modified RO issue suit."
+	icon = 'icons/clothing/under/xingchen.dmi'
