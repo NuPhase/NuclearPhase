@@ -82,6 +82,8 @@ SUBSYSTEM_DEF(autotranslate)
 
 	var/http_address = get_config_value(/decl/config/text/translate_url)
 	var/http_key = get_config_value(/decl/config/text/translate_token)
+	if(!http_key)
+		return
 
 	var/result
 	if(world.system_type == UNIX)
