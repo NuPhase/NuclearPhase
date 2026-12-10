@@ -23,6 +23,11 @@
 	id_type = /obj/item/card/id/cargo
 	pda_type = /obj/item/modular_computer/pda/cargo
 
+/decl/hierarchy/outfit/job/cargo/cargo_tech/saf
+	name = "Job - Cargo technician, SAF"
+	uniform = /obj/item/clothing/under/tactical
+	shoes = /obj/item/clothing/shoes/jackboots
+
 /decl/hierarchy/outfit/job/cargo/mining
 	name = "Job - Shaft miner"
 	uniform = /obj/item/clothing/under/miner

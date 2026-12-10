@@ -27,9 +27,18 @@
 
 /datum/job/administration/ceo
 	title = "Chief Executive Officer"
+	alt_titles = list("Commanding Officer")
 	total_positions = 1
 	spawn_positions = 1
 	outfit_type = /decl/hierarchy/outfit/job/ceo
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/ceo/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/o6
+		)
 	access = list(
 		access_security,
 		access_sec_doors,
@@ -109,9 +118,18 @@
 /datum/job/administration/coo
 	title = "Chief Operations Officer"
 	supervisors = "the CEO"
+	alt_titles = list("Executive Officer")
 	total_positions = 1
 	spawn_positions = 1
 	outfit_type = /decl/hierarchy/outfit/job/coo
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/coo/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/o5
+		)
 	access = list(
 		access_security,
 		access_armory,
@@ -264,6 +282,14 @@
 	supervisors = "the COO"
 	total_positions = 1
 	spawn_positions = 1
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/sdd/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/o4
+		)
 	skill_points = 45
 	access = list(
 		access_security,

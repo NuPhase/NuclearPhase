@@ -12,10 +12,21 @@
 	hands = list(/obj/item/clipboard)
 	pda_type = /obj/item/modular_computer/pda/heads
 
+/decl/hierarchy/outfit/job/science/rd/saf
+	name = "Job - Chief Science Officer, SAF"
+	uniform = /obj/item/clothing/under/tactical
+	shoes = /obj/item/clothing/shoes/jackboots
+
 /decl/hierarchy/outfit/job/science/scientist
 	name = "Job - Scientist"
 	uniform = /obj/item/clothing/under/color/white
 	suit = /obj/item/clothing/suit/storage/toggle/labcoat/science
+
+/decl/hierarchy/outfit/job/science/scientist/saf
+	name = "Job - Scientist, SAF"
+	uniform = /obj/item/clothing/under/tactical
+	shoes = /obj/item/clothing/shoes/jackboots
+	suit = /obj/item/clothing/suit/storage/toggle/labcoat
 
 /decl/hierarchy/outfit/job/science/roboticist
 	name = "Job - Roboticist"

@@ -48,6 +48,14 @@
 	selection_color = "#138baf"
 	skill_points = 45
 	outfit_type = /decl/hierarchy/outfit/job/science/rd
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/science/rd/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/o5
+		)
 	access = list(
 		access_medical,
 		access_medical_equip,
@@ -128,6 +136,14 @@
 	selection_color = "#1887a8"
 	skill_points = 40
 	outfit_type = /decl/hierarchy/outfit/job/science/rd
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/science/rd/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/o4
+		)
 	access = list(
 		access_medical,
 		access_medical_equip,
@@ -256,13 +272,12 @@
 	)
 	allowed_branches = list(
 		/datum/mil_branch/civ,
-		/datum/mil_branch/army
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/science/scientist/saf
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/e3,
-		/datum/mil_rank/army/e4,
-		/datum/mil_rank/army/e5
+		/datum/mil_rank/army/o2,
+		/datum/mil_rank/army/o3
 		)
 	access = list(
 		access_medical,
@@ -325,13 +340,13 @@
 	)
 	allowed_branches = list(
 		/datum/mil_branch/civ,
-		/datum/mil_branch/army
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/science/scientist/saf
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/e2,
-		/datum/mil_rank/army/e3,
-		/datum/mil_rank/army/e4
+		/datum/mil_rank/army/o1,
+		/datum/mil_rank/army/o2,
+		/datum/mil_rank/army/o3
 		)
 	access = list(
 		access_medical,
@@ -390,13 +405,14 @@
 	)
 	allowed_branches = list(
 		/datum/mil_branch/civ,
-		/datum/mil_branch/army
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/science/scientist/saf
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
 		/datum/mil_rank/army/e1,
 		/datum/mil_rank/army/e2,
-		/datum/mil_rank/army/e3
+		/datum/mil_rank/army/e3,
+		/datum/mil_rank/army/e4
 		)
 	access = list(
 		access_medical,

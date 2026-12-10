@@ -23,6 +23,14 @@
 	supervisors = "the Chief Operations Officer and Chief Security Officer"
 	selection_color = "#a52041"
 	outfit_type = /decl/hierarchy/outfit/job/faid
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/faid/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/o3
+		)
 	access = list(
 		access_eva,
 		access_tech_storage,
@@ -62,6 +70,14 @@
 	supervisors = "the Chief Operations Officer and Reactor Operations Director"
 	selection_color = "#a52041"
 	outfit_type = /decl/hierarchy/outfit/job/engineering/chief_engineer
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/engineering/chief_engineer/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/o3
+		)
 	access = list(
 		access_eva,
 		access_tech_storage,
@@ -110,7 +126,7 @@
 	)
 	allowed_branches = list(
 		/datum/mil_branch/civ,
-		/datum/mil_branch/army
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/sdd/saf
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
@@ -153,7 +169,7 @@
 	outfit_type = /decl/hierarchy/outfit/job/service/janitor
 	allowed_branches = list(
 		/datum/mil_branch/civ,
-		/datum/mil_branch/army
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/service/janitor/saf
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
@@ -187,13 +203,14 @@
 	outfit_type = /decl/hierarchy/outfit/job/service/chef
 	allowed_branches = list(
 		/datum/mil_branch/civ,
-		/datum/mil_branch/army
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/service/chef/saf
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
 		/datum/mil_rank/army/e1,
 		/datum/mil_rank/army/e2,
-		/datum/mil_rank/army/e3
+		/datum/mil_rank/army/e3,
+		/datum/mil_rank/army/e4
 		)
 	min_skill = list(
 		SKILL_LITERACY  = SKILL_ADEPT,
@@ -220,16 +237,16 @@
 		access_mining
 	)
 	alt_titles = list("Logistician", "Logistics Specialist", "Logistics Coordinator")
-	outfit_type = /decl/hierarchy/outfit/job/service/chef
+	outfit_type = /decl/hierarchy/outfit/job/cargo/cargo_tech
 	allowed_branches = list(
 		/datum/mil_branch/civ,
-		/datum/mil_branch/army
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/cargo/cargo_tech/saf
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/e1,
 		/datum/mil_rank/army/e2,
-		/datum/mil_rank/army/e3
+		/datum/mil_rank/army/e3,
+		/datum/mil_rank/army/e4
 		)
 	min_skill = list(
 		SKILL_LITERACY  = SKILL_ADEPT,

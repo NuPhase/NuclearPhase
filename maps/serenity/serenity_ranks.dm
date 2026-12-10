@@ -56,7 +56,10 @@
 		/datum/mil_rank/army/e6,
 		/datum/mil_rank/army/o1,
 		/datum/mil_rank/army/o2,
-		/datum/mil_rank/army/o3
+		/datum/mil_rank/army/o3,
+		/datum/mil_rank/army/o4,
+		/datum/mil_rank/army/o5,
+		/datum/mil_rank/army/o6
 	)
 
 

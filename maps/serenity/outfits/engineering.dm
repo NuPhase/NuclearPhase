@@ -18,9 +18,19 @@
 	id_type = /obj/item/card/id/silver
 	pda_type = /obj/item/modular_computer/pda/heads
 
+/decl/hierarchy/outfit/job/rod/saf
+	name = "Job - Reactor Operations Director, SAF"
+	uniform = /obj/item/clothing/under/tactical
+	shoes = /obj/item/clothing/shoes/jackboots
+
 /decl/hierarchy/outfit/job/rod/assistant
 	name = "Job - Reactor Operations Assistant Director"
 	uniform = /obj/item/clothing/under/vice
+
+/decl/hierarchy/outfit/job/rod/assistant/saf
+	name = "Job - Reactor Operations Assistant Director, SAF"
+	uniform = /obj/item/clothing/under/tactical
+	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/engineering/chief_engineer
 	name = "Job - Reactor Chief Engineer"
@@ -28,6 +38,11 @@
 	uniform = /obj/item/clothing/under/executive/zeng/head
 	id_type = /obj/item/card/id/silver
 	pda_type = /obj/item/modular_computer/pda/heads/ce
+
+/decl/hierarchy/outfit/job/engineering/chief_engineer/saf
+	name = "Job - Reactor Chief Engineer, SAF"
+	uniform = /obj/item/clothing/under/tactical
+	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/engineering/rmd
 	name = "Job - Reactor Maintenance Director"
@@ -37,11 +52,21 @@
 	id_type = /obj/item/card/id/silver
 	pda_type = /obj/item/modular_computer/pda/heads/ce
 
+/decl/hierarchy/outfit/job/engineering/rmd/saf
+	name = "Job - Reactor Maintenance Director, SAF"
+	uniform = /obj/item/clothing/under/tactical
+	shoes = /obj/item/clothing/shoes/jackboots
+
 /decl/hierarchy/outfit/job/engineering/ros
 	name = "Job - Reactor Operations Specialist"
 	head = /obj/item/clothing/head/hardhat/white
 	uniform = /obj/item/clothing/under/executive/zeng
 	pda_type = /obj/item/modular_computer/pda/engineering
+
+/decl/hierarchy/outfit/job/engineering/ros/saf
+	name = "Job - Reactor Operations Specialist, SAF"
+	uniform = /obj/item/clothing/under/tactical
+	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/engineering/engineer
 	name = "Job - Engineer"
@@ -49,6 +74,11 @@
 	uniform = /obj/item/clothing/under/engineer
 	r_pocket = /obj/item/t_scanner
 	pda_type = /obj/item/modular_computer/pda/engineering
+
+/decl/hierarchy/outfit/job/engineering/engineer/saf
+	name = "Job - Engineer, SAF"
+	uniform = /obj/item/clothing/under/tactical
+	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/engineering/engineer_trainee
 	name = "Job - Engineer trainee"
