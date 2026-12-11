@@ -66,7 +66,7 @@
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/o5
+		/datum/mil_rank/army/eng/o5
 		)
 	access = list(
 		access_engine,
@@ -129,7 +129,7 @@
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/o4
+		/datum/mil_rank/army/eng/o4
 		)
 	access = list(
 		access_engine,
@@ -193,8 +193,8 @@
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/o2,
-		/datum/mil_rank/army/o3
+		/datum/mil_rank/army/eng/o2,
+		/datum/mil_rank/army/eng/o3
 		)
 	skill_points = 43
 	required_whitelists = list(/decl/whitelist/engineering_high)
@@ -216,7 +216,7 @@
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/o1
+		/datum/mil_rank/army/eng/o1
 		)
 	skill_points = 40
 	required_whitelists = list(/decl/whitelist/engineering_low)
@@ -239,8 +239,10 @@
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/e4,
-		/datum/mil_rank/army/e5
+		/datum/mil_rank/army/eng/e3,
+		/datum/mil_rank/army/eng/e4,
+		/datum/mil_rank/army/eng/e5,
+		/datum/mil_rank/army/eng/e6
 		)
 	skill_points = 38
 	required_whitelists = list(/decl/whitelist/engineering_low)
@@ -286,7 +288,8 @@
 		/datum/mil_rank/civ/civ,
 		/datum/mil_rank/army/e1,
 		/datum/mil_rank/army/e2,
-		/datum/mil_rank/army/e3
+		/datum/mil_rank/army/e3,
+		/datum/mil_rank/army/e4
 		)
 	skill_points = 35
 	min_skill = list(

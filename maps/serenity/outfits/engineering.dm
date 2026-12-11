@@ -20,8 +20,8 @@
 
 /decl/hierarchy/outfit/job/rod/saf
 	name = "Job - Reactor Operations Director, SAF"
-	uniform = /obj/item/clothing/under/tactical
-	shoes = /obj/item/clothing/shoes/jackboots
+	uniform = /obj/item/clothing/under/saf_service
+	shoes = /obj/item/clothing/shoes/dress
 
 /decl/hierarchy/outfit/job/rod/assistant
 	name = "Job - Reactor Operations Assistant Director"
@@ -29,7 +29,7 @@
 
 /decl/hierarchy/outfit/job/rod/assistant/saf
 	name = "Job - Reactor Operations Assistant Director, SAF"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/engineering/chief_engineer
@@ -41,7 +41,7 @@
 
 /decl/hierarchy/outfit/job/engineering/chief_engineer/saf
 	name = "Job - Reactor Chief Engineer, SAF"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/engineering/rmd
@@ -54,7 +54,7 @@
 
 /decl/hierarchy/outfit/job/engineering/rmd/saf
 	name = "Job - Reactor Maintenance Director, SAF"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/engineering/ros
@@ -65,7 +65,7 @@
 
 /decl/hierarchy/outfit/job/engineering/ros/saf
 	name = "Job - Reactor Operations Specialist, SAF"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/engineering/engineer
@@ -77,7 +77,7 @@
 
 /decl/hierarchy/outfit/job/engineering/engineer/saf
 	name = "Job - Engineer, SAF"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/engineering/engineer_trainee

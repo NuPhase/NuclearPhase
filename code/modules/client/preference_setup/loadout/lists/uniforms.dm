@@ -150,3 +150,16 @@
 /decl/loadout_option/uniform/hazard
 	name = "hazard jumpsuit"
 	path = /obj/item/clothing/under/hazard
+
+/decl/loadout_option/uniform/saf_uniforms
+	name = "SAF uniform selection"
+	path = /obj/item/clothing/under
+	allowed_branches = list(/datum/mil_branch/army)
+
+/decl/loadout_option/uniform/saf_uniforms/get_gear_tweak_options()
+	. = ..()
+	LAZYINITLIST(.[/datum/gear_tweak/path])
+	.[/datum/gear_tweak/path] |= list(
+		"utility uniform" =   /obj/item/clothing/under/saf_utility,
+		"service uniform" =    /obj/item/clothing/under/saf_service
+	)

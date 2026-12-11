@@ -25,7 +25,7 @@
 
 /decl/hierarchy/outfit/job/cargo/cargo_tech/saf
 	name = "Job - Cargo technician, SAF"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/cargo/mining

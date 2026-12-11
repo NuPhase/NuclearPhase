@@ -8,8 +8,8 @@
 
 /decl/hierarchy/outfit/job/ceo/saf
 	name = "Job - Chief Executive Officer, SAF"
-	uniform = /obj/item/clothing/under/tactical
-	shoes = /obj/item/clothing/shoes/jackboots
+	uniform = /obj/item/clothing/under/saf_service
+	shoes = /obj/item/clothing/shoes/dress
 
 /decl/hierarchy/outfit/job/coo
 	name = "Job - Chief Operations Officer"
@@ -21,8 +21,8 @@
 
 /decl/hierarchy/outfit/job/coo/saf
 	name = "Job - Chief Operations Officer, SAF"
-	uniform = /obj/item/clothing/under/tactical
-	shoes = /obj/item/clothing/shoes/jackboots
+	uniform = /obj/item/clothing/under/saf_service
+	shoes = /obj/item/clothing/shoes/dress
 
 /decl/hierarchy/outfit/job/cso
 	name = "Job - Chief Security Officer"
@@ -43,8 +43,8 @@
 
 /decl/hierarchy/outfit/job/sdd/saf
 	name = "Job - Site Deputy Director, SAF"
-	uniform = /obj/item/clothing/under/tactical
-	shoes = /obj/item/clothing/shoes/jackboots
+	uniform = /obj/item/clothing/under/saf_service
+	shoes = /obj/item/clothing/shoes/dress
 
 /decl/hierarchy/outfit/job/faid
 	name = "Job - Facility AI Director"
@@ -56,5 +56,5 @@
 
 /decl/hierarchy/outfit/job/faid/saf
 	name = "Job - Facility AI Director, SAF"
-	uniform = /obj/item/clothing/under/tactical
-	shoes = /obj/item/clothing/shoes/jackboots
+	uniform = /obj/item/clothing/under/saf_service
+	shoes = /obj/item/clothing/shoes/dress

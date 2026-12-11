@@ -1,6 +1,6 @@
 /decl/loadout_category/head
 	name = "Headwear"
-	
+
 /decl/loadout_option/head
 	slot = slot_head_str
 	category = /decl/loadout_category/head
@@ -149,3 +149,19 @@
 /decl/loadout_option/balaclava
 	name = "balaclava"
 	path = /obj/item/clothing/mask/balaclava
+
+/decl/loadout_option/head/saf_hats
+	name = "SAF hat selection"
+	path = /obj/item/clothing/head
+	allowed_branches = list(/datum/mil_branch/army)
+
+/decl/loadout_option/head/saf_hats/get_gear_tweak_options()
+	. = ..()
+	LAZYINITLIST(.[/datum/gear_tweak/path])
+	.[/datum/gear_tweak/path] |= list(
+		"utility cover" =   /obj/item/clothing/head/saf_utility,
+		"garrison cap" =    /obj/item/clothing/head/saf_garrison,
+		"campaign cover" =   /obj/item/clothing/head/saf_campaign,
+		"dress cover" =    /obj/item/clothing/head/saf_dress,
+		"officer dress cover" =  /obj/item/clothing/head/saf_dress_officer
+	)

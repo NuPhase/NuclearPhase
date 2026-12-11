@@ -14,8 +14,9 @@
 
 /decl/hierarchy/outfit/job/science/rd/saf
 	name = "Job - Chief Science Officer, SAF"
-	uniform = /obj/item/clothing/under/tactical
-	shoes = /obj/item/clothing/shoes/jackboots
+	uniform = /obj/item/clothing/under/saf_service
+	shoes = /obj/item/clothing/shoes/dress
+	suit = /obj/item/clothing/suit/storage/toggle/labcoat
 
 /decl/hierarchy/outfit/job/science/scientist
 	name = "Job - Scientist"
@@ -24,7 +25,13 @@
 
 /decl/hierarchy/outfit/job/science/scientist/saf
 	name = "Job - Scientist, SAF"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_service
+	shoes = /obj/item/clothing/shoes/dress
+	suit = /obj/item/clothing/suit/storage/toggle/labcoat
+
+/decl/hierarchy/outfit/job/science/science_assistant/saf
+	name = "Job - Science Assistant, SAF"
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 	suit = /obj/item/clothing/suit/storage/toggle/labcoat
 

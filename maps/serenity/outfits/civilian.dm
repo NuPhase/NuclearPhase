@@ -16,7 +16,7 @@
 
 /decl/hierarchy/outfit/job/service/chef/saf
 	name = "Job - Chef, SAF"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/service/gardener
@@ -43,7 +43,7 @@
 
 /decl/hierarchy/outfit/job/service/janitor/saf
 	name = "Job - Janitor, SAF"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 
 /decl/hierarchy/outfit/job/internal_affairs_agent

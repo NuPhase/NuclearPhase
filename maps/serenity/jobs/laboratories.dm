@@ -54,7 +54,7 @@
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/o5
+		/datum/mil_rank/army/med/o5
 		)
 	access = list(
 		access_medical,
@@ -142,7 +142,7 @@
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/o4
+		/datum/mil_rank/army/med/o4
 		)
 	access = list(
 		access_medical,
@@ -276,8 +276,8 @@
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/o2,
-		/datum/mil_rank/army/o3
+		/datum/mil_rank/army/med/o2,
+		/datum/mil_rank/army/med/o3
 		)
 	access = list(
 		access_medical,
@@ -344,9 +344,9 @@
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
-		/datum/mil_rank/army/o1,
-		/datum/mil_rank/army/o2,
-		/datum/mil_rank/army/o3
+		/datum/mil_rank/army/med/o1,
+		/datum/mil_rank/army/med/o2,
+		/datum/mil_rank/army/med/o3
 		)
 	access = list(
 		access_medical,
@@ -405,14 +405,14 @@
 	)
 	allowed_branches = list(
 		/datum/mil_branch/civ,
-		/datum/mil_branch/army = /decl/hierarchy/outfit/job/science/scientist/saf
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/science/science_assistant/saf
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
 		/datum/mil_rank/army/e1,
 		/datum/mil_rank/army/e2,
-		/datum/mil_rank/army/e3,
-		/datum/mil_rank/army/e4
+		/datum/mil_rank/army/med/e3,
+		/datum/mil_rank/army/med/e4
 		)
 	access = list(
 		access_medical,

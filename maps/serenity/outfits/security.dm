@@ -11,13 +11,13 @@
 
 /decl/hierarchy/outfit/job/security/hos
 	name = "Job - Troop Commander"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	pda_type = /obj/item/modular_computer/pda/heads
 	backpack_contents = list(/obj/item/handcuffs = 1)
 
 /decl/hierarchy/outfit/job/security/warden
 	name = "Job - Warrant Officer"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	r_pocket = /obj/item/flash
 	pda_type = /obj/item/modular_computer/pda
 
@@ -43,14 +43,14 @@
 
 /decl/hierarchy/outfit/job/security/officer
 	name = "Job - Trooper"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 	backpack_contents = list(/obj/item/flash=1, /obj/item/handcuffs)
 	pda_type = /obj/item/modular_computer/pda
 
 /decl/hierarchy/outfit/job/security/officer/armed
 	name = "Job - Trooper, Armed"
-	uniform = /obj/item/clothing/under/tactical
+	uniform = /obj/item/clothing/under/saf_utility
 	shoes = /obj/item/clothing/shoes/jackboots
 	head = /obj/item/clothing/head/helmet/tactical
 	suit = /obj/item/clothing/suit/armor/pcarrier/green/tactical
