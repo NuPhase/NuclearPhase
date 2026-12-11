@@ -1,4 +1,5 @@
 #include "items/clothing/accessories_mil.dm"
+#include "items/clothing/clothing_mil.dm"
 
 #include "jobs/administration.dm"
 #include "jobs/site_operations.dm"

@@ -14,6 +14,11 @@
 	head = /obj/item/clothing/head/chefhat
 	id_type = /obj/item/card/id/civilian
 
+/decl/hierarchy/outfit/job/service/chef/saf
+	name = "Job - Chef, SAF"
+	uniform = /obj/item/clothing/under/saf_utility
+	shoes = /obj/item/clothing/shoes/jackboots
+
 /decl/hierarchy/outfit/job/service/gardener
 	name = "Job - Gardener"
 	uniform = /obj/item/clothing/under/hydroponics
@@ -35,6 +40,12 @@
 	mask = /obj/item/clothing/mask/surgical
 	shoes = /obj/item/clothing/shoes/color/blue
 	id_type = /obj/item/card/id/civilian
+
+/decl/hierarchy/outfit/job/service/janitor/saf
+	name = "Job - Janitor, SAF"
+	uniform = /obj/item/clothing/under/saf_utility
+	shoes = /obj/item/clothing/shoes/jackboots
+
 /decl/hierarchy/outfit/job/internal_affairs_agent
 	name = "Job - Internal affairs agent"
 	uniform = /obj/item/clothing/under/internalaffairs

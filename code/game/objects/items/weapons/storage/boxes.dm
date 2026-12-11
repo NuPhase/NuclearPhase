@@ -163,29 +163,155 @@
 	name = "box of stun shells"
 	startswith = list(/obj/item/ammo_magazine/shotholder/stun = 2)
 
-/obj/item/storage/box/ammo/sniperammo
-	name = "box of sniper shells"
-	startswith = list(/obj/item/ammo_casing/shell = 7)
+/obj/item/storage/box/ammo/heavy_sniper
+	name = "box of .416 FMJ magazines"
+	desc = "A sturdy metal box labeled .416 MAG - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/heavy_sniper = 6)
+
+/obj/item/storage/box/ammo/heavy_sniper_ap
+	name = "box of .416 AP magazines"
+	desc = "A sturdy metal box labeled .416 MAG - ARMOR PIERCING.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/heavy_sniper/ap = 6)
+
+/obj/item/storage/box/ammo/heavy_sniper_tracer
+	name = "box of .416 FMJ-T magazines"
+	desc = "A sturdy metal box labeled .416 MAG - TRACER.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/heavy_sniper/tracer = 6)
+
+/obj/item/storage/box/ammo/heavy_sniper_incendiary
+	name = "box of .416 IAI-T magazines"
+	desc = "A sturdy metal box labeled .416 MAG - INCENDIARY TRACER.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/heavy_sniper/tracer/heavy = 6)
+
+/obj/item/storage/box/ammo/heavy_sniper_explosive
+	name = "box of .416 HE-T magazines"
+	desc = "A sturdy metal box labeled .416 MAG - HIGH EXPLOSIVE TRACER.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/heavy_sniper/tracer/explosive = 6)
+
+/obj/item/storage/box/ammo/heavy_sniper_ratshot
+	name = "box of .416 ratshot magazines"
+	desc = "A sturdy metal box labeled .416 MAG - RAT SHOT.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/heavy_sniper/ratshot = 6)
 
 /obj/item/storage/box/ammo/smg
-	name = "box of SMG magazines"
-	startswith = list(/obj/item/ammo_magazine/smg/c11x25 = 8)
+	name = "box of .40 FMJ SMG magazines"
+	desc = "A sturdy metal box labeled .40 AUTO - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/smg/medium_pistol = 6)
+
+/obj/item/storage/box/ammo/smg_fhp
+	name = "box of .40 FHP SMG magazines"
+	desc = "A sturdy metal box labeled .40 AUTO - FRANGIBLE HOLLOW POINT.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/smg/medium_pistol/fhp = 6)
+
+/obj/item/storage/box/ammo/smg_ap
+	name = "box of .40 AP SMG magazines"
+	desc = "A sturdy metal box labeled .40 AUTO - ARMOR PIERCING.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/smg/medium_pistol/ap = 6)
+
+/obj/item/storage/box/ammo/smg_rubber
+	name = "box of .40 rubber SMG magazines"
+	desc = "A sturdy metal box labeled .40 AUTO - RUBBER.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/smg/medium_pistol/rubber = 6)
+
+/obj/item/storage/box/ammo/piercer_smg
+	name = "box of .35 SMG magazines"
+	desc = "A sturdy metal box labeled .35 BORSCH - ARMOR PIERCING.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/smg/light_pistol = 6)
+
+/obj/item/storage/box/ammo/piercer_smg_fhp
+	name = "box of .35 SMG magazines"
+	desc = "A sturdy metal box labeled .35 BORSCH - ARMOR PIERCING.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/smg/light_pistol = 6)
 
 /obj/item/storage/box/ammo/pistol
-	name = "box of pistol magazines"
-	startswith = list(/obj/item/ammo_magazine/pistol = 10)
+	name = "box of .40 FMJ pistol magazines"
+	desc = "A sturdy metal box labeled .40 AUTO - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_pistol = 6)
+
+/obj/item/storage/box/ammo/pistol_fhp
+	name = "box of .40 FHP pistol magazines"
+	desc = "A sturdy metal box labeled .40 AUTO - FRANGIBLE HOLLOW POINT.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_pistol/fhp = 6)
+
+/obj/item/storage/box/ammo/pistol_ap
+	name = "box of .40 AP pistol magazines"
+	desc = "A sturdy metal box labeled .40 AUTO - ARMOR PIERCING.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_pistol/ap = 6)
+
+/obj/item/storage/box/ammo/pistol_rubber
+	name = "box of .40 rubber pistol magazines"
+	desc = "A sturdy metal box labeled .40 AUTO - RUBBER.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_pistol/rubber = 6)
+
+/obj/item/storage/box/ammo/plinker_pistol
+	name = "box of .23 ball pistol magazines"
+	desc = "A sturdy metal box labeled .23 PLNK - BALL.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/plinker_pistol = 6)
+
+/obj/item/storage/box/ammo/plinker_pistol_rubber
+	name = "box of .23 rubber pistol magazines"
+	desc = "A sturdy metal box labeled .23 PLNK - RUBBER.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/plinker_pistol/rubber = 6)
+
+/obj/item/storage/box/ammo/heavy_pistol
+	name = "box of .45 FMJ pistol magazines"
+	desc = "A sturdy metal box labeled .45 MAG - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/heavy_pistol = 6)
+
+/obj/item/storage/box/ammo/heavy_pistol_jhp
+	name = "box of .45 JHP pistol magazines"
+	desc = "A sturdy metal box labeled .45 MAG - JACKETED HOLLOW POINT.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/heavy_pistol/jhp = 6)
+
+/obj/item/storage/box/ammo/medium_speedloader
+	name = "box of .40 FMJ speedloaders"
+	desc = "A sturdy metal box labeled .40 AUTO - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/speedloader/medium_pistol = 6)
+
+/obj/item/storage/box/ammo/medium_speedloader_fhp
+	name = "box of .40 FHP speedloaders"
+	desc = "A sturdy metal box labeled .40 AUTO - FRANGIBLE HOLLOW POINT.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/speedloader/medium_pistol/fhp = 6)
+
+/obj/item/storage/box/ammo/heavy_speedloader
+	name = "box of .45 FMJ speedloaders"
+	desc = "A sturdy metal box labeled .45 MAG - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/speedloader = 6)
+
+/obj/item/storage/box/ammo/heavy_speedloader_jhp
+	name = "box of .45 JHP speedloaders"
+	desc = "A sturdy metal box labeled .45 MAG - JACKETED HOLLOW POINT.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/speedloader/jhp = 6)
 
 /obj/item/storage/box/ammo/rifle_fmj
-	name = "box of rifle FMJ magazines"
-	startswith = list(/obj/item/ammo_magazine/c6p8x51/fmj = 6)
+	name = "box of .223 rifle FMJ magazines"
+	desc = "A sturdy metal box labeled .223 SSA - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_rifle = 6)
 
 /obj/item/storage/box/ammo/rifle_hp
-	name = "box of rifle HP magazines"
-	startswith = list(/obj/item/ammo_magazine/c6p8x51/hp = 6)
+	name = "box of .223 rifle HP magazines"
+	desc = "A sturdy metal box labeled .223 SSA - HOLLOW POINT.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_rifle/hp = 6)
 
 /obj/item/storage/box/ammo/rifle_ap
-	name = "box of rifle AP magazines"
-	startswith = list(/obj/item/ammo_magazine/c6p8x51/ap = 6)
+	name = "box of .223 rifle AP magazines"
+	desc = "A sturdy metal box labeled .223 SSA - ARMOR PIERCING.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_rifle/ap = 6)
+
+/obj/item/storage/box/ammo/heavy_rifle_fmj
+	name = "box of .308 rifle FMJ magazines"
+	desc = "A sturdy metal box labeled .308 SSA - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_rifle = 6)
+
+/obj/item/storage/box/ammo/heavy_rifle_hp
+	name = "box of .308 rifle HP magazines"
+	desc = "A sturdy metal box labeled .308 SSA - HOLLOW POINT.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_rifle/hp = 6)
+
+/obj/item/storage/box/ammo/heavy_rifle_ap
+	name = "box of .308 rifle AP magazines"
+	desc = "A sturdy metal box labeled .308 SSA - ARMOR PIERCING.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."
+	startswith = list(/obj/item/ammo_magazine/medium_rifle/ap = 6)
 
 /obj/item/storage/box/flashbangs
 	name = "box of flashbangs"

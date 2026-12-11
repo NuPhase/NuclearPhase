@@ -64,7 +64,7 @@
 		/decl/material/solid/metal/silver = MATTER_AMOUNT_REINFORCEMENT,
 		/decl/material/solid/fiberglass = MATTER_AMOUNT_TRACE,
 		/decl/material/solid/metal/uranium = MATTER_AMOUNT_TRACE
-	) 
+	)
 
 /obj/item/storage/box/syndie_kit/chameleon
 	startswith = list(
@@ -96,7 +96,7 @@
 	startswith = list(
 		/obj/item/gun/projectile/pistol/holdout,
 		/obj/item/silencer,
-		/obj/item/ammo_magazine/pistol/small
+		/obj/item/ammo_magazine/plinker_pistol
 	)
 
 /obj/item/storage/backpack/satchel/syndie_kit/revolver
@@ -165,7 +165,7 @@
 /obj/item/storage/secure/briefcase/heavysniper
 	startswith = list(
 		/obj/item/gun/projectile/bolt_action/sniper,
-		/obj/item/storage/box/ammo/sniperammo
+		/obj/item/storage/box/ammo/heavy_sniper
 	)
 
 /obj/item/storage/secure/briefcase/heavysniper/Initialize()

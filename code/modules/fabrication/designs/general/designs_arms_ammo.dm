@@ -38,15 +38,15 @@
 
 /datum/fabricator_recipe/arms_ammo/hidden/magazine_pistol
 	name = "ammunition (pistol)"
-	path = /obj/item/ammo_magazine/pistol
+	path = /obj/item/ammo_magazine/medium_pistol
 
 /datum/fabricator_recipe/arms_ammo/hidden/magazine_pistol_rubber
 	name = "ammunition (pistol, rubber)"
-	path = /obj/item/ammo_magazine/pistol/rubber
+	path = /obj/item/ammo_magazine/medium_pistol/rubber
 
 /datum/fabricator_recipe/arms_ammo/hidden/magazine_small
 	name = "ammunition (holdout)"
-	path = /obj/item/ammo_magazine/pistol/small
+	path = /obj/item/ammo_magazine/plinker_pistol
 
 /datum/fabricator_recipe/arms_ammo/hidden/magazine_smg_topmounted
 	name = "ammunition (SMG, top mounted)"
@@ -54,7 +54,7 @@
 
 /datum/fabricator_recipe/arms_ammo/hidden/magazine_arifle
 	name = "ammunition (rifle magazine)"
-	path = /obj/item/ammo_magazine/c6p8x51/fmj
+	path = /obj/item/ammo_magazine/medium_rifle
 
 /datum/fabricator_recipe/arms_ammo/hidden/shotgun
 	name = "ammunition (slug, shotgun)"

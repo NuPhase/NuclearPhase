@@ -60,6 +60,14 @@
 	supervisors = "the CEO"
 	selection_color = "#d5d82d"
 	outfit_type = /decl/hierarchy/outfit/job/rod
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/rod/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/eng/o5
+		)
 	access = list(
 		access_engine,
 		access_engine_equip,
@@ -115,6 +123,14 @@
 	supervisors = "the Reactor Operations Director"
 	selection_color = "#d5d82d"
 	outfit_type = /decl/hierarchy/outfit/job/rod/assistant
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/rod/assistant/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/eng/o4
+		)
 	access = list(
 		access_engine,
 		access_engine_equip,
@@ -171,6 +187,15 @@
 	supervisors = "the Reactor Operations Director or their assistant"
 	selection_color = "#c8ca2a"
 	outfit_type = /decl/hierarchy/outfit/job/engineering/chief_engineer
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/engineering/chief_engineer/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/eng/o2,
+		/datum/mil_rank/army/eng/o3
+		)
 	skill_points = 43
 	required_whitelists = list(/decl/whitelist/engineering_high)
 	description = "You are the first shoulder of the Reactor Operations team. You're responsible for keeping the 'software' side of the department running. Your subordinates control the reactor, the power grid and make sure everything is calibrated to work efficiently and safely."
@@ -185,6 +210,14 @@
 	supervisors = "the Reactor Operations Director or their assistant"
 	selection_color = "#c8ca2a"
 	outfit_type = /decl/hierarchy/outfit/job/engineering/rmd
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/engineering/rmd/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/eng/o1
+		)
 	skill_points = 40
 	required_whitelists = list(/decl/whitelist/engineering_low)
 	description = "You are the second shoulder of the Reactor Operations team. You're responsible for keeping the 'hardware' side of the department running. Your subordinates repair machinery, fix leaks and power outages, as well as other complex technical issues."
@@ -200,6 +233,17 @@
 	spawn_positions = 10
 	supervisors = "the Reactor Chief Engineer"
 	outfit_type = /decl/hierarchy/outfit/job/engineering/ros
+	allowed_branches = list(
+		/datum/mil_branch/civ,
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/engineering/ros/saf
+	)
+	allowed_ranks = list(
+		/datum/mil_rank/civ/civ,
+		/datum/mil_rank/army/eng/e3,
+		/datum/mil_rank/army/eng/e4,
+		/datum/mil_rank/army/eng/e5,
+		/datum/mil_rank/army/eng/e6
+		)
 	skill_points = 38
 	required_whitelists = list(/decl/whitelist/engineering_low)
 	description = "You are one of many legs of the Reactor Operations team. You operate the facility's systems."
@@ -238,13 +282,14 @@
 	)
 	allowed_branches = list(
 		/datum/mil_branch/civ,
-		/datum/mil_branch/army
+		/datum/mil_branch/army = /decl/hierarchy/outfit/job/engineering/engineer/saf
 	)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ,
 		/datum/mil_rank/army/e1,
 		/datum/mil_rank/army/e2,
-		/datum/mil_rank/army/e3
+		/datum/mil_rank/army/e3,
+		/datum/mil_rank/army/e4
 		)
 	skill_points = 35
 	min_skill = list(

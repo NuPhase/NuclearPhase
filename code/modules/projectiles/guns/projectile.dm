@@ -92,7 +92,7 @@
 			if(M.get_sound_volume_multiplier() <= 0.5)
 				ear_safety += 2
 			if(istype(M.get_equipped_item(slot_head_str), /obj/item/clothing/head/helmet))
-				ear_safety += 1
+				ear_safety += 2
 
 		//Now applying sound
 		if(ear_safety)
