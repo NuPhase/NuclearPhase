@@ -1,15 +1,13 @@
 var/global/datum/regex/is_http_protocol = regex("^https?://")
 
-//Converts an icon to base64. Operates by putting the icon in the iconCache savefile,
-// exporting it as text, and then parsing the base64 from that.
-// (This relies on byond automatically storing icons in savefiles as base64)
-/proc/icon2base64(icon/icon, var/iconKey = "misc")
+/// Convert icon to base64-encoded png data. Consider caching heavy use
+/proc/icon2base64(icon/icon)
+	var/static/savefile/converter = new ("data/icon_base64.sav")
+	var/static/regex/newlines = regex(@"\n", "g")
 	if (!isicon(icon))
-		return FALSE
-	to_savefile(iconCache, iconKey, icon)
-	var/iconData = iconCache.ExportText(iconKey)
-	var/list/partial = splittext(iconData, "{")
-	return replacetext(copytext(partial[2], 3, -5), "\n", "")
+		return
+	converter["_"] = icon
+	return replacetext(copytext(splittext(converter.ExportText("_"), "{")[2], 3, -5), newlines, "")
 
 /proc/icon2html(thing, target, icon_state, dir, frame = 1, moving = FALSE, realsize = FALSE, class = null)
 	if (!thing)
@@ -93,7 +91,7 @@ var/global/datum/regex/is_http_protocol = regex("^https?://")
 
 	// Either an atom or somebody fucked up and is gonna get a runtime, which I'm fine with.
 	var/atom/A = thing
-	var/key = "[istype(A.icon, /icon) ? "\ref[A.icon]" : A.icon]:[A.icon_state]"
+	var/key = "[isicon(A.icon) ? "\ref[A.icon]" : A.icon]:[A.icon_state]"
 
 
 	if (!bicon_cache[key]) // Doesn't exist, make it.
@@ -103,7 +101,7 @@ var/global/datum/regex/is_http_protocol = regex("^https?://")
 			I = icon()
 			I.Insert(temp, dir = SOUTH)
 
-		bicon_cache[key] = icon2base64(I, key)
+		bicon_cache[key] = icon2base64(I)
 
 	return "<img class='icon icon-[A.icon_state]' src='data:image/png;base64,[bicon_cache[key]]'>"
 

@@ -54,7 +54,7 @@
 	return level in SSmapping.sealed_levels
 
 /proc/isMapLevel(var/level)
-	return level in SSmapping.accessible_z_levels
+	return level in SSmapping.station_levels
 
 /proc/isStationLevel(var/level)
 	return level in SSmapping.station_levels
