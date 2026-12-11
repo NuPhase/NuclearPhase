@@ -37,7 +37,7 @@
 
 /obj/item/paper/random_note/note_6/Initialize(mapload, text, title, list/md)
 	. = ..()
-	new /obj/item/ammo_magazine/pistol/empty(loc)
+	new /obj/item/ammo_magazine/medium_pistol/empty(loc)
 
 /obj/item/paper/random_note/note_7
 	info = "I feel broken. Nothing's left for me here, or anywhere else on that GOD DAMN HELLHOLE OF A PLANET!"

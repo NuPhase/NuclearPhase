@@ -91,7 +91,7 @@
 
 /obj/random/ammo_magazine_smug/spawn_choices()
 	var/static/list/spawnable_choices = list(
-		/obj/item/ammo_magazine/pistol,
+		/obj/item/ammo_magazine/medium_pistol,
 		/obj/item/ammo_magazine/speedloader,
 		/obj/item/ammo_magazine/rifle,
 		/obj/item/ammo_magazine/rifle

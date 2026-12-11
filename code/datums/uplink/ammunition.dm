@@ -9,7 +9,7 @@
 	name = "Small Magazine"
 	desc = "A magazine for small pistols. Contains 8 rounds."
 	item_cost = 3
-	path = /obj/item/ammo_magazine/pistol/small
+	path = /obj/item/ammo_magazine/plinker_pistol
 
 /datum/uplink_item/item/ammo/empslug
 	name = "Haywire Slug"
@@ -40,11 +40,11 @@
 	item_cost = 8
 	path = /obj/item/ammo_magazine/rifle
 
-/datum/uplink_item/item/ammo/sniperammo
+/datum/uplink_item/item/ammo/heavy_sniper
 	name = "Ammobox of Sniper Rounds"
 	desc = "A container of rounds for the anti-materiel rifle. Contains 7 rounds."
 	item_cost = 8
-	path = /obj/item/storage/box/ammo/sniperammo
+	path = /obj/item/storage/box/ammo/heavy_sniper
 	antag_roles = list(/decl/special_role/mercenary)
 
 /datum/uplink_item/item/ammo/shotgun_shells
@@ -78,15 +78,3 @@
 	item_cost = 8
 	path = /obj/item/magnetic_ammo
 	antag_roles = list(/decl/special_role/mercenary)
-
-/datum/uplink_item/item/ammo/pistol_emp
-	name = "Standard EMP Ammo Box"
-	desc = "A box of EMP ammo for standard pistols. Contains 15 rounds."
-	item_cost = 8
-	path = /obj/item/ammo_magazine/box/emp/pistol
-
-/datum/uplink_item/item/ammo/holdout_emp
-	name = "Small EMP Ammo Box"
-	desc = "A box of EMP ammo for small pistols and revolvers. Contains 8 rounds."
-	item_cost = 6
-	path = /obj/item/ammo_magazine/box/emp/smallpistol

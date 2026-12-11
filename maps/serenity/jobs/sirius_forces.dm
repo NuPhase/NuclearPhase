@@ -16,10 +16,10 @@
 	sp.AttemptAugmentation(H, BP_HEAD)
 
 /datum/job/sirius_forces/lieutenant
-	title = "Lieutenant"
+	title = "Chief MP"
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "yourself"
+	supervisors = "Site Deputy Director and Chief Operations Officer"
 	selection_color = "#0e5e19"
 	economic_power = 4
 	skill_points = 37
@@ -69,7 +69,6 @@
 	)
 	outfit_type = /decl/hierarchy/outfit/job/security/officer
 	allowed_ranks = list(
-		/datum/mil_rank/army/o1,
 		/datum/mil_rank/army/o2,
 		/datum/mil_rank/army/o3
 		)
@@ -96,10 +95,10 @@
 	required_whitelists = list(/decl/whitelist/security_management)
 
 /datum/job/sirius_forces/sergeant
-	title = "Sergeant"
+	title = "MP Sergeant"
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the Lieutenant"
+	supervisors = "the Chief MP"
 	selection_color = "#0e5e19"
 	economic_power = 4
 	skill_points = 37
@@ -133,11 +132,10 @@
 	)
 	outfit_type = /decl/hierarchy/outfit/job/security/officer
 	allowed_ranks = list(
-		/datum/mil_rank/army/e4,
-		/datum/mil_rank/army/e5,
-		/datum/mil_rank/army/e6,
-		/datum/mil_rank/army/e7,
-		/datum/mil_rank/army/e8
+		/datum/mil_rank/army/mp/e4,
+		/datum/mil_rank/army/mp/e5,
+		/datum/mil_rank/army/mp/e6,
+		/datum/mil_rank/army/mp/e7
 		)
 	min_skill = list(
 		SKILL_LITERACY  = SKILL_BASIC,
@@ -162,12 +160,12 @@
 	required_whitelists = list(/decl/whitelist/security_management)
 
 /datum/job/sirius_forces/officer
-	title = "Trooper"
+	title = "Military Policeman"
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "the Sergeant and Troop Commander"
+	supervisors = "the Sergeant and Chief MP"
 	selection_color = "#166320"
-	alt_titles = list("Recruit Trooper")
+	alt_titles = list("Recruit MP")
 	economic_power = 4
 	skill_points = 35
 	access = list(
@@ -189,9 +187,9 @@
 	)
 	outfit_type = /decl/hierarchy/outfit/job/security/officer
 	allowed_ranks = list(
-		/datum/mil_rank/army/e1,
 		/datum/mil_rank/army/e2,
-		/datum/mil_rank/army/e3
+		/datum/mil_rank/army/mp/e3,
+		/datum/mil_rank/army/mp/e4
 		)
 	min_skill = list(
 		SKILL_LITERACY  = SKILL_BASIC,
@@ -220,10 +218,10 @@
 	sp.AttemptAugmentation(H, BP_HEAD)
 
 /datum/job/sirius_forces/field_medic
-	title = "Field Medic"
+	title = "MP Field Medic"
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = "the Sergeant and Troop Commander"
+	supervisors = "the Sergeant and Chief MP"
 	selection_color = "#166320"
 	economic_power = 4
 	skill_points = 38
@@ -250,8 +248,8 @@
 	)
 	outfit_type = /decl/hierarchy/outfit/job/security/officer
 	allowed_ranks = list(
-		/datum/mil_rank/army/e2,
-		/datum/mil_rank/army/e3
+		/datum/mil_rank/army/mp/e3,
+		/datum/mil_rank/army/mp/e4
 	)
 	min_skill = list(
 		SKILL_LITERACY  = SKILL_BASIC,
