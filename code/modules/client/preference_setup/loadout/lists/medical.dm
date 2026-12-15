@@ -45,3 +45,9 @@
 	description = "A SREC-IE autoinjector with a complex mixture of medication inside. Negates some symptoms of SREC."
 	path = /obj/item/chems/hypospray/autoinjector/srec
 	cost = 50
+
+/decl/loadout_option/medical/stethoscope
+	name = "stethoscope"
+	description = "A medical device for listening to heart or lung sounds."
+	path = /obj/item/clothing/accessory/stethoscope
+	cost = 10
