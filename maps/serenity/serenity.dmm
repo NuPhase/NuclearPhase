@@ -4456,6 +4456,14 @@
 	},
 /turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/engineering/electrical/turbinehall)
+"cnE" = (
+/obj/structure/table/marble,
+/obj/effect/floor_decal/corner/lightgrey/full,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/white,
+/area/serenity/shelter/habitationdeck/kitchen)
 "cnH" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
@@ -9146,10 +9154,8 @@
 "ezu" = (
 /obj/structure/table/marble,
 /obj/effect/floor_decal/corner/lightgrey/full,
-/obj/machinery/door/blast/shutters/open{
-	name = "Kitchen shutters";
-	id_tag = "Kitchen_shutters";
-	dir = 4
+/obj/machinery/door/window/eastleft{
+	req_access = list("ACCESS_KITCHEN")
 	},
 /turf/simulated/floor/tiled/white,
 /area/serenity/shelter/habitationdeck/kitchen)
@@ -9601,15 +9607,15 @@
 /turf/simulated/open,
 /area/serenity/shelter/engineering/service_tunnels)
 "eNa" = (
-/obj/machinery/vending/coffee{
-	pixel_y = 12;
-	density = 0
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
 /obj/effect/floor_decal/spline/fancy/black{
 	dir = 1
+	},
+/obj/machinery/vending/cola{
+	pixel_y = 12;
+	density = 0
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/messhall)
@@ -11989,8 +11995,9 @@
 /area/serenity/shelter/habitationdeck)
 "fVI" = (
 /obj/structure/table/woodentable_reinforced/walnut,
-/obj/item/storage/box/glasses,
 /obj/item/wrapping_paper,
+/obj/item/storage/box/glass_extras/sticks,
+/obj/item/storage/box/glass_extras/straws,
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/habitationdeck/messhall)
 "fVS" = (
@@ -12682,7 +12689,6 @@
 /turf/simulated/floor/tiled/white,
 /area/serenity/shelter/habitationdeck/crew)
 "gmO" = (
-/obj/machinery/media/jukebox,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/spline/fancy/black{
 	dir = 1
@@ -16389,7 +16395,8 @@
 	},
 /obj/structure/laser_marker{
 	pixel_x = -141;
-	pixel_y = -141
+	pixel_y = -141;
+	layer = 4.07
 	},
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor)
@@ -22101,13 +22108,10 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/messhall)
 "kWf" = (
-/obj/machinery/vending/cola{
-	pixel_y = 12;
-	density = 0
-	},
 /obj/effect/floor_decal/spline/fancy/black{
 	dir = 1
 	},
+/obj/machinery/disposal,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/messhall)
 "kWv" = (
@@ -24486,15 +24490,15 @@
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/reactor_operations)
 "mln" = (
-/obj/machinery/vending/snack{
-	pixel_y = 12;
-	density = 0
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /obj/effect/floor_decal/spline/fancy/black{
 	dir = 1
+	},
+/obj/machinery/vending/coffee{
+	pixel_y = 12;
+	density = 0
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/messhall)
@@ -26483,7 +26487,7 @@
 /area/serenity/shelter/medbay/floor3)
 "njg" = (
 /obj/structure/table/woodentable_reinforced/walnut,
-/obj/item/deck/cards,
+/obj/machinery/fabricator/micro/bartender,
 /turf/simulated/floor/tiled/dark/half,
 /area/serenity/shelter/habitationdeck/messhall)
 "njm" = (
@@ -26561,6 +26565,19 @@
 	},
 /turf/simulated/floor/plating,
 /area/turbolift/serenity/main/a1/two)
+"nkC" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/effect/floor_decal/spline/fancy/black{
+	dir = 1
+	},
+/obj/machinery/vending/snack{
+	pixel_y = 12;
+	density = 0
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/habitationdeck/messhall)
 "nlb" = (
 /obj/structure/window/reinforced,
 /turf/simulated/floor/tiled/dark/textured/monotile,
@@ -39373,6 +39390,11 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/engineering/reactor_operations/reactormonitoring)
+"tiE" = (
+/obj/structure/table/woodentable_reinforced/walnut,
+/obj/item/deck/cards,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/habitationdeck/messhall)
 "tjc" = (
 /obj/machinery/atmospherics/pipe/simple/visible/hafnium_carbide/inconel_coated{
 	dir = 6
@@ -41530,6 +41552,11 @@
 /obj/effect/floor_decal/corner/yellow/mono,
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical/substation)
+"uhQ" = (
+/obj/effect/floor_decal/corner/lightgrey/full,
+/obj/machinery/cooker/candy,
+/turf/simulated/floor/tiled/white,
+/area/serenity/shelter/habitationdeck/kitchen)
 "uhV" = (
 /obj/machinery/portable_atmospherics/hydroponics/large,
 /turf/simulated/floor/tiled/white/monotile,
@@ -44590,7 +44617,7 @@
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/it_operations/server)
 "vIg" = (
-/obj/structure/rack/dark,
+/obj/structure/closet/secure_closet/freezer/kitchen,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/habitationdeck/freezer)
 "vIv" = (
@@ -49078,14 +49105,13 @@
 /turf/simulated/floor/tiled/monotile,
 /area/serenity/shelter/admin/operations_lod)
 "xOy" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
+/obj/structure/table/marble,
+/obj/effect/floor_decal/corner/lightgrey/full,
+/obj/machinery/door/window/eastright{
+	req_access = list("ACCESS_KITCHEN")
 	},
-/obj/effect/floor_decal/spline/fancy/black{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/habitationdeck/messhall)
+/turf/simulated/floor/tiled/white,
+/area/serenity/shelter/habitationdeck/kitchen)
 "xOG" = (
 /obj/structure/door/sliding/opaque/mirrored,
 /obj/structure/cable/yellow{
@@ -441814,10 +441840,10 @@ jun
 fVC
 doF
 kgP
-xOy
+kso
 dHH
 iTS
-tcT
+tiE
 wpN
 xAV
 iki
@@ -442008,7 +442034,7 @@ qpz
 aLE
 fzZ
 kgP
-kso
+nkC
 sKX
 eiJ
 pps
@@ -443367,9 +443393,9 @@ gxq
 eYh
 wJW
 hgi
+cnE
 ezu
-ezu
-ezu
+xOy
 hgi
 hgi
 jRx
@@ -444341,7 +444367,7 @@ oBf
 mDL
 kyp
 cGG
-xRP
+uhQ
 mIh
 pSe
 pSe
