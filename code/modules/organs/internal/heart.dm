@@ -149,7 +149,7 @@
 	var/oxygen_deprivation_coef = 1 - oxygen_deprivation / 100
 
 	if(pulse)
-		var/target_pulse = (initial(pulse) + sumListAndCutAssoc(bpm_modifiers)) * oxygen_deprivation_coef
+		var/target_pulse = ((initial(pulse)*owner.rand_seed_hemodynamics) + sumListAndCutAssoc(bpm_modifiers)) * oxygen_deprivation_coef
 		pulse = max(Interpolate(pulse, target_pulse, HEMODYNAMICS_INTERPOLATE_FACTOR), 0)
 		external_pump = 0
 
