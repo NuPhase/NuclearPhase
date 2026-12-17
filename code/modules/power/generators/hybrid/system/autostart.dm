@@ -75,11 +75,13 @@
 	mode = REACTOR_CONTROL_MODE_AUTO
 
 	spawn(30 SECONDS)
-		current_switch = reactor_buttons["AUTOSCRAM"]
-		current_switch.do_action()
 		current_switch = reactor_buttons["BATTERY CHARGER"]
 		current_switch.do_action()
 		current_switch = reactor_buttons["generator1"]
 		current_switch.do_action()
 		R.containment_field.temperature = 130 MEGAKELVIN
 		switch_program(/decl/control_program/reduced_power)
+
+	spawn(5 MINUTES) // let temperature in the primary build or we scram
+		current_switch = reactor_buttons["AUTOSCRAM"]
+		current_switch.do_action()

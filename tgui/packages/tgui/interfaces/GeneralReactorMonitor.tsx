@@ -89,7 +89,7 @@ export const GeneralReactorMonitor = (props: any, context: any) => {
                   {data.xray_flux}
                 </LabeledList.Item>
                 <LabeledList.Item label = "Chamber Mass">
-                  {(data.chamber_mass>9999) ? "HIGH" : <Box>{Math.round(data.chamber_mass*1000000)}mg</Box>}
+                  {(data.chamber_mass>0.009) ? "HIGH" : <Box>{Math.round(data.chamber_mass*1000000)}mg</Box>}
                 </LabeledList.Item>
                 <LabeledList.Item label = "Chamber Temperature">
                   {formatSiUnit(data.chamber_temperature, 1, "K")}
