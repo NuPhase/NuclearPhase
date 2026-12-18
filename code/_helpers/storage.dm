@@ -25,7 +25,7 @@
 				create_objects_in_loc(loc, atom_path)
 				SSpersistence.take_item(atom_path)
 		else
-			SSpersistence.deficit_items[atom_path] += atom_paths[atom_path]
+			SSpersistence.deficit_items[atom_path] += max(1, atom_paths[atom_path])
 
 /datum/atom_creator/proc/create(var/loc)
 	return
@@ -45,7 +45,7 @@
 
 /datum/atom_creator/simple/create(var/loc)
 	if(call(prob_method)(probability))
-		create_objects_in_loc(loc, path)
+		create_objects_in_loc_pooled(loc, path)
 
 /datum/atom_creator/weighted
 	var/list/paths
@@ -64,4 +64,4 @@
 
 /datum/atom_creator/weighted/create(var/loc)
 	var/path = call(selection_method)(paths)
-	create_objects_in_loc(loc, path)
+	create_objects_in_loc_pooled(loc, path)
