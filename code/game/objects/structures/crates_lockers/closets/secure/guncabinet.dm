@@ -131,7 +131,7 @@
 		/obj/item/clothing/head/helmet/tactical,
 		/obj/item/clothing/head/helmet/tactical,
 		/obj/item/clothing/head/helmet/tactical,
-		/obj/item/clothing/accessory/armor_plate/sneaky,
-		/obj/item/clothing/accessory/armor_plate/sneaky,
-		/obj/item/clothing/accessory/armor_plate/sneaky
+		/obj/item/clothing/accessory/armor/plate/sneaky,
+		/obj/item/clothing/accessory/armor/plate/sneaky,
+		/obj/item/clothing/accessory/armor/plate/sneaky
 	)
