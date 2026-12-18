@@ -79,7 +79,7 @@
 /decl/processing_recipe/assembler/infantry_armor
 	name = "Assemble an Infrantry Plate Carrier"
 	required_items = list(/obj/item/crafting_component/carbon_composite, /obj/item/crafting_component/carbon_fiber_roll, /obj/item/crafting_component/mill_block_basic)
-	item_result_type = /obj/item/clothing/suit/armor/pcarrier/infantry
+	item_result_type = /obj/item/clothing/suit/armor/pcarrier/security
 	recipe_time = 20
 
 /decl/processing_recipe/assembler/infantry_helmet

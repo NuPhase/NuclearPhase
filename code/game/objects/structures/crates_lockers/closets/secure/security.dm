@@ -67,7 +67,7 @@
 	return list(
 		new/datum/atom_creator/weighted(list(/obj/item/storage/backpack/security, /obj/item/storage/backpack/satchel/sec)),
 		/obj/item/clothing/head/HoS,
-		/obj/item/clothing/suit/armor/pcarrier/green/infantry,
+		/obj/item/clothing/suit/armor/pcarrier/security,
 		/obj/item/clothing/suit/armor/pcarrier/green/tactical,
 		/obj/item/clothing/head/helmet/tactical/green,
 		/obj/item/communications/pocket_radio,
@@ -93,7 +93,7 @@
 	return list(
 		new/datum/atom_creator/weighted(list(/obj/item/storage/backpack/security, /obj/item/storage/backpack/satchel/sec)),
 		new/datum/atom_creator/simple(/obj/item/storage/backpack/dufflebag/sec, 50),
-		/obj/item/clothing/suit/armor/pcarrier/green/infantry,
+		/obj/item/clothing/suit/armor/pcarrier/security,
 		/obj/item/clothing/suit/armor/pcarrier/green/tactical,
 		/obj/item/clothing/head/helmet/tactical/green,
 		/obj/item/clothing/under/warden,
@@ -120,8 +120,8 @@
 	return list(
 		new/datum/atom_creator/weighted(list(/obj/item/storage/backpack/security, /obj/item/storage/backpack/satchel/sec)),
 		new/datum/atom_creator/simple(/obj/item/storage/backpack/dufflebag/sec, 50),
-		/obj/item/clothing/head/helmet/tactical,
-		/obj/item/clothing/suit/armor/pcarrier/infantry,
+		/obj/item/clothing/head/helmet/tactical/green,
+		/obj/item/clothing/suit/armor/pcarrier/security,
 		/obj/item/communications/pocket_radio,
 		/obj/item/storage/belt/holster/security,
 		/obj/item/chems/spray/pepper,

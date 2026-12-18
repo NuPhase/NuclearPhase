@@ -1,16 +1,9 @@
 /obj/item/clothing/suit/armor/pcarrier/security
-	starting_accessories = list(/obj/item/clothing/accessory/storage/pouches, /obj/item/clothing/accessory/armor/tag)
+	name = "police plate carrier"
+	starting_accessories = list(/obj/item/clothing/accessory/armor/plate/medium, /obj/item/clothing/accessory/storage/pouches, /obj/item/clothing/accessory/armor/tag)
 
 /obj/item/clothing/suit/armor/pcarrier/detective
 	starting_accessories = list(/obj/item/clothing/accessory/armor/plate, /obj/item/clothing/accessory/badge)
-
-/obj/item/clothing/suit/armor/pcarrier/green/infantry
-	name = "infantry plate carrier"
-	starting_accessories = list(/obj/item/clothing/accessory/armor/plate/medium, /obj/item/clothing/accessory/storage/pouches)
-
-/obj/item/clothing/suit/armor/pcarrier/infantry
-	name = "infantry plate carrier"
-	starting_accessories = list(/obj/item/clothing/accessory/armor/plate/medium, /obj/item/clothing/accessory/storage/pouches)
 
 /obj/item/clothing/suit/armor/pcarrier/green/tactical
 	name = "tactical plate carrier"
