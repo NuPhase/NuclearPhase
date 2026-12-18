@@ -163,6 +163,10 @@
 	name = "box of stun shells"
 	startswith = list(/obj/item/ammo_magazine/shotholder/stun = 2)
 
+/obj/item/storage/box/ammo/taser
+	name = "box of taser cartridges"
+	startswith = list(/obj/item/ammo_casing/taser = 6)
+
 /obj/item/storage/box/ammo/heavy_sniper
 	name = "box of .416 FMJ magazines"
 	desc = "A sturdy metal box labeled .416 MAG - FULL METAL JACKET.<br>WARNING: Live ammunition. Misuse may result in serious injury or death."

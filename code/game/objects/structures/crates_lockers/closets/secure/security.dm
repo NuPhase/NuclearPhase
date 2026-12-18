@@ -79,7 +79,7 @@
 		/obj/item/flash,
 		/obj/item/baton/loaded,
 		/obj/item/storage/guncase/service_pistol,
-		/obj/item/storage/guncase/small_pistol,
+		/obj/item/storage/guncase/blue/taser,
 		/obj/item/clothing/accessory/storage/holster/waist,
 		/obj/item/flashlight/maglight
 	)
@@ -107,7 +107,7 @@
 		/obj/item/chems/spray/pepper,
 		/obj/item/baton/loaded,
 		/obj/item/storage/guncase/service_pistol,
-		/obj/item/storage/guncase/small_pistol,
+		/obj/item/storage/guncase/blue/taser,
 		/obj/item/flashlight/maglight
 	)
 
@@ -132,7 +132,7 @@
 		/obj/item/hailer,
 		/obj/item/clothing/accessory/storage/vest/black,
 		/obj/item/storage/guncase/service_pistol,
-		/obj/item/storage/guncase/small_pistol,
+		/obj/item/storage/guncase/blue/taser,
 		/obj/item/flashlight/maglight,
 		/obj/item/storage/firstaid/ifak
 	)

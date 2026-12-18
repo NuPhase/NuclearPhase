@@ -82,15 +82,21 @@
 					to_chat(mob, SPAN_NOTICE("You see a bright light to \the [dir2text(get_dir(T,TO))]."))
 			CHECK_TICK
 
-/obj/item/projectile/energy/electrode	//has more pain than a beam because it's harder to hit
+/obj/item/projectile/energy/electrode	//now uses stun instead of agony to stop the target
 	name = "electrode"
 	icon_state = "spark"
 	fire_sound = 'sound/weapons/Taser.ogg'
-	agony = 50
+	agony = 10
 	damage = 2
 	damage_type = BURN
 	eyeblur = 1//Some feedback that you've been hit
 	step_delay = 0.7
+
+/obj/item/projectile/energy/electrode/on_hit(atom/target, blocked)
+	if(istype(target, /mob/living) && !blocked)
+		var/mob/M = target
+		SET_STATUS_MAX(M, STAT_STUN, 5)
+		SET_STATUS_MAX(M, STAT_CONFUSE, 5)
 
 /obj/item/projectile/energy/electrode/green
 	icon_state = "spark_green"

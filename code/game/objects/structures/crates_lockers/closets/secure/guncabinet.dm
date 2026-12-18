@@ -96,6 +96,24 @@
 	)
 
 
+/obj/structure/closet/secure_closet/guncabinet/nonlethals
+	name = "police equipment cabinet"
+
+/obj/structure/closet/secure_closet/guncabinet/nonlethals/WillContain()
+	return list(
+		/obj/item/storage/guncase/blue/taser,
+		/obj/item/storage/guncase/blue/taser,
+		/obj/item/storage/guncase/blue/taser,
+		/obj/item/storage/guncase/blue/taser,
+		/obj/item/storage/box/ammo/taser,
+		/obj/item/storage/box/ammo/taser,
+		/obj/item/storage/box/ammo/taser,
+		/obj/item/baton/loaded,
+		/obj/item/baton/loaded,
+		/obj/item/baton/loaded,
+		/obj/item/baton/loaded
+	)
+
 /obj/structure/closet/secure_closet/guncabinet/armor
 	name = "armor cabinet"
 
