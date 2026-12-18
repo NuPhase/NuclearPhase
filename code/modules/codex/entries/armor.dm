@@ -50,13 +50,13 @@
 		if(ARMOR_BALLISTIC_PISTOL to ARMOR_BALLISTIC_RESISTANT - 1)
 			. = "It is rated to protect against the common pistol rounds"
 		if(ARMOR_BALLISTIC_RESISTANT to ARMOR_BALLISTIC_RIFLE - 1)
-			. = "It is rated to protect against the most handguns, but rifles will still blow through"
+			. = "It is rated to protect against the common rifle rounds"
 		if(ARMOR_BALLISTIC_RIFLE to ARMOR_BALLISTIC_AP - 1)
-			. = "It is rated to protect against the rifle rounds"
-		if(ARMOR_BALLISTIC_AP to ARMOR_BALLISTIC_HEAVY - 1)
 			. = "It is rated to protect against most armor-piercing rounds"
+		if(ARMOR_BALLISTIC_AP to ARMOR_BALLISTIC_HEAVY - 1)
+			. = "It is rated to protect against any non-specialized small arms rounds"
 		if(ARMOR_BALLISTIC_HEAVY to INFINITY)
-			. = "It is on par with lighter tanks in terms of ballistic protection"
+			. = "It is on par with armored vehicles in terms of ballistic protection"
 
 // Concentrated burn attacks
 /decl/protection_type/laser

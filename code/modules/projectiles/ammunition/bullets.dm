@@ -271,6 +271,7 @@
 	matter = list(/decl/material/solid/plastic = MATTER_AMOUNT_REINFORCEMENT)
 	origin_tech = @'{"combat":3,"materials":3}'
 	icon = 'icons/obj/ammo/casings/taser.dmi' //not greyscale
+	bullet_color = COLOR_WHITE
 
 // Assault and Marksman rifle rounds
 /obj/item/ammo_casing/medium_rifle

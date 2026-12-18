@@ -251,6 +251,15 @@
 		/obj/item/ammo_magazine/shotholder/heavy_pistol/jhp = 1
 	)
 
+/obj/item/storage/guncase/blue/taser
+	name = "taser kit case"
+	desc = "A sturdy storage case for law enforcement equipment. This one is labeled \"Zeus Taser\"."
+	max_storage_space = DEFAULT_BOX_STORAGE
+	startswith = list(
+		/obj/item/gun/projectile/pistol/taser/empty = 1,
+		/obj/item/ammo_casing/taser = 4
+	)
+
 /obj/item/storage/guncase/blue/smg
 	name = "police SMG case"
 	desc = "A sturdy storage case for firearms. This one is labeled \"Viper 7 .40 Auto\"."

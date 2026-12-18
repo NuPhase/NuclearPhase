@@ -92,7 +92,7 @@
 
 /obj/item/projectile/bullet/pistol/rubber //"rubber" bullets
 	name = "rubber bullet"
-	damage_flags = 0
+	damage_flags = DAM_BULLET
 	damage = 10
 	agony = 30
 	embed = 0
@@ -113,7 +113,7 @@
 	name = "slug"
 	fire_sound = 'sound/weapons/gunshot/shotgun.ogg'
 	damage = 65
-	armor_penetration = 10
+	armor_penetration = 45
 
 /obj/item/projectile/bullet/shotgun/beanbag		//because beanbags are not bullets
 	name = "beanbag"
@@ -170,12 +170,13 @@
 	name = "large slug"
 	fire_sound = 'sound/weapons/gunshot/shotgun.ogg'
 	damage = 90
-	armor_penetration = 35
+	armor_penetration = 55
 
 /obj/item/projectile/bullet/pellet/large_shotgun
 	name = "large shrapnel"
 	fire_sound = 'sound/weapons/gunshot/shotgun.ogg'
 	damage = 60
+	armor_penetration = 30
 	pellets = 6
 	range_step = 4
 
@@ -183,6 +184,7 @@
 	name = "large beanbag"
 	damage = 45
 	damage_flags = 0
+	armor_penetration = 10
 	agony = 900
 	embed = 1
 	armor_penetration = 0
@@ -289,15 +291,15 @@
 // 5mm caseless medium rifle
 /obj/item/projectile/bullet/modern/medium_rifle
 	fire_sound = 'sound/weapons/gunshot/gunshot_heavy.ogg'
-	damage = 35
-	armor_penetration = ARMOR_BALLISTIC_RESISTANT
+	damage = 45
+	armor_penetration = 35
 /obj/item/projectile/bullet/modern/medium_rifle/ap
-	armor_penetration = ARMOR_BALLISTIC_RIFLE
+	armor_penetration = 60
 /obj/item/projectile/bullet/modern/medium_rifle/hp
-	armor_penetration = ARMOR_BALLISTIC_SMALL
-	damage = 50
+	armor_penetration = 0
+	penetration_modifier = 2
 /obj/item/projectile/bullet/modern/medium_rifle/practice
-	armor_penetration = ARMOR_BALLISTIC_MINOR
+	armor_penetration = 0
 	damage = 16
 	penetration_modifier = 0.2
 
@@ -305,17 +307,19 @@
 /obj/item/projectile/bullet/modern/heavy_rifle
 	fire_sound = 'sound/weapons/gunshot/gunshot_heavy.ogg'
 	damage = 45
-	armor_penetration = ARMOR_BALLISTIC_RIFLE
+	armor_penetration = 40
 /obj/item/projectile/bullet/modern/heavy_rifle/ap
-	armor_penetration = ARMOR_BALLISTIC_AP
+	armor_penetration = 75
 /obj/item/projectile/bullet/modern/heavy_rifle/hp
-	armor_penetration = ARMOR_BALLISTIC_SMALL
-	damage = 65
+	damage = 50
+	armor_penetration = 10
+	penetration_modifier = 2
 /obj/item/projectile/bullet/modern/heavy_rifle/practice
-	armor_penetration = ARMOR_BALLISTIC_MINOR
-	damage = 20
+	armor_penetration = 0
+	damage = 16
 	penetration_modifier = 0.2
 
+//.23 small pistol
 /obj/item/projectile/bullet/modern/plinker_pistol
 	fire_sound = 'sound/weapons/gunshot/gunshot_smg.ogg'
 	damage = 13
@@ -323,7 +327,7 @@
 	distance_falloff = 2
 
 /obj/item/projectile/bullet/modern/plinker_pistol/rubber
-	damage = 8
+	damage = 5
 	agony = 40
 	penetration_modifier = 0.3
 
@@ -335,11 +339,11 @@
 /obj/item/projectile/bullet/modern/light_pistol //this is AP by default
 	fire_sound = 'sound/weapons/gunshot/gunshot_smg.ogg'
 	damage = 35
-	armor_penetration = 15
+	armor_penetration = 50
 
 /obj/item/projectile/bullet/modern/light_pistol/fhp
-	armor_penetration = ARMOR_BALLISTIC_MINOR
-	damage = 50
+	damage = 45
+	armor_penetration = 10
 	penetration_modifier = 2
 
 /obj/item/projectile/bullet/modern/light_pistol/practice
@@ -360,14 +364,14 @@
 /obj/item/projectile/bullet/modern/medium_pistol
 	fire_sound = 'sound/weapons/gunshot/gunshot_smg.ogg'
 	damage = 40
-	armor_penetration = ARMOR_BALLISTIC_SMALL
+	armor_penetration = 0
 
 /obj/item/projectile/bullet/modern/medium_pistol/ap
-	armor_penetration = ARMOR_BALLISTIC_PISTOL
+	armor_penetration = 35
 
 /obj/item/projectile/bullet/modern/medium_pistol/fhp
-	armor_penetration = ARMOR_BALLISTIC_MINOR
-	damage = 50
+	armor_penetration = 0
+	damage = 45
 	penetration_modifier = 2
 
 /obj/item/projectile/bullet/modern/medium_pistol/practice
@@ -377,8 +381,8 @@
 
 /obj/item/projectile/bullet/modern/medium_pistol/rubber
 	name = "rubber bullet"
-	damage_flags = 0
-	damage = 20
+	damage_flags = DAM_BULLET
+	damage = 10
 	agony = 75
 	penetration_modifier = 0.3
 	embed = 0
@@ -395,12 +399,11 @@
 // .45 Nitro Magnum
 /obj/item/projectile/bullet/modern/heavy_pistol
 	fire_sound = 'sound/weapons/gunshot/gunshot_smg.ogg'
-	armor_penetration = ARMOR_BALLISTIC_SMALL
-	damage = 60
+	armor_penetration = 10
+	damage = 50
 
 /obj/item/projectile/bullet/modern/heavy_pistol/jhp
-	armor_penetration = ARMOR_BALLISTIC_MINOR
-	damage = 70
+	armor_penetration = 0
 	penetration_modifier = 2
 
 /obj/item/projectile/bullet/modern/c10x77
@@ -417,20 +420,20 @@
 	damage = 60
 	stun = 3
 	weaken = 1
-	armor_penetration = ARMOR_BALLISTIC_AP
+	armor_penetration = 85
 	penetration_modifier = 1.5
 	distance_falloff = 0.5
 	agony = 650
 
 /obj/item/projectile/bullet/modern/heavy_sniper/ap
-	armor_penetration = ARMOR_BALLISTIC_HEAVY
+	armor_penetration = 100
 	damage = 50
 
 //light incendiary for setting stuff on fire, etc
 /obj/item/projectile/bullet/modern/heavy_sniper/tracer
 	damage = 50
 	var/fire_stacks = 2
-	armor_penetration = ARMOR_BALLISTIC_RIFLE
+	armor_penetration = 85
 
 /obj/item/projectile/bullet/modern/heavy_sniper/tracer/after_move()
 	. = ..()
@@ -446,11 +449,13 @@
 //heavy incendiary for setting stuff on fire, etc
 /obj/item/projectile/bullet/modern/heavy_sniper/tracer/heavy
 	damage = 45
+	armor_penetration = 50
 	fire_stacks = 10
 
 //explosive round
 /obj/item/projectile/bullet/modern/heavy_sniper/tracer/explosive
 	damage = 90
+	armor_penetration = 30
 	fire_stacks = 5
 
 /obj/item/projectile/bullet/modern/heavy_sniper/tracer/explosive/on_hit(atom/target, blocked)
