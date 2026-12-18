@@ -86,7 +86,7 @@
 	name = "electrode"
 	icon_state = "spark"
 	fire_sound = 'sound/weapons/Taser.ogg'
-	agony = 10
+	agony = 500
 	damage = 2
 	damage_type = BURN
 	eyeblur = 1//Some feedback that you've been hit
