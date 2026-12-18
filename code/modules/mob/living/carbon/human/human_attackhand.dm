@@ -237,8 +237,6 @@ var/list/female_strength_skill_damage = list(-5, -1, 1, 3, 4)
 
 	var/pumping_skill = max(H.get_skill_value(SKILL_MEDICAL), H.get_skill_value(SKILL_ANATOMY))
 
-	H.visible_message(SPAN_NOTICE("\The [H] performs CPR on \the [src]!"))
-
 	H.do_attack_animation(src, null)
 	var/starting_pixel_y = pixel_y
 	animate(src, pixel_y = starting_pixel_y + 4, time = 2)
@@ -254,7 +252,7 @@ var/list/female_strength_skill_damage = list(-5, -1, 1, 3, 4)
 	add_mcv = rand(150, 200) * pumping_skill
 
 	if(is_asystole())
-		var/resuscitation_chance = 1 + pumping_skill - (heart.oxygen_deprivation * 0.05)
+		var/resuscitation_chance = 0.5 + (pumping_skill*0.1) - (heart.oxygen_deprivation * 0.025)
 		if(stat != DEAD && prob(resuscitation_chance))
 			resuscitate()
 

@@ -130,7 +130,7 @@
 	icon = 'icons/obj/atmospherics/components/binary/magnetic_pump.dmi'
 	level = 2
 	icon_state = "off"
-	flow_capacity = 9600 //kgs
+	flow_capacity = 18200 //kgs
 	power_rating = 5000000
 	start_sound = null
 	start_length = 0

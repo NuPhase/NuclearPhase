@@ -273,7 +273,7 @@
 	fusion_heat_radiation = total_energy_release * 0.9 // 10% go to plasma temp, 90% go to radiation
 	fusion_mass_flux *= containment_field.specific_mass()
 	fusion_mass_flux *= 1000000
-	plasma_instability += xray_flux * 0.01
+	plasma_instability += xray_flux * 0.02
 
 /obj/machinery/power/hybrid_reactor/proc/get_reaction_rate(minimum_reactant, plasma_temp, var/decl/thermonuclear_reaction/reaction)
 	var/temp_factor = (plasma_temp - reaction.minimum_temperature) / (reaction.minimum_temperature/reaction.s_factor)
@@ -317,7 +317,7 @@
 				total_energy_release += cur_reaction.mean_energy * uptake_moles
 				field_energy_release += total_energy_release * 0.1
 			t_power += total_energy_release
-			field_energy += field_energy_release
+			field_energy += (field_energy_release + field_power_consumption + balancing_magnet_power)
 			var/injection_energy_loss = total_injection_moles * 28.84 * actual_temp
 			var/radiative_energy_loss = (((containment_field.get_mass()**2)/containment_field.volume) * sqrt(actual_temp) * RADIATIVE_LOSS_K) * (((1 - reflector_position) * 5) + 0.1) * (2 - blanket_integrity)
 			energy_loss += injection_energy_loss + (radiative_energy_loss * REACTOR_PROJECTION_COMP)

@@ -197,7 +197,7 @@
 /obj/machinery/reactor_fuelport/attackby(obj/item/I, mob/user)
 	if(istype(I, /obj/item/chems/fuel_cell))
 		if(!inserted)
-			if(!do_after(user, 5 SECONDS, I))
+			if(!do_after(user, 3 SECONDS, I))
 				return
 			inserted = I
 			user.drop_from_inventory(inserted, src)

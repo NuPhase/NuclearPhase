@@ -672,11 +672,11 @@
 				src.visible_message("<B>[src]</B> [species.halloss_message]")
 			SET_STATUS_MAX(src, STAT_PARA, 10)
 
-		if(HAS_STATUS(src, STAT_PARA) ||HAS_STATUS(src, STAT_ASLEEP))
+		if(HAS_STATUS(src, STAT_PARA) || HAS_STATUS(src, STAT_ASLEEP))
 			blinded = 1
 			set_stat(UNCONSCIOUS)
 			animate_tail_reset()
-			adjustHalLoss(-3)
+			adjustHalLoss(-30)
 
 			if(prob(2) && is_asystole() && isSynthetic())
 				visible_message("<b>[src]</b> [pick("emits low pitched whirr","beeps urgently")].")
@@ -700,7 +700,7 @@
 			ADJ_STATUS(src, STAT_DIZZY, -3 * status_relief_modifier)
 		if(HAS_STATUS(src, STAT_JITTER))
 			ADJ_STATUS(src, STAT_JITTER, -3 * status_relief_modifier)
-		adjustHalLoss(-1 * status_relief_modifier)
+		adjustHalLoss(-10 * status_relief_modifier)
 
 		if(HAS_STATUS(src, STAT_DROWSY))
 			SET_STATUS_MAX(src, STAT_BLURRY, 2)

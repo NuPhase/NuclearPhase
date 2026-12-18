@@ -73,3 +73,17 @@
 	required_items = list(/obj/item/crafting_component/aerospace_components, /obj/item/crafting_component/components, /obj/item/stock_parts/motor)
 	item_result_type = /obj/item/gun/projectile/sniper/semiauto
 	recipe_time = 60
+
+
+// ARMOR
+/decl/processing_recipe/assembler/infantry_armor
+	name = "Assemble an Infrantry Plate Carrier"
+	required_items = list(/obj/item/crafting_component/carbon_composite, /obj/item/crafting_component/carbon_fiber_roll, /obj/item/crafting_component/mill_block_basic)
+	item_result_type = /obj/item/clothing/suit/armor/pcarrier/security
+	recipe_time = 20
+
+/decl/processing_recipe/assembler/infantry_helmet
+	name = "Assemble an Infrantry Helmet"
+	required_items = list(/obj/item/crafting_component/carbon_composite, /obj/item/crafting_component/carbon_fiber_roll)
+	item_result_type = /obj/item/clothing/head/helmet/tactical
+	recipe_time = 20

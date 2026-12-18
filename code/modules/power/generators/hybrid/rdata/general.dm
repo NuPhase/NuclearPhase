@@ -106,29 +106,6 @@
 		gas_list += list(list("name" = mat.name, "color" = mat.color, "amount" = core_air.gas[g]))
 	return gas_list
 
-/obj/machinery/reactor_monitor/general/examine(mob/user)
-	. = ..()
-	var/obj/machinery/power/hybrid_reactor/reactor = reactor_components["core"]
-	print_atmos_analysis(user, get_chamber_analysis(reactor.containment_field))
-
-/obj/machinery/reactor_monitor/general/proc/get_chamber_analysis(datum/gas_mixture/mixture)
-	. = list()
-	. += "Results of the analysis of the chamber interior:"
-
-	if(mixture)
-		var/total_moles = mixture.total_moles
-		if (total_moles>0)
-			for(var/mix in mixture.gas)
-				var/percentage = round(mixture.gas[mix]/total_moles * 100, 0.01)
-				if(!percentage)
-					continue
-				var/decl/material/mat = GET_DECL(mix)
-				. += "[capitalize(mat.gas_name)]: [round(mixture.gas[mix] * mat.molar_mass * 1000, 0.1)]g | [round(mixture.gas[mix] * mat.molar_volume)]ml | [percentage]%"
-			var/totalGas_add_string = "Total mass: [round(mixture.get_mass()*1000, 0.001)]g"
-			. += "[totalGas_add_string]"
-			return
-	return "<span class='warning'>The chamber has no gases!</span>"
-
 /obj/machinery/reactor_monitor/general/proc/chat_report(message, urgency)
 	switch(urgency)
 		if(1)

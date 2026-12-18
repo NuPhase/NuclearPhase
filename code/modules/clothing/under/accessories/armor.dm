@@ -29,9 +29,11 @@
 
 
 //Armor plates
+//these are some form of polyethylene (like UHMWPE) by default, light and durable with added shock padding
 /obj/item/clothing/accessory/armor/plate
-	name = "light armor plate"
-	desc = "A basic armor plate made of steel-reinforced synthetic fibers. Attaches to a plate carrier."
+	name = "SSA-II-PE ballistic plates"
+	desc = "A set of lightweight reinforced polyethylene ballistic armor plates, rated level II for protection against common pistol rounds. The whole kit weighs slightly more than a pint of beer."
+	russian_desc = "Набор лёгких баллистических плит II-го уровня защиты из укреплённого полиэтилена. Способны остановить обычную пистолетную пулю. Весят чуть больше пинты пива."
 	icon = 'icons/clothing/accessories/armor/armor_light.dmi'
 	body_parts_covered = SLOT_UPPER_BODY|SLOT_LOWER_BODY
 	armor = list(
@@ -47,6 +49,7 @@
 		/decl/material/solid/metal/steel = MATTER_AMOUNT_SECONDARY
 	)
 	origin_tech = @'{"materials":1,"engineering":1,"combat":1}'
+	weight = 0.8
 
 /obj/item/clothing/accessory/armor/plate/get_fibers()
 	return null	//plates do not shed
@@ -96,12 +99,13 @@
 	slowdown = 0.2
 
 /obj/item/clothing/accessory/armor/plate/medium
-	name = "medium armor plate"
-	desc = "A synthetic composite armor plate."
+	name = "SSA-III-PE ballistic plates"
+	desc = "A set of heavier reinforced polyethylene ballistic armor plates, rated level III for protection against common rifle rounds. Has a noticeable weight, but isn't that burdensome to wear."
+	russian_desc = "Набор усиленных баллистических плит III-го уровня защиты из укреплённого полиэтилена. Способны остановить обычную винтовочную пулю. Весят прилично, но не доставляют особого дискомфорта."
 	icon = 'icons/clothing/accessories/armor/armor_medium.dmi'
 	armor = list(
 		melee = ARMOR_MELEE_KNIVES,
-		bullet = ARMOR_BALLISTIC_AP,
+		bullet = ARMOR_BALLISTIC_RESISTANT,
 		laser = ARMOR_LASER_SMALL,
 		energy = ARMOR_ENERGY_SMALL,
 		bomb = ARMOR_BOMB_PADDED
@@ -110,26 +114,42 @@
 		/decl/material/solid/metal/plasteel = MATTER_AMOUNT_SECONDARY
 	)
 	origin_tech = @'{"materials":2,"engineering":1,"combat":2}'
-	slowdown = 0.1
+	slowdown = 0.05
+	weight = 2.6
 
 /obj/item/clothing/accessory/armor/plate/tactical
-	name = "tactical armor plate"
-	desc = "A heavier armor plate with additional diamond micromesh. Attaches to a plate carrier."
+	name = "SSA-IV-PE ballistic plates"
+	desc = "A set of heavy reinforced composite ballistic armor plates, rated level IV for protection against common armor-piercing rounds. The weight makes them uncomfortable to wear for long periods of time."
+	russian_desc = "Набор тяжёлых баллистических плит IV-го уровня защиты из укреплённого композита. Способны остановить бронебойную винтовочную пулю. Из-за веса доставляют дискомфорт при продолжительном использовании."
 	icon = 'icons/clothing/accessories/armor/armor_tactical.dmi'
 	armor = list(
 		melee = ARMOR_MELEE_RESISTANT,
-		bullet = ARMOR_BALLISTIC_HEAVY,
+		bullet = ARMOR_BALLISTIC_RIFLE,
 		laser = ARMOR_LASER_MAJOR,
 		energy = ARMOR_ENERGY_RESISTANT,
 		bomb = ARMOR_BOMB_PADDED
 		)
 	slowdown = 0.2
-	material = /decl/material/solid/metal/plasteel
 	matter = list(
 		/decl/material/solid/metal/titanium = MATTER_AMOUNT_REINFORCEMENT,
-		/decl/material/solid/gemstone/diamond = MATTER_AMOUNT_TRACE
+		/decl/material/solid/metal/plasteel = MATTER_AMOUNT_TRACE
 	)
 	origin_tech = @'{"materials":3,"engineering":2,"combat":2}'
+	slowdown = 0.1
+	weight = 4.6
+
+/obj/item/clothing/accessory/armor/plate/sneaky
+	name = "low-profile ballistic vest"
+	desc = "A set of lightweight reinforced polyethylene ballistic armor plates, rated level II for protection against common pistol rounds, in a form of a compact vest that can be comfortably hidden under a jacket."
+	russian_desc = "Набор лёгких баллистических плит II-го уровня защиты из укреплённого полиэтилена, способных остановить обычную пистолетную пулю, собранных в компактный бронежилет, который можно скрыть под верхней одеждой."
+	siemens_coefficient = 0.6
+	icon = 'icons/clothing/accessories/armor/armor_sneaky.dmi'
+	item_flags = ITEM_FLAG_THICKMATERIAL
+	slot_flags = SLOT_OVER_BODY //can wear in suit slot as well
+	slot = ACCESSORY_SLOT_UTILITY
+	w_class = ITEM_SIZE_NORMAL
+	blood_overlay_type = "armor"
+	weight = 0.8
 
 //Arm guards
 /obj/item/clothing/accessory/armguards
@@ -141,7 +161,7 @@
 	body_parts_covered = SLOT_ARMS
 	armor = list(
 		melee = ARMOR_MELEE_KNIVES,
-		bullet = ARMOR_BALLISTIC_AP,
+		bullet = ARMOR_BALLISTIC_RESISTANT,
 		laser = ARMOR_LASER_SMALL,
 		energy = ARMOR_ENERGY_SMALL,
 		bomb = ARMOR_BOMB_PADDED
@@ -152,7 +172,7 @@
 		/decl/material/solid/metal/steel = MATTER_AMOUNT_SECONDARY
 	)
 	origin_tech = @'{"materials":1,"engineering":1,"combat":1}'
-	slowdown = 0.1
+	slowdown = 0.08
 
 /obj/item/clothing/accessory/armguards/blue
 	icon = 'icons/clothing/accessories/armor/armguards_blue.dmi'
@@ -178,7 +198,7 @@
 	body_parts_covered = SLOT_LEGS
 	armor = list(
 		melee = ARMOR_MELEE_KNIVES,
-		bullet = ARMOR_BALLISTIC_AP,
+		bullet = ARMOR_BALLISTIC_RESISTANT,
 		laser = ARMOR_LASER_SMALL,
 		energy = ARMOR_ENERGY_SMALL,
 		bomb = ARMOR_BOMB_PADDED
@@ -189,7 +209,7 @@
 		/decl/material/solid/metal/steel = MATTER_AMOUNT_SECONDARY
 	)
 	origin_tech = @'{"materials":1,"engineering":1,"combat":1}'
-	slowdown = 0.1
+	slowdown = 0.15
 
 /obj/item/clothing/accessory/legguards/blue
 	icon = 'icons/clothing/accessories/armor/legguards_blue.dmi'

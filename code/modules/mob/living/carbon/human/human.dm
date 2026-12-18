@@ -1008,7 +1008,10 @@
 		return 0
 
 /mob/living/carbon/human/get_adjusted_metabolism(metabolism)
-	return ..() * (species ? species.metabolism_mod : 1)
+	return ..() * (species ? species.metabolism_mod : 1) * rand_seed_medication
+
+/mob/living/carbon/human/get_overdose_coef()
+	return rand_seed_overdose
 
 /mob/living/carbon/human/is_invisible_to(var/mob/viewer)
 	return (is_cloaked() || ..())
@@ -1398,6 +1401,9 @@
 	for(var/obj/item/organ/internal/I in internal_organs)
 		I.update_skill_effects()
 	regenerate_voice()
+	rand_seed_hemodynamics = rand(950, 1050) * 0.001
+	rand_seed_medication = rand(750, 1250) * 0.001
+	rand_seed_overdose = rand(500, 1500) * 0.001
 
 /mob/proc/calculate_strength_coefficients()
 	pickup_capacity = initial(pickup_capacity)

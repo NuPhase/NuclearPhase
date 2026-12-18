@@ -39,6 +39,8 @@ SUBSYSTEM_DEF(persistence)
 										/obj/item/fission_fuel,
 										/obj/item/chems/food/checker,
 										/obj/item/organ/external,
+										/datum/atom_creator/simple,
+										/datum/atom_creator/weighted,
 										/obj/item/chems/pill) //Blacklisted items
 	var/list/item_pool_spawners = list() //An associative list of item pool spawners. Should look like this:
 										 //item_pool_spawners[type] = amount_of_spawners_of_that_type
@@ -236,6 +238,7 @@ SUBSYSTEM_DEF(persistence)
 			return amount
 		else if(fluid_pool[rtype] > 0)
 			var/return_amount = fluid_pool[rtype]
+			deficit_fluids[rtype] += amount - return_amount
 			fluid_pool[rtype] = 0
 			return return_amount
 	else

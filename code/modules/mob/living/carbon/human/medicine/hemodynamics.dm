@@ -10,7 +10,9 @@
 
 /mob/living/carbon/human
 	var/bpm = 60
-	var/metabolic_coefficient = 1 //TODO: CALCULATE THIS
+	var/rand_seed_hemodynamics = 1 // 0.95-1.05
+	var/rand_seed_medication =   1 // 0.75-1.25
+	var/rand_seed_overdose =     1 // 0.5-1.5
 	var/syspressure = 120
 	var/dyspressure = 80
 	var/meanpressure = 100
@@ -56,7 +58,7 @@
 	return blood_perfusion
 
 /mob/living/carbon/human/proc/cache_blood_perfusion()
-	blood_perfusion = Interpolate(blood_perfusion, CLAMP01(MCV_COEF(mcv, metabolic_coefficient) * oxygen_amount/1200 * meanpressure / NORMAL_MEAN_PRESSURE), HEMODYNAMICS_INTERPOLATE_FACTOR)
+	blood_perfusion = Interpolate(blood_perfusion, CLAMP01(MCV_COEF(mcv, rand_seed_hemodynamics) * oxygen_amount/1200 * meanpressure / NORMAL_MEAN_PRESSURE), HEMODYNAMICS_INTERPOLATE_FACTOR)
 
 #undef MCV_COEF
 
@@ -96,7 +98,7 @@
 	cache_blood_perfusion()
 	cache_systemic_saturation()
 
-	tpvr = metabolic_coefficient * 312.50746 //base
+	tpvr = rand_seed_hemodynamics * 312.50746 //base
 	tpvr += syspressure * (0.0008 * syspressure - 0.8833) //this simulates vascular elasticity. More pressure - less TPVR, and side versa
 	tpvr += LAZYACCESS0(chem_effects, CE_PRESSURE) //medication effects
 	tpvr -= getToxLoss() * 0.203 //toxicity dilates vessels
@@ -107,8 +109,8 @@
 	var/coeff = get_blood_volume_hemo() * (bpmd * 3.73134328) * get_cardiac_output()
 	var/bpm53 = bpm * coeff * 53.0
 	var/stroke_volume = get_stroke_volume()
-	dyspressure = max(0, Interpolate(dyspressure, ((tpvr * (2180 + bpm53))/(metabolic_coefficient * (17820 - bpm53)) + MCV_PRESSURE(add_mcv*0.7))*get_blood_volume_hemo(), HEMODYNAMICS_INTERPOLATE_FACTOR))
-	syspressure = clamp(Interpolate(syspressure, dyspressure + PULSE_PRESSURE(stroke_volume) + (MCV_PRESSURE(add_mcv)*get_blood_volume_hemo()), HEMODYNAMICS_INTERPOLATE_FACTOR), 0, 433)
+	dyspressure = max(0, Interpolate(dyspressure, ((tpvr * (2180 + bpm53))/(17820 - bpm53) + MCV_PRESSURE(add_mcv*0.7))*get_blood_volume_hemo()*rand_seed_hemodynamics, HEMODYNAMICS_INTERPOLATE_FACTOR))
+	syspressure = clamp(Interpolate(syspressure, dyspressure + PULSE_PRESSURE(stroke_volume) + (MCV_PRESSURE(add_mcv)*get_blood_volume_hemo()*rand_seed_hemodynamics), HEMODYNAMICS_INTERPOLATE_FACTOR), 0, 433)
 	dyspressure = min(dyspressure, max(10, syspressure)-8) // static pressure loss
 	meanpressure = dyspressure + (syspressure - dyspressure) * 0.33
 

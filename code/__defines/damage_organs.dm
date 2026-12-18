@@ -82,6 +82,8 @@
 // Damage above this value must be repaired with surgery.
 #define ROBOLIMB_SELF_REPAIR_CAP 30
 
+#define MAX_LIMB_PAIN 1000
+
 //Germs and infections.
 #define GERM_LEVEL_AMBIENT  275 // Maximum germ level you can reach by standing still.
 #define GERM_LEVEL_MOVE_CAP 300 // Maximum germ level you can reach by running around.

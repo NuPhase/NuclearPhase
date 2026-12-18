@@ -67,7 +67,7 @@
 	return list(
 		new/datum/atom_creator/weighted(list(/obj/item/storage/backpack/security, /obj/item/storage/backpack/satchel/sec)),
 		/obj/item/clothing/head/HoS,
-		/obj/item/clothing/suit/armor/pcarrier/green/infantry,
+		/obj/item/clothing/suit/armor/pcarrier/security,
 		/obj/item/clothing/suit/armor/pcarrier/green/tactical,
 		/obj/item/clothing/head/helmet/tactical/green,
 		/obj/item/communications/pocket_radio,
@@ -79,7 +79,7 @@
 		/obj/item/flash,
 		/obj/item/baton/loaded,
 		/obj/item/storage/guncase/service_pistol,
-		/obj/item/storage/guncase/small_pistol,
+		/obj/item/storage/guncase/blue/taser,
 		/obj/item/clothing/accessory/storage/holster/waist,
 		/obj/item/flashlight/maglight
 	)
@@ -93,7 +93,7 @@
 	return list(
 		new/datum/atom_creator/weighted(list(/obj/item/storage/backpack/security, /obj/item/storage/backpack/satchel/sec)),
 		new/datum/atom_creator/simple(/obj/item/storage/backpack/dufflebag/sec, 50),
-		/obj/item/clothing/suit/armor/pcarrier/green/infantry,
+		/obj/item/clothing/suit/armor/pcarrier/security,
 		/obj/item/clothing/suit/armor/pcarrier/green/tactical,
 		/obj/item/clothing/head/helmet/tactical/green,
 		/obj/item/clothing/under/warden,
@@ -107,7 +107,7 @@
 		/obj/item/chems/spray/pepper,
 		/obj/item/baton/loaded,
 		/obj/item/storage/guncase/service_pistol,
-		/obj/item/storage/guncase/small_pistol,
+		/obj/item/storage/guncase/blue/taser,
 		/obj/item/flashlight/maglight
 	)
 
@@ -121,7 +121,7 @@
 		new/datum/atom_creator/weighted(list(/obj/item/storage/backpack/security, /obj/item/storage/backpack/satchel/sec)),
 		new/datum/atom_creator/simple(/obj/item/storage/backpack/dufflebag/sec, 50),
 		/obj/item/clothing/head/helmet/tactical/green,
-		/obj/item/clothing/suit/armor/pcarrier/green/infantry,
+		/obj/item/clothing/suit/armor/pcarrier/security,
 		/obj/item/communications/pocket_radio,
 		/obj/item/storage/belt/holster/security,
 		/obj/item/chems/spray/pepper,
@@ -132,7 +132,7 @@
 		/obj/item/hailer,
 		/obj/item/clothing/accessory/storage/vest/black,
 		/obj/item/storage/guncase/service_pistol,
-		/obj/item/storage/guncase/small_pistol,
+		/obj/item/storage/guncase/blue/taser,
 		/obj/item/flashlight/maglight,
 		/obj/item/storage/firstaid/ifak
 	)

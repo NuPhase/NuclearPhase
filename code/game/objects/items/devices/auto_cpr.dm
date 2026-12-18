@@ -58,12 +58,12 @@
 	if(!skilled_setup && prob(5))
 		E.fracture()
 	else
-		H.add_mcv += rand(250, 500)
+		H.add_mcv += rand(800, 1000)
 
 	if(H.stat == DEAD || !H.is_asystole())
 		return
 	var/obj/item/organ/internal/heart/heart = GET_INTERNAL_ORGAN(H, BP_HEART)
 	if(heart)
-		var/resuscitation_chance = 1 - (heart.oxygen_deprivation * 0.05)
+		var/resuscitation_chance = 0.75 - (heart.oxygen_deprivation * 0.025)
 		if(prob(resuscitation_chance))
 			H.resuscitate()

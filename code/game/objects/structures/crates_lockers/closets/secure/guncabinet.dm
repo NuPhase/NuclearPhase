@@ -94,3 +94,44 @@
 		/obj/item/storage/box/ammo/rifle_ap,
 		/obj/item/storage/box/ammo/rifle_hp
 	)
+
+
+/obj/structure/closet/secure_closet/guncabinet/nonlethals
+	name = "police equipment cabinet"
+
+/obj/structure/closet/secure_closet/guncabinet/nonlethals/WillContain()
+	return list(
+		/obj/item/storage/guncase/blue/taser,
+		/obj/item/storage/guncase/blue/taser,
+		/obj/item/storage/guncase/blue/taser,
+		/obj/item/storage/guncase/blue/taser,
+		/obj/item/storage/box/ammo/taser,
+		/obj/item/storage/box/ammo/taser,
+		/obj/item/storage/box/ammo/taser,
+		/obj/item/baton/loaded,
+		/obj/item/baton/loaded,
+		/obj/item/baton/loaded,
+		/obj/item/baton/loaded
+	)
+
+/obj/structure/closet/secure_closet/guncabinet/armor
+	name = "armor cabinet"
+
+/obj/structure/closet/secure_closet/guncabinet/armor/WillContain()
+	return list(
+		/obj/item/clothing/suit/armor/pcarrier/security,
+		/obj/item/clothing/suit/armor/pcarrier/security,
+		/obj/item/clothing/suit/armor/pcarrier/security,
+		/obj/item/clothing/suit/armor/pcarrier/security,
+		/obj/item/clothing/suit/armor/pcarrier/green/tactical,
+		/obj/item/clothing/suit/armor/pcarrier/green/tactical,
+		/obj/item/clothing/suit/armor/pcarrier/green/tactical,
+		/obj/item/clothing/suit/armor/bulletproof/prepared,
+		/obj/item/clothing/head/helmet/tactical,
+		/obj/item/clothing/head/helmet/tactical,
+		/obj/item/clothing/head/helmet/tactical,
+		/obj/item/clothing/head/helmet/tactical,
+		/obj/item/clothing/accessory/armor/plate/sneaky,
+		/obj/item/clothing/accessory/armor/plate/sneaky,
+		/obj/item/clothing/accessory/armor/plate/sneaky
+	)

@@ -12,6 +12,7 @@
 	slot_flags = SLOT_LOWER_BODY
 	var/overlay_flags
 	attack_verb = list("whipped", "lashed", "disciplined")
+	matter = list(/decl/material/solid/leather = MATTER_AMOUNT_PRIMARY)
 
 /obj/item/storage/belt/verb/toggle_layer()
 	set name = "Switch Belt Layer"
