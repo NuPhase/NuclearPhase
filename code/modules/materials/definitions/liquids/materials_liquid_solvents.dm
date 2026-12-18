@@ -51,8 +51,8 @@
 /decl/material/liquid/acid/nitric
 	name = "nitric acid"
 	uid = "liquid_nitric_acid"
-	lore_text = "A very corrosive acid made from air."
-	color = "#ffe7dd"
+	lore_text = "A very corrosive acid made from nitrogen."
+	color = "#e6ab7a"
 	solvent_power = MAT_SOLVENT_STRONG+3
 	solvent_melt_dose = 48
 	solvent_max_damage = 30
@@ -71,6 +71,8 @@
 		/decl/material/liquid/water = 0.285714,
 		/decl/material/gas/nitrodioxide = 0.571428
 	)
+	gas_flags = XGM_GAS_OXIDIZER
+	oxidizer_power = 9 // one of the strongest
 
 /decl/material/liquid/acid/boric
 	name = "boric acid"

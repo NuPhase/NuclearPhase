@@ -577,3 +577,39 @@
 		/decl/material/liquid/nutriment/sugar =  1,
 		/decl/material/liquid/drink/syrup/mint = 1
 	)
+
+/decl/cocktail/red_winter
+	name = "Red Winter"
+	description = "A local Lumiron cocktail. Bitter cabernet with white wine on top."
+	ratios = list(
+		/decl/material/liquid/ethanol/wine =  		 4,
+		/decl/material/liquid/ethanol/wine/premium = 1
+	)
+
+/decl/cocktail/snowdrops
+	name = "Snowdrops"
+	description = "A local polar cocktail. Milk with drops of grenadine, symbolyzing corpses in the snow. They thaw out in spring. Must be served with ice."
+	ratios = list(
+		/decl/material/liquid/drink/milk =  	9,
+		/decl/material/liquid/drink/grenadine = 1
+	)
+
+// https://www.reddit.com/r/cocktails/comments/1najgv3/ode_to_petrichor_summer_rain_in_your_glass_best/
+/decl/cocktail/petrichor
+	name = "Petrichor"
+	description = "A local Ameiron cocktail. A mix of vodkas garnished with Geosmin, tasting awfully like the smell of rain."
+	ratios = list(
+		/decl/material/liquid/ethanol/vodka =  		  4,
+		/decl/material/liquid/ethanol/vodka/premium = 5,
+		/decl/material/liquid/ethanol/herbal = 		  1
+	)
+
+/decl/cocktail/verdant_rain
+	name = "Verdant Rain"
+	description = "A local Ameiron cocktail. A spin on the classic Mojito - using green tea instead of soda."
+	ratios = list(
+		/decl/material/liquid/drink/tea/green =  7,
+		/decl/material/liquid/drink/juice/lime = 1,
+		/decl/material/liquid/nutriment/sugar =  1,
+		/decl/material/liquid/drink/syrup/mint = 1
+	)

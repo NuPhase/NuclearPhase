@@ -73,7 +73,7 @@
 	id = "generator2"
 
 /obj/machinery/reactor_button/rswitch/generator_connection/first/do_action(mob/user)
-	if(rcontrol.has_trip("TURBINE #1 TRIP"))
+	if(rcontrol.has_trip("TURBINE #1 TRIP") || rcontrol.has_trip("GENERATOR #1 TRIP"))
 		to_chat(user, SPAN_WARNING("Locked out by trip."))
 		return
 	..()
@@ -87,7 +87,7 @@
 		rcontrol.make_log("GENERATOR #1 DISCONNECTED.", 2)
 
 /obj/machinery/reactor_button/rswitch/generator_connection/second/do_action(mob/user)
-	if(rcontrol.has_trip("TURBINE #2 TRIP"))
+	if(rcontrol.has_trip("TURBINE #2 TRIP") || rcontrol.has_trip("GENERATOR #2 TRIP"))
 		to_chat(user, SPAN_WARNING("Locked out by trip."))
 		return
 	..()

@@ -221,7 +221,7 @@
 /turf/simulated/wall/r_wall,
 /area/hallway)
 "gP" = (
-/obj/machinery/portable_atmospherics/canister/reactor_vessel/heu,
+/obj/machinery/cargo_elevator,
 /turf/simulated/floor/tiled/monotile,
 /area/hallway)
 "gS" = (
@@ -565,16 +565,12 @@
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/hallway)
-"qc" = (
-/obj/structure/table/steel_reinforced,
-/turf/simulated/floor/tiled/monotile,
-/area/hallway)
 "qh" = (
 /obj/effect/item_spawner/everything,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/hallway)
 "qN" = (
-/obj/machinery/portable_atmospherics/canister/reactor_vessel/srec_breeder,
+/obj/machinery/computer/cargocontrol,
 /turf/simulated/floor/tiled/monotile,
 /area/hallway)
 "qU" = (
@@ -710,6 +706,17 @@
 "tZ" = (
 /obj/machinery/material_processing/separator,
 /turf/simulated/floor/tiled/white/monotile,
+/area/hallway)
+"un" = (
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	uid = "test 1"
+	},
+/turf/simulated/floor/tiled/monotile,
 /area/hallway)
 "uI" = (
 /obj/machinery/atmospherics/pipe/simple/visible/fuel/layer1{
@@ -969,10 +976,6 @@
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/hallway)
-"Cs" = (
-/obj/machinery/portable_atmospherics/canister/reactor_vessel/mox,
-/turf/simulated/floor/tiled/monotile,
-/area/hallway)
 "Cy" = (
 /obj/machinery/atmospherics/unary/freezer{
 	dir = 2;
@@ -1010,16 +1013,6 @@
 /area/hallway)
 "DA" = (
 /obj/structure/table/steel_reinforced,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
 /turf/simulated/floor/tiled/monotile,
 /area/hallway)
 "DG" = (
@@ -1066,6 +1059,17 @@
 /area/hallway)
 "Fu" = (
 /obj/machinery/ai_server,
+/turf/simulated/floor/tiled/monotile,
+/area/hallway)
+"FC" = (
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	uid = "test 2"
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/hallway)
 "FH" = (
@@ -1264,10 +1268,6 @@
 "La" = (
 /obj/machinery/medical/lung_ventilator,
 /obj/machinery/light/spot,
-/turf/simulated/floor/tiled/monotile,
-/area/hallway)
-"LT" = (
-/obj/machinery/portable_atmospherics/canister/reactor_vessel/uranium,
 /turf/simulated/floor/tiled/monotile,
 /area/hallway)
 "LY" = (
@@ -1569,6 +1569,17 @@
 /area/hallway)
 "WF" = (
 /turf/simulated/floor/tiled/dark,
+/area/hallway)
+"WQ" = (
+/obj/machinery/atmospherics/binary/pump/adv/turbineloop{
+	dir = 4;
+	icon = 'icons/obj/atmospherics/components/binary/waterpump.dmi';
+	layer = 3.01;
+	pixel_x = -32;
+	pixel_y = -32;
+	uid = "test 3"
+	},
+/turf/simulated/floor/tiled/monotile,
 /area/hallway)
 "WW" = (
 /obj/structure/rack,
@@ -3611,7 +3622,7 @@ Bs
 Bs
 Bs
 Bs
-Bs
+gP
 Bs
 Bs
 EM
@@ -3999,8 +4010,8 @@ Bs
 Bs
 Bs
 Bs
-LT
-LT
+Bs
+Bs
 Bs
 Bs
 Bs
@@ -4129,8 +4140,8 @@ Bs
 Bs
 Bs
 Bs
-gP
-gP
+Bs
+Bs
 Bs
 Bs
 Bs
@@ -4259,9 +4270,9 @@ CB
 Zo
 Bs
 Bs
-Cs
-Cs
 Bs
+Bs
+qN
 Bs
 Bs
 EM
@@ -4389,8 +4400,8 @@ Bs
 Bs
 Bs
 Bs
-qN
-qN
+Bs
+Bs
 Bs
 Bs
 Bs
@@ -5555,9 +5566,9 @@ Bs
 Bs
 Bs
 Bs
-qc
-qc
-qc
+Bs
+Bs
+Bs
 Bs
 Bs
 Bs
@@ -5685,9 +5696,9 @@ Bs
 Bs
 Bs
 Bs
-qc
 Bs
-qc
+Bs
+Bs
 Bs
 Bs
 Bs
@@ -5815,9 +5826,9 @@ Bs
 Bs
 Bs
 Bs
-qc
-qc
-qc
+Bs
+Bs
+Bs
 Bs
 Bs
 Bs
@@ -10093,25 +10104,25 @@ Bs
 Bs
 Bs
 Bs
+SM
+aS
+dN
 Bs
 Bs
 Bs
 Bs
 Bs
+SM
+aS
+dN
 Bs
 Bs
 Bs
 Bs
 Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
+SM
+aS
+dN
 Bs
 Bs
 Bs
@@ -10223,25 +10234,25 @@ Bs
 Bs
 Bs
 Bs
+xW
+Bs
+Fc
 Bs
 Bs
 Bs
 Bs
 Bs
+xW
+Bs
+Fc
 Bs
 Bs
 Bs
 Bs
 Bs
+xW
 Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
+Fc
 Bs
 Bs
 Bs
@@ -10353,25 +10364,25 @@ Bs
 Bs
 Bs
 Bs
+xW
+Bs
+xW
 Bs
 Bs
 Bs
 Bs
 Bs
+xW
+Bs
+xW
 Bs
 Bs
 Bs
 Bs
 Bs
+xW
 Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
+xW
 Bs
 Bs
 Bs
@@ -10483,25 +10494,25 @@ Bs
 Bs
 Bs
 Bs
+xW
+Bs
+un
 Bs
 Bs
 Bs
 Bs
 Bs
+xW
+Bs
+FC
 Bs
 Bs
 Bs
 Bs
 Bs
+xW
 Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
+WQ
 Bs
 Bs
 Bs
@@ -10613,25 +10624,25 @@ Bs
 Bs
 Bs
 Bs
+xW
+Bs
+xW
 Bs
 Bs
 Bs
 Bs
 Bs
+xW
+Bs
+xW
 Bs
 Bs
 Bs
 Bs
 Bs
+xW
 Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
+xW
 Bs
 Bs
 Bs
@@ -10742,26 +10753,26 @@ Bs
 Bs
 Bs
 Bs
+Pa
+Wz
+aS
+wq
 Bs
 Bs
 Bs
 Bs
+Pa
+Wz
+aS
+wq
 Bs
 Bs
 Bs
 Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
-Bs
+Pa
+Wz
+aS
+wq
 Bs
 Bs
 Bs

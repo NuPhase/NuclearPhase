@@ -205,6 +205,7 @@
 	name = "large isolation valve"
 	icon = 'icons/obj/atmospherics/components/binary/steam_valve.dmi'
 	icon_state = "valve0"
+	density = TRUE
 
 /obj/machinery/atmospherics/valve/digital/steam/toggle()
 	. = ..()

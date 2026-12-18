@@ -24,14 +24,8 @@
 	blocked_job_event_categories = list(ASSIGNMENT_COMPUTER)
 
 	var/list/spawn_guns = list(
-		/obj/item/gun/projectile/revolver/lasvolver,
-		/obj/item/gun/energy/gun,
-		/obj/item/gun/energy/crossbow,
-		/obj/item/gun/energy/pulse_pistol,
-		/obj/item/gun/projectile/automatic/smg,
-		/obj/item/gun/projectile/pistol/holdout,
-		/obj/item/gun/projectile/revolver,
-		/obj/item/gun/projectile/shotgun/doublebarrel/sawn
+		/obj/item/gun/projectile/pistol/military_service,
+		/obj/item/gun/projectile/pistol/low_caliber
 		)
 
 /decl/special_role/renegade/create_objectives(var/datum/mind/player)

@@ -13,6 +13,12 @@
 	current_switch.do_action()
 	current_switch = reactor_buttons["F-CP 2V-EX"]
 	current_switch.do_action()
+	current_switch = reactor_buttons["ISO-T-SUPERHEATER-EX"]
+	current_switch.do_action()
+	current_switch = reactor_buttons["ISO-T-EXCHANGER-EX"]
+	current_switch.do_action()
+	current_switch = reactor_buttons["ISO-T-CP-EX"]
+	current_switch.do_action()
 	current_switch = reactor_buttons["perimeter"] //lights
 	current_switch.do_action()
 
@@ -69,10 +75,13 @@
 	mode = REACTOR_CONTROL_MODE_AUTO
 
 	spawn(30 SECONDS)
-		current_switch = reactor_buttons["AUTOSCRAM"]
-		current_switch.do_action()
 		current_switch = reactor_buttons["BATTERY CHARGER"]
 		current_switch.do_action()
 		current_switch = reactor_buttons["generator1"]
 		current_switch.do_action()
+		R.containment_field.temperature = 130 MEGAKELVIN
 		switch_program(/decl/control_program/reduced_power)
+
+	spawn(5 MINUTES) // let temperature in the primary build or we scram
+		current_switch = reactor_buttons["AUTOSCRAM"]
+		current_switch.do_action()

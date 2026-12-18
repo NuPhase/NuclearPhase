@@ -12,6 +12,8 @@
 	for(var/mob/living/carbon/human/H in cur_mobs)
 		if(H.job == "Office Clerk")
 			cur_mobs -= H
+		if(H.job == "Explorer")
+			cur_mobs -= H
 	return cur_mobs
 
 /proc/random_hair_style(gender, species)

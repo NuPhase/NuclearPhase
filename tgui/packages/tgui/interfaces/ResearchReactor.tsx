@@ -1,5 +1,3 @@
-import { sortBy } from 'es-toolkit';
-import { useState } from 'react';
 import { toFixed } from 'tgui-core/math';
 import { formatSiUnit } from "tgui-core/format";
 import {
@@ -72,13 +70,13 @@ export const ResearchReactor = (props) => {
                 key = "Reactor"
                 selected={tab === "Reactor"}
                 onClick={() => setTab("Reactor")}>
-                Tab Test
+                Reactor
             </Tabs.Tab>
             <Tabs.Tab
                 key = "Fuel"
                 selected={tab === "Fuel"}
                 onClick={() => setTab("Fuel")}>
-                Tab two
+                Fuel
             </Tabs.Tab>
         </Section>
         <Section>

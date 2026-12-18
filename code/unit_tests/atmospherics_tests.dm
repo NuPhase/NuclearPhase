@@ -163,6 +163,25 @@
 	)
 
 
+/datum/unit_test/atmos_machinery/conserve_energy
+	name = "ATMOS: Fluid operations conserve energy"
+
+/datum/unit_test/atmos_machinery/conserve_energy/start_test()
+	var/datum/gas_mixture/mix1 = new()
+	var/datum/gas_mixture/mix2 = new()
+	mix1.temperature = 450
+	mix1.adjust_gas(/decl/material/gas/helium, 100)
+	mix1.adjust_gas(/decl/material/liquid/water, 100)
+	var/start_temp = mix1.temperature
+	for(var/i in 1 to 100)
+		mix2.merge(mix1.remove_ratio(0.8))
+		mix1.merge(mix2.remove_ratio(0.8))
+	var/end_temp = mix1.temperature
+	if(start_temp - end_temp > ATMOS_PRECISION)
+		fail("Temperature not conserved")
+		return
+	pass("Temperature conserved.")
+
 /datum/unit_test/atmos_machinery/conserve_moles/pump_gas
 	name = "ATMOS MACHINERY: pump_gas() Conserves Moles"
 

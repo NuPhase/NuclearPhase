@@ -136,12 +136,15 @@
 
 	return removed
 
+/datum/gas_mixture/node
+	var/forced_moles = 0 // For pump outlets, the moles that were forcefully put here
+
 // For machinery utilizing suction_moles
 /datum/gas_mixture/node/cache_pressure()
 	var/pressure_to_cache = 0
 	if(volume)
 		if(gas_moles)
-			pressure_to_cache = (max(gas_moles-suction_moles, gas_moles*0.01)) * R_IDEAL_GAS_EQUATION * temperature / available_volume
+			pressure_to_cache = (max(gas_moles-suction_moles-forced_moles, gas_moles*0.01)) * R_IDEAL_GAS_EQUATION * temperature / available_volume
 		else
 			pressure_to_cache = 0
 		var/alist/ratios = get_liquid_ratios()

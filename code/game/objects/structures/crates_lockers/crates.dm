@@ -103,6 +103,7 @@
 		/obj/item/storage/backpack/medic = 2,
 		/obj/item/storage/backpack/dufflebag/med = 3,
 		/obj/item/storage/backpack/satchel/med = 2,
+		/obj/item/clothing/suit/storage/medical_chest_rig = 2,
 		/obj/item/storage/pill_bottle = 3
 	)
 

@@ -15,6 +15,7 @@
 	-Lock all doors and ensure lack of tresspassers<BR>\
 	<BR>\
 	-PRE FEED START-<BR>\
+	-ISO-EXCHANGER FEED to OPEN<BR>\
 	-T-CP 1V-IN to OPEN<BR>\
 	-T-FEEDWATER-CP MAKEUP to IDLE<BR>\
 	WAIT 10s<BR>\

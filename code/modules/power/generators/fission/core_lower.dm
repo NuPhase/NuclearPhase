@@ -48,10 +48,11 @@
 /obj/machinery/multitile/fission_reactor_vessel/proc/handle_coolant()
 	var/datum/gas_mixture/coolant_in = port_gases["Cold Coolant Inlet"]
 	var/datum/gas_mixture/coolant_out = port_gases["Hot Coolant Outlet"]
-	inlet_temperature = coolant_in.temperature
-	var/datum/gas_mixture/removed = coolant_in.remove_ratio(0.8)
-	inlet_flow = removed.get_mass()
-	core_matrix.vessel.merge(removed)
+	if(coolant_in.total_moles)
+		inlet_temperature = coolant_in.temperature
+		var/datum/gas_mixture/removed = coolant_in.remove_ratio(0.8)
+		inlet_flow = removed.get_mass()
+		core_matrix.vessel.merge(removed)
 	var/liquid_moles = core_matrix.vessel.total_moles - core_matrix.vessel.gas_moles
 	if(coolant_out.available_volume > 2000 && liquid_moles > COOLANT_MOLES_08)
 		coolant_out.merge(core_matrix.vessel.remove(min(75000, liquid_moles - COOLANT_MOLES_08)))

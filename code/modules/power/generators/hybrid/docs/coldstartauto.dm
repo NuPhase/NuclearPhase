@@ -16,6 +16,7 @@
 	-Lock all doors and ensure lack of tresspassers<BR>\
 	<BR>\
 	-PRE FEED START-<BR>\
+	-ISO-EXCHANGER FEED to OPEN<BR>\
 	-T-CP 1V-IN to OPEN<BR>\
 	-T-CP 1 MODE to IDLE<BR>\
 	WAIT 10S<BR>\
@@ -38,6 +39,7 @@
 	WAIT UNTIL CHARGED TO 50%<BR> \
 	<BR>\
 	-IGNITION-<BR>\
+	-AUTOSCRAM to ON<BR>\
 	-FUEL V-MAIN to 1mg/s<BR>\
 	-LAS-ARM to ARMED<BR>\
 	WAIT 10s<BR>\

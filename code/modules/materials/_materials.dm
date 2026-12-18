@@ -596,7 +596,7 @@ var/decl/material/boil_mat = null
 	if(!(flags & AFFECTS_DEAD) && M.stat == DEAD && (world.time - M.timeofdeath > 150))
 		return
 	if(overdose && (metabolism_class != CHEM_TOUCH))
-		var/overdose_threshold = overdose * (flags & IGNORE_MOB_SIZE? 1 : MOB_SIZE_MEDIUM/M.mob_size)
+		var/overdose_threshold = overdose * (flags & IGNORE_MOB_SIZE? 1 : MOB_SIZE_MEDIUM/M.mob_size) * M.get_overdose_coef()
 		if(REAGENT_VOLUME(holder, type) > overdose_threshold)
 			affect_overdose(M, holder)
 

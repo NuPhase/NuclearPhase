@@ -204,6 +204,7 @@
 		/obj/item/clothing/head/hardhat/ems
 	)
 	body_parts_covered = SLOT_UPPER_BODY
+	slots = 8
 
 /obj/item/clothing/suit/surgicalapron
 	name = "surgical apron"

@@ -116,10 +116,10 @@
 
 /area/serenity/shelter/engineering/reactor
 	sound_env = LARGE_ENCLOSED
-	name = "Reactor Chamber"
+	name = "HFFR Reactor Chamber"
 	lightswitch = FALSE
 	icon_state = "engine"
-	background_radiation = 1.13
+	background_radiation = 1113
 	temperature_interpolation_coefficient = 0.002 //insulated well
 
 /area/serenity/shelter/engineering/reactor/power_change()

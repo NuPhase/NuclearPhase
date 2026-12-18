@@ -63,6 +63,10 @@
 	name = "wooden sandals"
 	path = /obj/item/clothing/shoes/sandal
 
+/decl/loadout_option/shoes/bunny
+	name = "bunny slippers"
+	path = /obj/item/clothing/shoes/slippers
+
 /decl/loadout_option/shoes/heels
 	name = "high heels, colour select"
 	path = /obj/item/clothing/shoes/heels

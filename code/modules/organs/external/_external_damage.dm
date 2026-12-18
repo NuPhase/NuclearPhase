@@ -267,7 +267,7 @@
 		pain = 0
 		return
 	var/last_pain = pain
-	pain = max(0,min(max_damage,pain-amount))
+	pain = max(0,min(MAX_LIMB_PAIN,pain-amount))
 	return -(pain-last_pain)
 
 /obj/item/organ/external/proc/add_pain(var/amount)
@@ -279,7 +279,7 @@
 		amount -= (GET_CHEMICAL_EFFECT(owner, CE_PAINKILLER)/3)
 		if(amount <= 0)
 			return
-	pain = max(0,min(max_damage,pain+amount))
+	pain = max(0,min(MAX_LIMB_PAIN,pain+amount))
 	if(owner && ((amount > 300 && prob(20)) || (amount > 500 && prob(60))))
 		owner.emote("scream")
 	return pain-last_pain
@@ -288,20 +288,20 @@
 	if(agony_amount && owner && can_feel_pain())
 		agony_amount -= (GET_CHEMICAL_EFFECT(owner, CE_PAINKILLER)/2)//painkillers does wonders!
 		agony_amount += get_pain()
-		if(agony_amount < 5)
+		if(agony_amount < 50)
 			return
 
 		if(check_pain_disarm())
 			return TRUE
 
 		if(limb_flags & ORGAN_FLAG_CAN_STAND)
-			if(prob((agony_amount/max_damage)*100))
+			if(prob((agony_amount/500)*100))
 				owner.stance_damage_prone(src)
 				return TRUE
 
-		else if(agony_amount > 0.5 * max_damage)
+		else if(agony_amount > 0.5 * 500)
 			owner.visible_message(SPAN_WARNING("\The [owner] reels in pain!"))
-			if(has_genitals() || agony_amount > max_damage)
+			if(has_genitals() || agony_amount > 500)
 				SET_STATUS_MAX(owner, STAT_WEAK, 4)
 			else
 				SET_STATUS_MAX(owner, STAT_STUN, 4)

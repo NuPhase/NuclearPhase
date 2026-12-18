@@ -12,6 +12,10 @@
 	failure_chance = 1
 	var/corruption = 0
 
+/obj/machinery/ai_server/large
+	name = "supercomputer node"
+	active_power_usage = 1000000
+
 /obj/machinery/ai_server/fail_roundstart()
 	. = ..()
 	if(prob(SSticker.mode.difficulty)) // direct sets so we that we don't call 60 AI updates

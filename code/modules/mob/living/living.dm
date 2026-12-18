@@ -939,6 +939,9 @@ default behaviour is:
 /mob/living/proc/get_adjusted_metabolism(metabolism)
 	return metabolism
 
+/mob/living/proc/get_overdose_coef()
+	return 1
+
 /mob/living/get_admin_job_string()
 	return "Living"
 

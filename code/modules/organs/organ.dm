@@ -170,7 +170,6 @@
 	if(status & ORGAN_DEAD)
 		if(!owner)
 			return
-		owner.bloodstr.add_reagent(/decl/material/solid/potassium, 0.3, 50)
 		return
 	// Don't process if we're in a freezer, an MMI or a stasis bag.or a freezer or something I dunno
 	if(is_preserved())

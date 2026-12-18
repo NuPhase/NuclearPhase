@@ -74,7 +74,7 @@
 		)
 
 /obj/turbolift_map_holder/serenity/ro_staircase
-	depth = 2
+	depth = 3
 	lift_size_x = 3
 	lift_size_y = 3
 	icon = 'icons/obj/turbolift_preview_2x2.dmi'
@@ -82,7 +82,8 @@
 
 	areas_to_use = list(
 		/area/turbolift/serenity/ro_staircase/a1,
-		/area/turbolift/serenity/ro_staircase/a2
+		/area/turbolift/serenity/ro_staircase/a2,
+		/area/turbolift/serenity/ro_staircase/a3
 		)
 
 /obj/turbolift_map_holder/serenity/ro_control

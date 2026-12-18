@@ -65,12 +65,19 @@
 
 	if(coolant_valve_coef && coolant_outlet.available_volume > 2000)
 		var/obj/machinery/atmospherics/unary/multiport/outlet_port = port_refs["Coolant OUT"]
-		var/datum/gas_mixture/coolant_pass = coolant_inlet.remove_ratio(coolant_valve_coef*0.5)
+		var/transfer_moles = (coolant_inlet.net_flow_mass / coolant_inlet.specific_mass()) + coolant_inlet.total_moles
+		transfer_moles *= coolant_valve_coef
+		var/mole_deficit = transfer_moles - coolant_inlet.total_moles
+		if(mole_deficit > 0)
+			coolant_inlet.suction_moles = mole_deficit
+		else
+			coolant_inlet.suction_moles = 0
+		var/datum/gas_mixture/coolant_pass = coolant_inlet.remove(transfer_moles)
 		outlet_port.daddy_forced_flow = coolant_pass.total_moles * coolant_pass.specific_mass()
 		air_contents.exchange_heat(coolant_pass)
 		coolant_outlet.merge(coolant_pass)
 
-	air_contents.pressure = 40 + (noncondensible_moles * R_IDEAL_GAS_EQUATION * air_contents.temperature / air_contents.available_volume)
+	air_contents.pressure = 55 + (noncondensible_moles * R_IDEAL_GAS_EQUATION * air_contents.temperature / air_contents.available_volume)
 	if(air_contents.temperature > 300)
 		air_contents.pressure += (((air_contents.temperature - 300) / 150)**2) * ONE_ATMOSPHERE
 

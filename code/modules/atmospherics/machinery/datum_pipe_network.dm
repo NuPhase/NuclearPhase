@@ -30,6 +30,9 @@
 		for(var/obj/machinery/atmospherics/binary/pump/adv/P in normal_members)
 			if(P.network_in_dir(P.dir) == src)
 				net_flow_mass += P.last_mass_flow
+		for(var/obj/machinery/atmospherics/binary/pump/P in normal_members)
+			if(P.network_in_dir(P.dir) == src)
+				net_flow_mass += P.last_mass_flow
 		for(var/obj/machinery/atmospherics/binary/regulated_valve/V in normal_members)
 			if(V.network_in_dir(V.dir) == src)
 				net_flow_mass += V.forced_flow

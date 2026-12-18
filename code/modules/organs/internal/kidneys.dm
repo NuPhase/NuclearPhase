@@ -32,7 +32,8 @@
 		reagents.add_reagent_max(/decl/material/solid/potassium, damage * 0.01, 10)
 		return
 
-	owner.adjustToxLoss(-1 * health_coefficient)
+	if(!owner.has_chemical_effect(CE_TOXIN, 1)) // don't heal if we're actively poisoned
+		owner.adjustToxLoss(-1 * health_coefficient)
 	reagents.remove_reagent(/decl/material/solid/potassium, 0.5 * health_coefficient)
 
 /obj/item/organ/internal/kidneys/scan(advanced)

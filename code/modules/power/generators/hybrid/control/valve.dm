@@ -64,8 +64,14 @@
 		current_valve.set_openage(Clamp(openage, 0, 100))
 		update_icon(openage * 0.01)
 
+/obj/machinery/reactor_button/turn_switch/turbine_valve
+	var/turbine_number
+
 /obj/machinery/reactor_button/turn_switch/turbine_valve/do_action(mob/user)
 	..()
+	if(rcontrol.has_trip("TURBINE #[turbine_number] TRIP"))
+		to_chat(user, SPAN_WARNING("Locked out by trip."))
+		return
 	var/obj/machinery/multitile/steam_turbine/tst = reactor_components[id]
 	var/openage = tgui_input_number(user, "Select a new openage percentage for this turbine.", "Turbine intake regulation", 0, 100, 0)
 	if(isnum(openage))
@@ -75,10 +81,12 @@
 /obj/machinery/reactor_button/turn_switch/turbine_valve/first
 	name = "TURB 1V-IN"
 	id = "turbine1"
+	turbine_number = 1
 
 /obj/machinery/reactor_button/turn_switch/turbine_valve/second
 	name = "TURB 2V-IN"
 	id = "turbine2"
+	turbine_number = 2
 
 /obj/machinery/reactor_button/turn_switch/condenser
 	name = "COND COOLANT-IN"

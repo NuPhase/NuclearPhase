@@ -62,7 +62,7 @@
 	state("Why did you come back?")
 	tgui_alert(user, "Why did you come back?", "[name]", list("That doesn't matter right now.", "Just let me access the terminal."), 20 SECONDS)
 
-	var/response_c = tgui_alert(user, "What do you wish to view?", "[name]", list("Operation Logs", "Current Directives", "Control Terminal"), 20 SECONDS)
+	var/response_c = tgui_alert(user, "What do you wish to view?", "[name]", list("Operation Logs", "Current Directives", "Reconnect PCD"), 20 SECONDS)
 	switch(response_c)
 		if("Operation Logs")
 			var/response_d = tgui_alert(user, "Choose date", "[name]", list("7/21/2189", "10/01/2206", "10/03/2206"), 20 SECONDS)
@@ -92,5 +92,7 @@
 			state("Ensure the survival of humanity.")
 			state("Restore communications with shelter AIs.")
 			state("Erase CERES.")
+		if("Reconnect PCD")
+			fcontrol.connect_pcd()
 
 	talking = FALSE

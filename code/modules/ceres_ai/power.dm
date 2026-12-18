@@ -12,7 +12,7 @@
 
 // Whether the server has power
 /datum/facility_ai/proc/check_server(obj/machinery/ai_server/target)
-	return target.powered()
+	return target.powered(EQUIP)
 
 // Sets the amount of server power available and updates corruption_level.
 /datum/facility_ai/proc/check_all_servers()
@@ -23,3 +23,13 @@
 		if(check_server(target))
 			working_servers++
 	computational_power = working_servers * COMP_POWER_PER_SERVER
+
+/datum/facility_ai/proc/start_computing()
+	computing = TRUE
+	for(var/obj/machinery/ai_server/target in servers)
+		target.update_use_power(POWER_USE_ACTIVE)
+
+/datum/facility_ai/proc/stop_computing()
+	computing = FALSE
+	for(var/obj/machinery/ai_server/target in servers)
+		target.update_use_power(POWER_USE_IDLE)

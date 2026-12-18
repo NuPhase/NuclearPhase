@@ -40,8 +40,8 @@
 	fuel_value = 4
 	fire_color = "#1ef002"
 	fire_alpha = 220
-	toxicity = 8
-	gas_flags = XGM_GAS_FUEL
+	toxicity = 250
+	gas_flags = XGM_GAS_FUEL | XGM_GAS_CONTAMINANT
 	exoplanet_rarity = MAT_RARITY_UNCOMMON
 	uid = "pentaborane"
 	glass_name = "fiery death"
@@ -63,14 +63,13 @@
 	lore_text = "Diborane, is the chemical compound with the formula B2H6. It is a toxic, colorless, and pyrophoric gas with a repulsively sweet odor."
 	taste_description = "repulsive sweetness"
 	color = "#ffffff"
-	touch_met = 5
 	fuel_value = 2
 	fire_color = "#cbee8a"
 	fire_alpha = 140
-	toxicity = 4
+	toxicity = 800
 	heating_products = list(/decl/material/liquid/pentaborane = 0.7, /decl/material/solid/boron = 0.3)
 	heating_point = 470
-	gas_flags = XGM_GAS_FUEL
+	gas_flags = XGM_GAS_FUEL | XGM_GAS_CONTAMINANT
 	exoplanet_rarity = MAT_RARITY_UNCOMMON
 	uid = "diborane"
 	value = 1.3

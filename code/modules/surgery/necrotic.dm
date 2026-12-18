@@ -74,7 +74,7 @@
 
 	var/obj/item/organ/O = target.get_organ(LAZYACCESS(global.surgeries_in_progress["\ref[target]"], target_zone))
 	if(O)
-		O.germ_level = min(INFECTION_LEVEL_ONE, O.germ_level * 0.3)
+		O.germ_level = max(INFECTION_LEVEL_ONE, O.germ_level * 0.3)
 
 /decl/surgery_step/necrotic/tissue/fail_step(mob/living/user, mob/living/target, target_zone, obj/item/tool)
 	var/obj/item/organ/affected = target.get_organ(target_zone)
@@ -82,4 +82,4 @@
 		user.visible_message(
 			SPAN_DANGER("\The [user]'s hand slips, slicing into a healthy portion of \the [target]'s [affected.name] with \the [tool]!"),
 			SPAN_DANGER("Your hand slips, slicing into a healthy portion of [target]'s [affected.name] with \the [tool]!"))
-		affected.take_external_damage(10, 0, (DAM_SHARP|DAM_EDGE), used_weapon = tool)
+		affected.take_general_damage(10, 0)

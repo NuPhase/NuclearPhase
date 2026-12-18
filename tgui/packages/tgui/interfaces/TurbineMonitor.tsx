@@ -165,10 +165,10 @@ const SteamTab = (props) => {
                     minValue= {80}
                     maxValue= {100}
                     ranges={{
-                        "bad": [80, 98],
-                        "good": [98, 100],
+                        "bad": [80, 95],
+                        "good": [95, 100],
                     }}
-                    alertBefore={98}
+                    alertBefore={95}
                     >
                     </RoundGauge>
                 </LabeledControls.Item>
@@ -229,7 +229,7 @@ export const TurbineTab = (props) => {
                   <Section title = "Status">
                     <LabeledList>
                       <LabeledList.Item label="Vibration">
-                        {data.turb1.vibration} mm/s
+                        {data.turb1.vibration} nm/s
                       </LabeledList.Item>
                       <LabeledList.Item label="Shaft Integrity">
                         {Math.round(data.turb1.shaft_integrity)}%
@@ -238,7 +238,7 @@ export const TurbineTab = (props) => {
                         {Math.round(data.turb1.rotor_integrity)}%
                       </LabeledList.Item>
                       <LabeledList.Item label="Static Expansion">
-                        {data.turb1.static_expansion * 100}%
+                        {toFixed(data.turb1.static_expansion * 100, 1)}%
                       </LabeledList.Item>
                     </LabeledList>
                   </Section>
@@ -256,7 +256,7 @@ export const TurbineTab = (props) => {
                         {data.turb1.steam_velocity} m/s
                       </LabeledList.Item>
                       <LabeledList.Item label="Real Expansion">
-                        {data.turb1.real_expansion*100}%
+                        {toFixed(data.turb1.real_expansion*100, 1)}%
                       </LabeledList.Item>
                     </LabeledList>
                   </Section>
@@ -353,7 +353,7 @@ export const TurbineTab = (props) => {
                   <Section title = "Status">
                     <LabeledList>
                       <LabeledList.Item label="Vibration">
-                        {data.turb2.vibration} mm/s
+                        {data.turb2.vibration} nm/s
                       </LabeledList.Item>
                       <LabeledList.Item label="Shaft Integrity">
                         {Math.round(data.turb2.shaft_integrity)}%
@@ -362,7 +362,7 @@ export const TurbineTab = (props) => {
                         {Math.round(data.turb2.rotor_integrity)}%
                       </LabeledList.Item>
                       <LabeledList.Item label="Static Expansion">
-                        {data.turb2.static_expansion * 100}%
+                        {toFixed(data.turb2.static_expansion * 100, 1)}%
                       </LabeledList.Item>
                     </LabeledList>
                   </Section>
@@ -380,7 +380,7 @@ export const TurbineTab = (props) => {
                         {data.turb2.steam_velocity} m/s
                       </LabeledList.Item>
                       <LabeledList.Item label="Real Expansion">
-                        {data.turb2.real_expansion*100}%
+                        {toFixed(data.turb2.real_expansion*100, 1)}
                       </LabeledList.Item>
                     </LabeledList>
                   </Section>

@@ -22,7 +22,6 @@
 
 	var/flow_capacity = 30 //kg/s
 	var/initial_flow_capacity = 0
-	var/last_mass_flow = 0
 	var/mode = REACTOR_PUMP_MODE_OFF
 	var/rpm = 0
 	var/target_rpm = 0
@@ -131,7 +130,7 @@
 	icon = 'icons/obj/atmospherics/components/binary/magnetic_pump.dmi'
 	level = 2
 	icon_state = "off"
-	flow_capacity = 9600 //kgs
+	flow_capacity = 18200 //kgs
 	power_rating = 5000000
 	start_sound = null
 	start_length = 0
@@ -255,13 +254,13 @@
 			molar_mass = 0.06
 		air1.suction_moles = deficit / molar_mass
 
-	var/list/return_list = pump_fluid(src, air1, air2, mass_transfer, flow_capacity, power_rating)
+	var/list/return_list = pump_fluid(src, air1, air2, mass_transfer, flow_capacity, power_rating, max_pressure = max_pressure)
 	power_draw = return_list[1]
 	last_mass_flow = return_list[2]
+	air2.add_thermal_energy(power_draw)
 
 	var/flow_coefficient = last_mass_flow / initial_flow_capacity
 
-	change_volume(max(initial_volume, initial_volume * (flow_coefficient * 3)), FALSE, TRUE)
 	if(sound_token)
 		sound_token.SetVolume(max(sound_volume * 0.1, sound_volume * flow_coefficient))
 

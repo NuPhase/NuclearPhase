@@ -65,6 +65,9 @@
 	var/obj/machinery/power/hybrid_reactor/rcore = reactor_components["core"]
 	if(!rcore.containment)
 		return
+	if(rcore.meltdown_state)
+		to_chat(user, SPAN_WARNING("Unsafe chamber conditions."))
+		return
 	if(rcore.containment_field.temperature > 1000000)
 		var/response = tgui_alert(user, "THIS WILL DAMAGE CONTAINMENT!", "WARNING", list("Proceed", "Abort"))
 		if(response != "Proceed")
@@ -137,6 +140,10 @@
 	if(rcontrol.has_trip("SCRAM"))
 		to_chat(user, SPAN_WARNING("Locked out by trip."))
 		return
+	var/obj/machinery/power/hybrid_reactor/rcore = reactor_components["core"]
+	if(rcore.meltdown_state)
+		to_chat(user, SPAN_WARNING("System compromised."))
+		return
 	..()
 	rcontrol.delayed_purge()
 
@@ -152,6 +159,7 @@
 	..()
 	var/obj/machinery/power/hybrid_reactor/rcore = reactor_components["core"]
 	if(rcore.meltdown_state)
+		to_chat(user, SPAN_WARNING("System compromised."))
 		return
 	rcore.containment_field.adjust_gas_temp(/decl/material/gas/tungstenhexafluoride, 2, T0C)
 	playsound(loc, 'sound/machines/switchbuzzer.ogg', 50)

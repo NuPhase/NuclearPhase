@@ -62,3 +62,37 @@
 	description = "A single-use man-portable anti-tank rocket launcher."
 	path = /obj/item/gun/launcher/rocket/armor_piercing
 	cost = 780
+
+/decl/loadout_option/weaponry/holster
+	name = "waist holster"
+	path = /obj/item/clothing/accessory/storage/holster/waist
+	cost = 5
+
+/decl/loadout_option/weaponry/holster/hip
+	name = "hip holster"
+	path = /obj/item/clothing/accessory/storage/holster/hip
+
+/decl/loadout_option/weaponry/holster/thigh
+	name = "thigh holster"
+	path = /obj/item/clothing/accessory/storage/holster/thigh
+
+/decl/loadout_option/weaponry/holster/machete
+	name = "machete holster"
+	path = /obj/item/clothing/accessory/storage/holster/machete
+
+/decl/loadout_option/weaponry/holster/thigh
+	name = "thigh holster"
+	path = /obj/item/clothing/accessory/storage/holster/thigh
+
+/decl/loadout_option/weaponry/holster/knives
+	name = "knife holster selection"
+	description = "A selection of knife holsters."
+	path = /obj/item/clothing/accessory/storage/holster/knife
+
+/decl/loadout_option/weaponry/holster/knives/get_gear_tweak_options()
+	. = ..()
+	LAZYINITLIST(.[/datum/gear_tweak/path])
+	.[/datum/gear_tweak/path] |= list(
+		"leather knife holster" =     /obj/item/clothing/accessory/storage/holster/knife,
+		"polymer knife holster" =     /obj/item/clothing/accessory/storage/holster/knife/polymer
+	)

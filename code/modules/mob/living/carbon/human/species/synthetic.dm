@@ -35,7 +35,10 @@ We have a very powerful computer system that allows our neural network to fully 
 		mcv = 0
 
 /mob/living/carbon/human/synthetic/setup(var/species_name = null, var/datum/dna/new_dna = null)
-	. = ..(species_name = /decl/species/human/synth::name, new_dna = new_dna)
+	return ..(species_name = /decl/species/human/synth::name, new_dna = new_dna)
+
+/mob/living/carbon/human/synthetic/post_setup(species_name, datum/dna/new_dna)
+	. = ..()
 	var/decl/pronouns/synth_pronouns = get_pronouns() // the pronouns variable may not be set by this point so we need the helper
 	add_examine_descriptor(SPAN_DESCRIPTION("[synth_pronouns.His] skin looks unnaturally clean."), DESCRIPTOR_CLEAN)
 	add_examine_descriptor(SPAN_DESCRIPTION("[synth_pronouns.His] smells like fresh plastic."), DESCRIPTOR_TRAIT)
