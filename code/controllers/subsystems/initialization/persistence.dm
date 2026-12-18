@@ -236,6 +236,7 @@ SUBSYSTEM_DEF(persistence)
 			return amount
 		else if(fluid_pool[rtype] > 0)
 			var/return_amount = fluid_pool[rtype]
+			deficit_fluids[rtype] += amount - return_amount
 			fluid_pool[rtype] = 0
 			return return_amount
 	else
