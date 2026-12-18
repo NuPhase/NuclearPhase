@@ -212,16 +212,18 @@ SUBSYSTEM_DEF(persistence)
 
 // Returns the amount of items of that type in the pool, FALSE if there aren't any
 /datum/controller/subsystem/persistence/proc/has_item(item_type)
-	if(item_type in item_pool_blacklist)
-		return INFINITY
+	for(var/check_type in item_pool_blacklist)
+		if(ispath(item_type, check_type))
+			return INFINITY
 	if(item_type in loaded_item_pool)
 		return loaded_item_pool[item_type]
 	return FALSE
 
 // Returns TRUE if there is an item of that type, and removes it from the pool. Returns FALSE if the item is missing
 /datum/controller/subsystem/persistence/proc/take_item(item_type)
-	if(item_type in item_pool_blacklist)
-		return TRUE
+	for(var/check_type in item_pool_blacklist)
+		if(ispath(item_type, check_type))
+			return INFINITY
 	if(item_type in loaded_item_pool)
 		loaded_item_pool[item_type] -= 1
 		if(loaded_item_pool[item_type] < 1)
