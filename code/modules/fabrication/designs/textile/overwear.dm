@@ -3,6 +3,9 @@
 	category = "Overwear"
 	path = /obj/item/clothing/suit/storage/det_trench
 
+/datum/fabricator_recipe/textiles/overwear/sunglasses
+	path = /obj/item/clothing/glasses/sunglasses
+
 /datum/fabricator_recipe/textiles/overwear/coat
 	path = /obj/item/clothing/suit/storage/toggle/labcoat/coat
 

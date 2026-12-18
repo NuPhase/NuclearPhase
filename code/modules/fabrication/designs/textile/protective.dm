@@ -5,7 +5,7 @@
 
 /datum/fabricator_recipe/textiles/protective/bio_hood
 	path = /obj/item/clothing/head/bio_hood
-	
+
 /datum/fabricator_recipe/textiles/protective/radiation_mask
 	path = /obj/item/clothing/head/radiation
 
@@ -90,3 +90,11 @@
 
 /datum/fabricator_recipe/textiles/protective/emsdc
 	path = /obj/item/clothing/head/hardhat/ems/dc_light
+
+/datum/fabricator_recipe/textiles/protective/hevacs
+	path = /obj/item/storage/box/large/hevacs
+	resources = list(
+		/decl/material/solid/graphene_cloth = MATTER_AMOUNT_PRIMARY*10,
+		/decl/material/solid/plastic = MATTER_AMOUNT_PRIMARY,
+		/decl/material/solid/metal/stainlesssteel = MATTER_AMOUNT_REINFORCEMENT
+	)

@@ -74,6 +74,12 @@
 	item_result_type = /obj/item/gun/projectile/sniper/semiauto
 	recipe_time = 60
 
+/decl/processing_recipe/assembler/taser
+	name = "Assemble a Taser Kit"
+	required_items = list(/obj/item/crafting_component/components, /obj/item/crafting_component/miniature_components, /obj/item/crafting_component/carbon_composite)
+	item_result_type = /obj/item/storage/guncase/blue/taser
+	recipe_time = 20
+
 
 // ARMOR
 /decl/processing_recipe/assembler/infantry_armor
