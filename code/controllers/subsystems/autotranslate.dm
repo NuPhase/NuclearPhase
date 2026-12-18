@@ -97,16 +97,25 @@ SUBSYSTEM_DEF(autotranslate)
 	fdel(json_file)
 
 	if(result)
+		log_error("AT: Autotranslation returned non-zero code: [result]")
 		return
 
 	if(!fexists(out_file))
+		log_error("AT: No file output for autotranslation")
 		return
 
 	var/list/request_output = json_decode(file2text(out_file))
 	fdel(out_file)
 
 	var/list/translations = request_output["translations"]
+	if(!translations)
+		log_error("AT: No 'translations' for autotranslation")
+		return
+
 	var/list/first_entry = translations[1]
+	if(!first_entry)
+		log_error("AT: No 'first entry' for autotranslation")
+		return
 
 	translating -= text
 	translated[text] = list(users_waiting, first_entry["text"], tag, sender)
