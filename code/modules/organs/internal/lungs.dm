@@ -273,7 +273,7 @@
 
 	// Moved after reagent injection so we don't instantly poison ourselves with CO2 or whatever.
 	var/obj/item/clothing/mask/mask = owner.get_equipped_item(slot_wear_mask_str)
-	if(exhale_type && (!istype(mask) || !(exhale_type in mask.filtered_gases)))
+	if(exhale_type && (!istype(mask)))
 		breath.adjust_gas_temp(exhale_type, inhaled_gas_used, owner.bodytemperature, update = 0) //update afterwards
 
 	// Were we able to breathe?

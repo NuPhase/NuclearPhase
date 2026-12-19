@@ -14,22 +14,6 @@
 		melee = ARMOR_MELEE_MINOR,
 		bio = ARMOR_BIO_STRONG
 		)
-	filtered_gases = list(
-		/decl/material/gas/nitrous_oxide,
-		/decl/material/gas/nitrodioxide,
-		/decl/material/gas/nitricoxide,
-		/decl/material/gas/sulfur_dioxide,
-		/decl/material/gas/chlorine,
-		/decl/material/gas/ammonia,
-		/decl/material/gas/carbon_monoxide,
-		/decl/material/gas/methyl_bromide,
-		/decl/material/liquid/acetone,
-		/decl/material/liquid/methanol,
-		/decl/material/solid/metal/nuclear_waste/transuranic,
-		/decl/material/solid/metal/nuclear_waste/high_level,
-		/decl/material/solid/metal/nuclear_waste/actinides,
-		/decl/material/solid/metal/nuclear_waste/actinides/vitrified
-	)
 	var/clogged
 	var/filter_water
 	var/gas_filter_strength = 0.99			//For gas mask filters
@@ -52,13 +36,22 @@
 		return
 	. = ..()
 
+var/list/mask_preserved_gases = list(/decl/material/gas/oxygen, /decl/material/gas/nitrogen, /decl/material/gas/helium, /decl/material/gas/hydrogen)
+
 /obj/item/clothing/mask/gas/filter_air(datum/gas_mixture/air)
 	var/datum/gas_mixture/filtered = new
 
-	for(var/g in filtered_gases)
-		if(air.gas[g])
-			filtered.gas[g] = air.gas[g] * gas_filter_strength
-			air.gas[g] -= filtered.gas[g]
+	for(var/g in air.gas)
+		if(g in mask_preserved_gases)
+			continue
+		filtered.gas[g] = air.gas[g] * gas_filter_strength
+		air.gas[g] -= filtered.gas[g]
+	for(var/g in air.liquids)
+		filtered.liquids[g] = air.liquids[g] * gas_filter_strength
+		air.liquids[g] -= filtered.liquids[g]
+	for(var/g in air.solids)
+		filtered.solids[g] = air.solids[g] * gas_filter_strength
+		air.solids[g] -= filtered.solids[g]
 
 	air.update_values()
 	filtered.update_values()
