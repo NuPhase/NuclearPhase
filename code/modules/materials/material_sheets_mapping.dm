@@ -85,6 +85,7 @@ STACK_SUBTYPES(chromium,       "chromium",                      solid/metal/chro
 STACK_SUBTYPES(blackbronze,    "black bronze",                  solid/metal/blackbronze,    ingot,      null)
 STACK_SUBTYPES(redgold,        "red gold",                      solid/metal/redgold,        ingot,      null)
 STACK_SUBTYPES(stainlesssteel, "stainless steel",               solid/metal/stainlesssteel, ingot,      null)
+STACK_SUBTYPES(rare_metals,    "rare metals",               	solid/metal/rare_metals, 	ingot,      null)
 STACK_SUBTYPES(ice,            "ice",                           liquid/water,               cubes,      null)
 
 STACK_SUBTYPES(cloth,          "cloth",                         solid/cloth,                bolt,       null)

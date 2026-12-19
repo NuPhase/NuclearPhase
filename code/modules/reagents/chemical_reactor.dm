@@ -8,3 +8,11 @@
 	min_temperature = 77
 	permitted_types = list(/obj/item/chems/glass/beaker/vessel)
 	interact_offline = TRUE
+
+/obj/machinery/reagent_temperature/stove/on_update_icon()
+	var/list/adding_overlays
+	if(container)
+		if(!beaker_icon)
+			beaker_icon = image(icon, "xenoarch_harvester_battery-beaker")
+		LAZYADD(adding_overlays, beaker_icon)
+	overlays = adding_overlays
