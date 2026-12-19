@@ -131,7 +131,7 @@ var/global/const/MAP_HAS_RANK = 2		//Rank system, also togglable
 		TAG_HOMEWORLD = list(/decl/cultural_info/location/sirius, /decl/cultural_info/location/alpha_centauri, /decl/cultural_info/location/sol),
 		TAG_FACTION =   list(/decl/cultural_info/faction/other, /decl/cultural_info/faction/united_nations, /decl/cultural_info/faction/wehs, /decl/cultural_info/faction/wma, /decl/cultural_info/faction/saf, /decl/cultural_info/faction/adc, /decl/cultural_info/faction/novagene, /decl/cultural_info/faction/scp),
 		TAG_CULTURE =   list(/decl/cultural_info/culture/human),
-		TAG_RELIGION =  list(/decl/cultural_info/religion/other)
+		TAG_RELIGION =  list(/decl/cultural_info/religion/other, /decl/cultural_info/religion/jewish, /decl/cultural_info/religion/hindu, /decl/cultural_info/religion/buddhist, /decl/cultural_info/religion/jain, /decl/cultural_info/religion/sikh, /decl/cultural_info/religion/muslim, /decl/cultural_info/religion/christian, /decl/cultural_info/religion/bahai, /decl/cultural_info/religion/agnostic, /decl/cultural_info/religion/deist, /decl/cultural_info/religion/atheist, /decl/cultural_info/religion/thelemite, /decl/cultural_info/religion/spiritualism, /decl/cultural_info/religion/shinto, /decl/cultural_info/religion/taoist)
 	)
 
 	var/list/default_cultural_info = list(
