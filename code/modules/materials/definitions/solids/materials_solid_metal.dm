@@ -25,7 +25,7 @@
 	taste_description = "the color blue, and regret"
 	color = "#dbabd9"
 	value = 0.5
-	radioactivity = 0.24
+	radioactivity = 2400
 	neutron_interactions = list(
 		"slow" = list(
 			INTERACTION_SCATTER = 8,
@@ -124,6 +124,7 @@
 	color = COLOR_COPPER
 	weight = MAT_VALUE_NORMAL
 	hardness = MAT_VALUE_FLEXIBLE + 10
+	toxicity = 2.5
 	ore_spread_chance = 20
 	stack_origin_tech = @'{"materials":2}'
 
@@ -247,6 +248,7 @@
 	hitsound = 'sound/weapons/smash.ogg'
 	taste_description = "metal"
 	default_solid_form = /obj/item/stack/material/shiny
+	toxicity = 1.8
 	melting_point = 660.3 CELSIUS
 	boiling_point = 2519 CELSIUS
 	fusion_enthalpy = 10700
@@ -432,6 +434,7 @@
 	hardness = MAT_VALUE_SOFT + 10
 	construction_difficulty = MAT_VALUE_EASY_DIY
 	reflectiveness = MAT_VALUE_MATTE
+	toxicity = 3.125
 	melting_point = 505.08
 	boiling_point = 2875
 	molar_mass = 0.11871
@@ -450,6 +453,7 @@
 	hardness = MAT_VALUE_SOFT
 	construction_difficulty = MAT_VALUE_NORMAL_DIY
 	reflectiveness = MAT_VALUE_MATTE
+	toxicity = 1.35
 	taste_description = "metallic sugar"
 	toxicity = 1
 
@@ -545,6 +549,7 @@
 	color = "#74b986"
 	taste_description = "sticky metal"
 	default_solid_form = /obj/item/stack/material/shiny
+	toxicity = 31.25
 	neutron_interactions = list(
 		"slow" = list(
 			INTERACTION_SCATTER = 6,
