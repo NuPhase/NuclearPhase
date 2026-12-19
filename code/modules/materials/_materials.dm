@@ -240,6 +240,10 @@ INITIALIZE_IMMEDIATE(/obj/effect/gas_overlay)
 	var/defoliant
 	var/fruit_descriptor // String added to fruit desc if this chemical is present.
 
+	var/recommended_dose_bolus // set this, don't set the rest
+	var/recommended_dose_continuous
+	var/max_dose_continuous
+
 	var/dirtiness = DIRTINESS_NEUTRAL // How dirty turfs are after being exposed to this material. Negative values cause a cleaning/sterilizing effect.
 	var/solvent_power = MAT_SOLVENT_NONE
 	var/solvent_melt_dose = 0
@@ -341,6 +345,19 @@ INITIALIZE_IMMEDIATE(/obj/effect/gas_overlay)
 		fusion_enthalpy = latent_heat * 0.0325
 	if(solid_density == MAT_DENSITY_DEFAULT)
 		solid_density = liquid_density * 1.05
+	// for dispensers
+	if(!recommended_dose_bolus)
+		recommended_dose_bolus = overdose * 0.2
+	var/rec_metabolism_rate = recommended_dose_bolus * metabolism * 0.5
+	if(rec_metabolism_rate < (1/60))
+		recommended_dose_continuous = "[round(rec_metabolism_rate * 3600, 0.1)]/hour"
+	else
+		recommended_dose_continuous = "[round(rec_metabolism_rate * 60, 0.1)]/min"
+	var/max_metabolism_rate = (overdose*0.8) * metabolism * 0.5
+	if(max_metabolism_rate < (1/60))
+		max_dose_continuous = "[round(max_metabolism_rate * 3600, 0.1)] mg/hour"
+	else
+		max_dose_continuous = "[round(max_metabolism_rate * 60, 0.1)] mg/min"
 	if(!use_name)
 		use_name = name
 	if(!liquid_name)

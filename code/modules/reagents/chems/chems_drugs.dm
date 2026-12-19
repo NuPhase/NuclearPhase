@@ -237,6 +237,7 @@
 	metabolism = REM * 0.2
 	scannable = TRUE
 	overdose = 60
+	recommended_dose_bolus = 40
 	uid = "chem_opium"
 	var/addictiveness = 10 //addiction gained per unit consumed
 	var/painkill_magnitude = 130000
@@ -342,6 +343,7 @@
 	addictiveness = 30
 	painkill_magnitude = 1740000
 	overdose = 3 //can't drink fentanyl in ohio
+	recommended_dose_bolus = 0.1
 	uid = "chem_fentanyl"
 
 /decl/material/liquid/opium/fentanyl/affect_blood(mob/living/carbon/human/H, removed, datum/reagents/holder)
@@ -435,6 +437,7 @@
 	uid = "chem_morphine"
 	effective_dose = 1
 	overdose = 18
+	recommended_dose_bolus = 10
 	heating_products = list(/decl/material/liquid/opium/codeine = 0.6)
 	heating_point = 100 CELSIUS
 

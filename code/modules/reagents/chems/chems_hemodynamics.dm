@@ -6,6 +6,7 @@
 	color = "#76319e"
 	scannable = 1
 	overdose = 4
+	recommended_dose_bolus = 0.2
 	value = 1.5
 	uid = "chem_adrenaline"
 	drug_category = DRUG_CATEGORY_RESUSCITATION
@@ -45,6 +46,7 @@
 	color = "#1e3c7e"
 	scannable = 1
 	overdose = 12
+	recommended_dose_bolus = 0.5
 	value = 1.5
 	uid = "chem_noradrenaline"
 	drug_category = DRUG_CATEGORY_RESUSCITATION
@@ -69,6 +71,7 @@
 	color = "#ce3f2c"
 	scannable = 1
 	overdose = 5
+	recommended_dose_bolus = 2
 	metabolism = REM*0.1
 	value = 1.5
 	uid = "chem_atropine"
@@ -86,6 +89,7 @@
 	color = "#ffd448"
 	scannable = 1
 	overdose = 8
+	recommended_dose_bolus = 3
 	metabolism = REM
 	uid = "chem_dopamine"
 	drug_category = DRUG_CATEGORY_RESUSCITATION
@@ -103,6 +107,7 @@
 	color = "#ceb02c"
 	scannable = 1
 	overdose = 15
+	recommended_dose_bolus = 5
 	metabolism = 0.05
 	value = 1.5
 	uid = "chem_nitroglycerin"
@@ -121,6 +126,7 @@
 	color = "#ddbcdd"
 	scannable = 1
 	overdose = 20
+	recommended_dose_bolus = 5
 	metabolism = 0.005
 	uid = "chem_metoprolol"
 	drug_category = DRUG_CATEGORY_CARDIAC
@@ -137,6 +143,7 @@
 	color = "#ffffff70"
 	scannable = 1
 	overdose = 5
+	recommended_dose_bolus = 1
 	metabolism = REM
 	uid = "chem_lidocaine"
 	drug_category = DRUG_CATEGORY_PAIN_SLEEP
@@ -157,6 +164,7 @@
 	color = "#ddbcdd"
 	scannable = 1
 	overdose = 15
+	recommended_dose_bolus = 4
 	metabolism = 0.005
 	uid = "chem_amiodarone"
 	drug_category = DRUG_CATEGORY_CARDIAC
@@ -177,6 +185,7 @@
 	color = "#353535"
 	scannable = 1
 	overdose = 15
+	recommended_dose_bolus = 5
 	metabolism = 0.01
 	value = 1.5
 	uid = "chem_betapace"
@@ -194,6 +203,7 @@
 	color = "#321f35"
 	scannable = 1
 	overdose = 10
+	recommended_dose_bolus = 2
 	metabolism = 0.01
 	value = 1.5
 	uid = "chem_dronedarone"
@@ -209,6 +219,7 @@
 	color = "#d6d6d6"
 	scannable = 1
 	overdose = 10
+	recommended_dose_bolus = 3
 	metabolism = 0.01
 	value = 1.5
 	uid = "chem_heparin"
@@ -223,6 +234,7 @@
 	color = "#ddc2c2"
 	scannable = 1
 	overdose = 50
+	recommended_dose_bolus = 20
 	metabolism = 0.005
 	value = 1.5
 	uid = "chem_tranexamic_acid"
@@ -243,6 +255,7 @@
 	color = "#d6d6d6"
 	scannable = 1
 	overdose = 10
+	recommended_dose_bolus = 6
 	metabolism = 0.9
 	value = 1.5
 	uid = "adenosine"

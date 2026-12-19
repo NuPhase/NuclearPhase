@@ -5,6 +5,7 @@
 	color = "#fdf0f5"
 	metabolism = 0.05
 	overdose = 20
+	recommended_dose_bolus = 10
 	value = 1.5
 	scannable = TRUE
 	uid = "chem_propofol"
@@ -39,6 +40,7 @@
 	metabolism = REM * 3
 	scannable = TRUE
 	overdose = REAGENTS_OVERDOSE
+	recommended_dose_bolus = 1
 	value = 1.5
 	uid = "chem_suxamethonium"
 	molar_mass = 0.3613
