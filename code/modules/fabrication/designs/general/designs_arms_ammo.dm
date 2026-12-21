@@ -2,6 +2,18 @@
 	path = /obj/item/syringe_cartridge
 	category = "Arms and Ammunition"
 
+/datum/fabricator_recipe/arms_ammo/hailer
+	path = /obj/item/hailer
+
+/datum/fabricator_recipe/arms_ammo/stunbaton
+	path = /obj/item/baton
+
+/datum/fabricator_recipe/arms_ammo/pepperspray
+	path = /obj/item/chems/spray/pepper
+
+/datum/fabricator_recipe/arms_ammo/barricade_tape
+	path = /obj/item/stack/tape_roll/barricade_tape
+
 /datum/fabricator_recipe/arms_ammo/shotgun_holder
 	path = /obj/item/ammo_magazine/shotholder/empty
 

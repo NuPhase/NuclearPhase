@@ -12,7 +12,13 @@
 	path = /obj/item/storage/backpack/messenger
 
 /datum/fabricator_recipe/textiles/storage/tool_belt
-	path= /obj/item/storage/belt/utility
+	path = /obj/item/storage/belt/utility
+
+/datum/fabricator_recipe/textiles/storage/sec_belt
+	path = /obj/item/storage/belt/holster/security
+
+/datum/fabricator_recipe/textiles/storage/black_webbing_vest
+	path = /obj/item/clothing/accessory/storage/vest/black
 
 /datum/fabricator_recipe/textiles/storage/mining_satchel
 	path = /obj/item/storage/ore
@@ -24,4 +30,4 @@
 	path = /obj/item/storage/wallet/leather
 
 /datum/fabricator_recipe/textiles/storage/money_bag
-	path = /obj/item/storage/bag/cash 
+	path = /obj/item/storage/bag/cash

@@ -18,6 +18,7 @@
 		/decl/material/solid/lithium = 0.5,
 		/decl/material/gas/helium = 0.5
 	)
+	toxicity = 3.125
 	neutron_absorption = 2000
 	melting_point = 2076 CELSIUS
 	boiling_point = 3927 CELSIUS
@@ -159,6 +160,7 @@
 	lore_text = "A radioactive element commonly found in reactors."
 	taste_description = "nothing"
 	color = "#585858"
+	toxicity = 3.5
 	value = 1
 	melting_point = 28.4 CELSIUS
 	boiling_point = 671 CELSIUS

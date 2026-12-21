@@ -47,6 +47,16 @@
 	desc = "A large box of spare unsigned union membership cards."
 	startswith = list(/obj/item/card/union = 14)
 
+/obj/item/storage/box/large/hevacs
+	name = "HevACS kit"
+	startswith = list(
+		/obj/item/clothing/under/hevacs,
+		/obj/item/clothing/head/hevacs,
+		/obj/item/clothing/mask/breath/hevacs,
+		/obj/item/clothing/gloves/hevacs,
+		/obj/item/clothing/shoes/hevacs,
+		/obj/item/tank/oxygen/yellow)
+
 // BubbleWrap - A box can be folded up to make card
 /obj/item/storage/box/attack_self(mob/user)
 	. = ..()

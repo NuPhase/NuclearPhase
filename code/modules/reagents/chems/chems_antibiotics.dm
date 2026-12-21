@@ -32,6 +32,7 @@
 	uid = "chem_antibiotics_penicillin"
 	strength = 0.75
 	overdose = 30
+	recommended_dose_bolus = 15
 
 /decl/material/liquid/antibiotics/amicile
 	name = "amicile"
@@ -39,6 +40,7 @@
 	uid = "chem_antibiotics_amicile"
 	strength = 1.4
 	overdose = 15
+	recommended_dose_bolus = 7
 
 /decl/material/liquid/antibiotics/ceftriaxone
 	name = "ceftriaxone"
@@ -46,6 +48,7 @@
 	uid = "chem_antibiotics_ceftriaxone"
 	strength = 5
 	overdose = 3
+	recommended_dose_bolus = 1
 
 /decl/material/liquid/antibiotics/ceftriaxone/affect_blood(mob/living/M, removed, datum/reagents/holder)
 	. = ..()

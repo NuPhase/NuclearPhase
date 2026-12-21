@@ -21,13 +21,24 @@
 /decl/material/liquid/fuel/hydrazine
 	name = "hydrazine"
 	lore_text = "A toxic, colorless, flammable liquid with a strong ammonia-like odor, in hydrate form."
-	taste_description = "sweet tasting metal"
-	color = "#808080"
+	taste_description = "ammonia"
+	color = "#b19a926b"
 	metabolism = REM * 0.2
 	touch_met = 5
 	value = 1.2
 	fuel_value = 1.2
+	toxicity = 100
+	fire_color = "#f07502"
+	gas_flags = XGM_GAS_FUEL | XGM_GAS_CONTAMINANT
 	uid = "chem_hydrazine"
+	combustion_energy = 622290
+	combustion_activation_energy = 106800
+	oxidizer_to_fuel_ratio = 1
+	combustion_products = list(/decl/material/gas/oxygen = /decl/material/liquid/water)
+	liquid_density = 1024
+	solid_density = 1031
+	melting_point = 275
+	boiling_point = 387
 
 
 

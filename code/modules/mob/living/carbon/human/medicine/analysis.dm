@@ -250,6 +250,7 @@
 /decl/scanner_analysis/ultrasound/fast
 	name = "EFAST Ultrasound"
 	description = "A generic ultrasound scan for assessing trauma."
+	time = 20 SECONDS
 
 /decl/scanner_analysis/ultrasound/fast/return_analysis(mob/living/carbon/human/H, blood_data)
 	var/list/resulting_data = list()
@@ -273,7 +274,12 @@
 
 	resulting_data += "<hr>"
 
-	for(var/obj/item/organ/internal/I in H.get_internal_organs())
+	var/list/organs_to_scan = list(BP_EYES, BP_HEART, BP_LUNGS, BP_STOMACH, BP_APPENDIX)
+	for(var/o_tag in organs_to_scan)
+		var/obj/item/organ/internal/I = GET_INTERNAL_ORGAN(H, o_tag)
+		if(!I)
+			resulting_data += "<b>[I.name]</b><br>Missing<br>"
+			continue
 		resulting_data += "<b>[I.name]</b><br>[I.scan(FALSE)]<br>"
 
 	resulting_data += "<hr>"
@@ -297,50 +303,39 @@
 	var/joined_table = jointext(list(get_analysis_header(H.real_name, H.get_age(), capitalize(H.gender), "UNKNOWN", name), jointext(resulting_data, "")), "")
 	return joined_table
 
-/decl/scanner_analysis/ultrasound/organ
-	name = "Organ Ultrasound"
-	description = "An ultrasound scan for diagnosing organ issues."
-	time = 10 SECONDS
+/decl/scanner_analysis/lung_function
+	name = "Lung Function Test"
+	description = "A set of tests to analyze lung function."
+	time = 20 SECONDS
 
-/decl/scanner_analysis/ultrasound/organ/return_analysis(mob/living/carbon/human/H, blood_data)
+/decl/scanner_analysis/lung_function/return_analysis(mob/living/carbon/human/H, blood_data)
 	var/list/resulting_data = list()
 
 	var/obj/item/organ/internal/lungs/L = GET_INTERNAL_ORGAN(H, BP_LUNGS)
-	if(L && L.ruptured)
-		resulting_data += "Traumatic pneumothorax.<br>"
+	if(L)
+		if(L.ruptured)
+			resulting_data += "Fluid buildup in the pleural space. Pneumothorax.<br>"
+		else
+			resulting_data += "No abnormal air or fluid in the pleural space.<br>"
+		if(L.chest_tube)
+			resulting_data += "Patient has a chest tube installed.<br>"
+		if(L.breath_rate && L.active_breathing)
+			resulting_data += "Patient is breathing [round(L.breath_rate)] times per minute.<br>"
+		else
+			resulting_data += "Patient is not breathing.<br>"
+		resulting_data += "The patient's tidal volume is approximately [round(L.tidal_volume, 100)]ml.<br>"
+		switch(L.damage / L.max_damage)
+			if(0 to 0.05)
+				resulting_data += "No anomalies in internal structure.<br>"
+			if(0.05 to 0.3)
+				resulting_data += "Minor alveolal damage. Lung function mostly unaffected.<br>"
+			if(0.3 to 0.6)
+				resulting_data += "Significant internal damage. Lung function may be affected.<br>"
+			if(0.6 to 1)
+				resulting_data += "Major internal damage. Lung function impaired.<br>"
 	else
-		resulting_data += "No pneumothorax.<br>"
-	var/obj/item/organ/internal/heart/our_heart = GET_INTERNAL_ORGAN(H, BP_HEART)
-	if(our_heart)
-		resulting_data += "Heart Stroke Volume: [round(H.get_stroke_volume())]ml CO:([round(our_heart.cardiac_output * 100)]%)"
-	var/obj/item/organ/internal/appendix/our_appendix = GET_INTERNAL_ORGAN(H, BP_APPENDIX)
-	if(our_appendix)
-		switch(our_appendix.inflamed)
-			if(1 to 200)
-				resulting_data += "Inflammatory appendicitis.<br>"
-			if(200 to 600)
-				resulting_data += "Acute appendicitis.<br>"
-			if(600 to INFINITY)
-				resulting_data += "Gangrenous appendicitis.<br>"
+		resulting_data += "Lungs are missing.<br>"
 
-	resulting_data += "<hr>"
-
-	if(H.srec_dose > 20)
-		resulting_data += "SREC infection present.<br>"
-		resulting_data += "Estimate Dose: [round(H.srec_dose + rand(-10, 10))] mcg/ml.<br>"
-	else
-		resulting_data += "No SREC infection detected.<br>"
-
-	resulting_data += "<hr>"
-
-	for(var/obj/item/organ/internal/I in H.get_internal_organs())
-		resulting_data += "<b>[I.name]</b><br>[I.scan(TRUE)]<br>"
-
-	resulting_data += "<hr>"
-
-	for(var/obj/item/organ/external/E in H.get_external_organs())
-		if(E.status & ORGAN_ARTERY_CUT)
-			resulting_data += "[capitalize(E.artery_name)] bleeding in \the [E.name].<br>"
 
 	var/joined_table = jointext(list(get_analysis_header(H.real_name, H.get_age(), capitalize(H.gender), "UNKNOWN", name), jointext(resulting_data, "")), "")
 	return joined_table
@@ -357,9 +352,9 @@
 
 	var/obj/item/organ/internal/lungs/L = GET_INTERNAL_ORGAN(H, BP_LUNGS)
 	if(L && L.ruptured)
-		resulting_data += "Traumatic pneumothorax.<br>"
+		resulting_data += "Fluid buildup in the pleural space. Pneumothorax.<br>"
 	else
-		resulting_data += "No pneumothorax.<br>"
+		resulting_data += "No abnormal air or fluid in the pleural space.<br>"
 
 	resulting_data += "<br>"
 

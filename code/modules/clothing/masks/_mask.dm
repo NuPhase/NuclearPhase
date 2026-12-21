@@ -20,7 +20,6 @@
 	var/down_flags_inv = 0
 	var/pull_mask = 0
 	var/hanging = 0
-	var/list/filtered_gases
 
 /obj/item/clothing/mask/proc/filters_water()
 	return FALSE

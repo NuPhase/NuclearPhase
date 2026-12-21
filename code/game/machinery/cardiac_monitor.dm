@@ -59,6 +59,23 @@
 	var/record_interval = 2 SECONDS
 	var/next_record = 0
 
+	var/setpoint_preset = "Default" // can be 'Default', 'Bypass', 'Disabled', 'Death Care'
+	var/setpoint_bpm_lowlow = 30
+	var/setpoint_bpm_low = 50
+	var/setpoint_bpm_hi = 90
+	var/setpoint_bpm_hihi = 120
+	var/setpoint_oxy_low = 95
+	var/setpoint_oxy_lowlow = 90
+	var/setpoint_map_lowlow = BLOOD_PRESSURE_L2BAD
+	var/setpoint_map_low = BLOOD_PRESSURE_LBAD
+	var/setpoint_map_hi = BLOOD_PRESSURE_HBAD
+	var/setpoint_map_hihi = BLOOD_PRESSURE_H2BAD
+	var/setpoint_breath_lowlow = 5
+	var/setpoint_breath_low = 12
+	var/setpoint_breath_hi = 25
+	var/setpoint_breath_hihi = 40
+	var/do_heart_alarm = TRUE
+
 	//1 - light alarm, 2 - heavy alarm
 	var/pulse_alarm = 0
 	var/oxygen_alarm = 0
@@ -151,42 +168,42 @@
 	else
 		add_overlay(emissive_overlay(icon, "mon-Asystole"))
 
-	if(length(H.arrythmias))
+	if(do_heart_alarm && length(H.arrythmias))
 		heart_alarm = 1
 		if((GET_DECL(/decl/arrythmia/ventricular_flaunt) in H.arrythmias) || (GET_DECL(/decl/arrythmia/ventricular_fibrillation) in H.arrythmias) || (GET_DECL(/decl/arrythmia/asystole) in H.arrythmias))
 			heart_alarm = 2
 	else
 		heart_alarm = 0
 
-	if(attached.meanpressure < BLOOD_PRESSURE_LBAD || attached.meanpressure > BLOOD_PRESSURE_HBAD)
+	if(attached.meanpressure < setpoint_map_low || attached.meanpressure > setpoint_map_hi)
 		pressure_alarm = 1
-		if(attached.meanpressure < BLOOD_PRESSURE_L2BAD || attached.meanpressure > BLOOD_PRESSURE_H2BAD)
+		if(attached.meanpressure < setpoint_map_lowlow || attached.meanpressure > setpoint_map_hihi)
 			add_overlay(emissive_overlay(icon, "mon-y"))
 			pressure_alarm = 2
 	else
 		pressure_alarm = 0
 
-	if(H.pulse > BPM_HIGH || H.pulse < BPM_LOW)
+	if(H.pulse > setpoint_bpm_hi || H.pulse < setpoint_bpm_low)
 		pulse_alarm = 1
-		if(H.pulse > BPM_2HIGH || H.pulse < BPM_2LOW)
+		if(H.pulse > setpoint_bpm_hihi || H.pulse < setpoint_bpm_lowlow)
 			pulse_alarm = 2
 			add_overlay(emissive_overlay(icon, "mon-r"))
 	else
 		pulse_alarm = 0
 
-	var/displayed_perfusion = CLAMP01(attached.get_blood_saturation() * attached.get_blood_perfusion())
-	if(displayed_perfusion < 0.9)
+	var/displayed_perfusion = CLAMP01(attached.get_blood_saturation() * attached.get_blood_perfusion()) * 100
+	if(displayed_perfusion < setpoint_oxy_low)
 		oxygen_alarm = 1
-		if(displayed_perfusion < 0.7)
+		if(displayed_perfusion < setpoint_oxy_lowlow)
 			oxygen_alarm = 2
 			add_overlay(emissive_overlay(icon, "mon-c"))
 	else
 		add_overlay(emissive_overlay(icon, "mon-ox"))
 		oxygen_alarm = 0
 
-	if(L.breath_rate > 25 || L.breath_rate < 12)
+	if(L.breath_rate > setpoint_breath_hi || L.breath_rate < setpoint_breath_low)
 		breath_alarm = 1
-		if(L.breath_rate > 40 || L.breath_rate < 5)
+		if(L.breath_rate > setpoint_breath_hihi || L.breath_rate < setpoint_breath_lowlow)
 			breath_alarm = 2
 	else
 		breath_alarm = 0
@@ -257,9 +274,122 @@
 
 /obj/machinery/cardiac_monitor/tgui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
-	if(action == "mute_alarms")
-		muted_until = world.time + 2 MINUTES
-		playsound(loc, "button", 30)
+	switch(action)
+		if("mute_alarms")
+			muted_until = world.time + 2 MINUTES
+			playsound(loc, "button", 30)
+		if("set_setpoint")
+			var/value = params["setpointValue"]
+			if(!isnum(value))
+				return
+			value = clamp(value, 0, 500)
+			set_setpoint(params["setpointType"], value)
+		if("set_preset")
+			set_preset(params["setpointPreset"])
+
+/obj/machinery/cardiac_monitor/proc/set_setpoint(point_type, value)
+	switch(point_type)
+		if("bpm_lowlow")
+			setpoint_bpm_lowlow = value
+		if("bpm_low")
+			setpoint_bpm_low = value
+		if("bpm_hi")
+			setpoint_bpm_hi = value
+		if("bpm_hihi")
+			setpoint_bpm_hihi = value
+		if("oxy_low")
+			setpoint_oxy_low = value
+		if("oxy_lowlow")
+			setpoint_oxy_lowlow = value
+		if("map_lowlow")
+			setpoint_map_lowlow = value
+		if("map_low")
+			setpoint_map_low = value
+		if("map_hi")
+			setpoint_map_hi = value
+		if("map_hihi")
+			setpoint_map_hihi = value
+		if("breath_lowlow")
+			setpoint_breath_lowlow = value
+		if("breath_low")
+			setpoint_breath_low = value
+		if("breath_hi")
+			setpoint_breath_hi = value
+		if("breath_hihi")
+			setpoint_breath_hihi = value
+		if("do_heart_alarm")
+			do_heart_alarm = !do_heart_alarm
+
+/obj/machinery/cardiac_monitor/proc/set_preset(set_to)
+	switch(set_to)
+		if("Default")
+			setpoint_preset = "Default"
+			setpoint_bpm_lowlow = 30
+			setpoint_bpm_low = 50
+			setpoint_bpm_hi = 90
+			setpoint_bpm_hihi = 120
+			setpoint_oxy_low = 95
+			setpoint_oxy_lowlow = 90
+			setpoint_map_lowlow = BLOOD_PRESSURE_LBAD
+			setpoint_map_low = BLOOD_PRESSURE_LBAD
+			setpoint_map_hi = BLOOD_PRESSURE_HBAD
+			setpoint_map_hihi = BLOOD_PRESSURE_H2BAD
+			setpoint_breath_lowlow = 5
+			setpoint_breath_low = 12
+			setpoint_breath_hi = 25
+			setpoint_breath_hihi = 40
+			do_heart_alarm = TRUE
+		if("Bypass")
+			setpoint_preset = "Bypass"
+			setpoint_bpm_lowlow = 0
+			setpoint_bpm_low = 0
+			setpoint_bpm_hi = 90
+			setpoint_bpm_hihi = 120
+			setpoint_oxy_low = 95
+			setpoint_oxy_lowlow = 90
+			setpoint_map_lowlow = BLOOD_PRESSURE_LBAD
+			setpoint_map_low = BLOOD_PRESSURE_LBAD
+			setpoint_map_hi = BLOOD_PRESSURE_HBAD
+			setpoint_map_hihi = BLOOD_PRESSURE_H2BAD
+			setpoint_breath_lowlow = 0
+			setpoint_breath_low = 0
+			setpoint_breath_hi = 25
+			setpoint_breath_hihi = 40
+			do_heart_alarm = FALSE
+		if("Disabled")
+			setpoint_preset = "Disabled"
+			setpoint_bpm_lowlow = 0
+			setpoint_bpm_low = 0
+			setpoint_bpm_hi = 500
+			setpoint_bpm_hihi = 500
+			setpoint_oxy_low = 0
+			setpoint_oxy_lowlow = 0
+			setpoint_map_lowlow = 0
+			setpoint_map_low = 0
+			setpoint_map_hi = 300
+			setpoint_map_hihi = 300
+			setpoint_breath_lowlow = 0
+			setpoint_breath_low = 0
+			setpoint_breath_hi = 100
+			setpoint_breath_hihi = 100
+			do_heart_alarm = FALSE
+		if("Death Care") // Alert on high conditions only
+			setpoint_preset = "Death Care"
+			setpoint_bpm_lowlow = 0
+			setpoint_bpm_low = 10
+			setpoint_bpm_hi = 90
+			setpoint_bpm_hihi = 120
+			setpoint_oxy_low = 0
+			setpoint_oxy_lowlow = 5
+			setpoint_map_lowlow = 0
+			setpoint_map_low = 5
+			setpoint_map_hi = BLOOD_PRESSURE_HBAD
+			setpoint_map_hihi = BLOOD_PRESSURE_H2BAD
+			setpoint_breath_lowlow = 0
+			setpoint_breath_low = 5
+			setpoint_breath_hi = 25
+			setpoint_breath_hihi = 40
+			do_heart_alarm = FALSE
 
 /obj/machinery/cardiac_monitor/tgui_static_data(mob/user)
 	if(!attached)
@@ -280,13 +410,30 @@
 		"mean_pressure" = round(attached.meanpressure),
 		"tpvr" = round(attached.tpvr),
 		"mcv" = round(attached.mcv)/1000,
+		"bodytemperature" = attached.bodytemperature,
 		"pulse_alarm" = pulse_alarm,
 		"oxygen_alarm" = oxygen_alarm,
 		"pressure_alarm" = pressure_alarm,
 		"breath_alarm" = breath_alarm,
 		"heart_alarm" = heart_alarm,
 		"muted" = world.time < muted_until,
-		"history" = history
+		"history" = history,
+		"setpoint_preset" = setpoint_preset,
+		"setpoint_bpm_lowlow" = setpoint_bpm_lowlow,
+		"setpoint_bpm_low" = setpoint_bpm_low,
+		"setpoint_bpm_hi" = setpoint_bpm_hi,
+		"setpoint_bpm_hihi" = setpoint_bpm_hihi,
+		"setpoint_oxy_low" = setpoint_oxy_low,
+		"setpoint_oxy_lowlow" = setpoint_oxy_lowlow,
+		"setpoint_map_lowlow" = setpoint_map_lowlow,
+		"setpoint_map_low" = setpoint_map_low,
+		"setpoint_map_hi" = setpoint_map_hi,
+		"setpoint_map_hihi" = setpoint_map_hihi,
+		"setpoint_breath_lowlow" = setpoint_breath_lowlow,
+		"setpoint_breath_low" = setpoint_breath_low,
+		"setpoint_breath_hi" = setpoint_breath_hi,
+		"setpoint_breath_hihi" = setpoint_breath_hihi,
+		"do_heart_alarm" = do_heart_alarm
 	)
 
 	if(attached.mcv > 800)

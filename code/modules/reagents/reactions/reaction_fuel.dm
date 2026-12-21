@@ -6,6 +6,12 @@
 	mix_message = "A barely distinguishable vapor begins to form."
 	result_amount = 3
 
+/decl/chemical_reaction/hydrazine
+	name = "Hydrazine"
+	result = /decl/material/liquid/fuel/hydrazine
+	required_reagents = list(/decl/material/gas/ammonia = 2, /decl/material/liquid/acid/hydrogen_peroxide = 1)
+	result_amount = 1
+
 /decl/chemical_reaction/biodiesel
 	name = "Biodiesel"
 	result = /decl/material/liquid/biodiesel

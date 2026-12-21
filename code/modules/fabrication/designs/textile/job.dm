@@ -19,6 +19,9 @@
 /datum/fabricator_recipe/textiles/job/overalls
 	path = /obj/item/clothing/suit/apron/overalls
 
+/datum/fabricator_recipe/textiles/job/undersuit
+	path = /obj/item/clothing/under/undersuit
+
 // Medical (Science barely has enough for a category)
 /datum/fabricator_recipe/textiles/job/medical
 	category = "Medical & Science Clothing"

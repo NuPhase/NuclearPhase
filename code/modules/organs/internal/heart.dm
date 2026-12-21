@@ -89,7 +89,8 @@
 	if(owner.mcv < 400)
 		ninstability += 60
 
-	var/pulse_over_norm = max(pulse - 110, 0)
+	var/pulse_over_norm = max(pulse - 100, 0)
+	ninstability += owner.getHalLoss() * 0.04
 	ninstability += pulse_over_norm * 0.5
 	ninstability += damage * 0.3
 	ninstability += oxygen_deprivation
@@ -97,13 +98,13 @@
 	ninstability -= sumListAndCutAssoc(stability_modifiers)
 	instability = max(Interpolate(instability, ninstability, 0.1), 0)
 
-	cardiac_stress = Clamp(cardiac_stress + (instability * 0.05) - 1, 0, 100)
+	cardiac_stress = Interpolate(cardiac_stress, instability, 0.01)
 
 /obj/item/organ/internal/heart/proc/apply_instability()
 	if(instability > 10)
 		if(pulse < 5)
 			add_arrythmia(GET_DECL(/decl/arrythmia/asystole))
-		if(last_arrythmia_appearance + ARRYTHMIAS_GRACE_PERIOD < world.time && prob(cardiac_stress*0.1))
+		if(last_arrythmia_appearance + ARRYTHMIAS_GRACE_PERIOD < world.time && prob(cardiac_stress*0.25))
 			for(var/req_A in SSmobs.arrythmias_sorted_list)
 				var/decl/arrythmia/A = GET_DECL(req_A)
 				if(A in arrythmias)

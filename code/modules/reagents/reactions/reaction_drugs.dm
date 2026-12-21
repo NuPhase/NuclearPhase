@@ -155,12 +155,30 @@
 	required_reagents = list(/decl/material/liquid/norfentanyl = 1, /decl/material/liquid/benzylfentanyl = 1)
 	result_amount = 1.5
 
+/decl/chemical_reaction/naloxone
+	name = "Naloxone Synthesis"
+	result = /decl/material/liquid/naloxone
+	required_reagents = list(/decl/material/liquid/opium/oxycodone = 1, /decl/material/liquid/cyanide = 1)
+	result_amount = 1
+
 /decl/chemical_reaction/propofol
 	name = "Propofol Synthesis"
 	result = /decl/material/liquid/propofol
 	required_reagents = list(/decl/material/liquid/acetone = 1, /decl/material/liquid/tar = 3)
 	catalysts = list(/decl/material/solid/metal/platinum = 5)
 	result_amount = 3
+
+/decl/chemical_reaction/heparin
+	name = "Heparin Synthesis"
+	result = /decl/material/liquid/heparin
+	required_reagents = list(/decl/material/solid/meat = 100, /decl/material/gas/ammonia = 20, /decl/material/gas/oxygen = 20)
+	result_amount = 1
+
+/decl/chemical_reaction/amiodarone
+	name = "Amiodarone Synthesis"
+	result = /decl/material/solid/amiodarone
+	required_reagents = list(/decl/material/liquid/tyrosine = 3, /decl/material/solid/iodine = 2, /decl/material/liquid/acid/nitric = 1)
+	result_amount = 1
 
 /decl/chemical_reaction/suxamethonium_one
 	name = "Suxamethonium Synthesis I"
@@ -189,6 +207,14 @@
 	result = /decl/material/liquid/noradrenaline
 	required_reagents = list(/decl/material/liquid/dopamine = 1)
 	catalysts = list(/decl/material/liquid/enzyme = 50)
+	result_amount = 1
+
+/decl/chemical_reaction/atropine
+	name = "Atropine Synthesis"
+	result = /decl/material/liquid/atropine
+	catalysts = list(/decl/material/solid/metal/platinum = 20)
+	required_reagents = list(/decl/material/liquid/biodiesel = 10, /decl/material/gas/ammonia = 2, /decl/material/solid/metal/platinum = 1)
+	minimum_temperature = 215 CELSIUS
 	result_amount = 1
 
 /decl/chemical_reaction/adrenaline

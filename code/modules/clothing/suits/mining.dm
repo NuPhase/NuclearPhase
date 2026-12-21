@@ -47,14 +47,6 @@
 	w_class = ITEM_SIZE_SMALL
 	gas_transfer_coefficient = 0.01
 	permeability_coefficient = 0.05
-	filtered_gases = list(
-		/decl/material/gas/nitrous_oxide,
-		/decl/material/gas/chlorine,
-		/decl/material/gas/ammonia,
-		/decl/material/gas/carbon_monoxide,
-		/decl/material/gas/methyl_bromide,
-		/decl/material/gas/methane
-	)
 	armor = list(
 		melee = ARMOR_MELEE_MINOR,
 		energy = ARMOR_ENERGY_MINOR,

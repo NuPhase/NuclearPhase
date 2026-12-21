@@ -128,6 +128,7 @@
 	scannable = 1
 	overdose = 70
 	metabolism = 0.005
+	recommended_dose_bolus = 30
 	uid = "chem_ketorolac"
 	drug_category = DRUG_CATEGORY_PAIN_SLEEP
 

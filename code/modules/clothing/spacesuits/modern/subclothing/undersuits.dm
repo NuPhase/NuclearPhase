@@ -1,5 +1,5 @@
 /obj/item/clothing/under/undersuit
-	name = "undersuit"
+	name = "exosuit undersuit"
 	desc = "This piece of clothing is designed specifically for use with pressure suits. It has active cooling thermal blankets, routing systems and can function as a G-suit."
 	icon = 'icons/clothing/under/jumpsuits/jumpsuit_robotics.dmi'
 	permeability_coefficient = 0.4

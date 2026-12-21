@@ -25,6 +25,12 @@
 	spawn_reagent = /decl/material/solid/sodium
 /obj/item/chems/chem_disp_cartridge/aluminium
 	spawn_reagent = /decl/material/solid/metal/aluminium
+/obj/item/chems/chem_disp_cartridge/small/platinum
+	spawn_reagent = /decl/material/solid/metal/platinum
+/obj/item/chems/chem_disp_cartridge/small/chromium
+	spawn_reagent = /decl/material/solid/metal/chromium
+/obj/item/chems/chem_disp_cartridge/small/rare_metals
+	spawn_reagent = /decl/material/solid/metal/rare_metals
 /obj/item/chems/chem_disp_cartridge/silicon
 	spawn_reagent = /decl/material/solid/silicon
 /obj/item/chems/chem_disp_cartridge/phosphorus

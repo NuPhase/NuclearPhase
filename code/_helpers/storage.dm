@@ -25,7 +25,8 @@
 				create_objects_in_loc(loc, atom_path)
 				SSpersistence.take_item(atom_path)
 		else
-			SSpersistence.deficit_items[atom_path] += max(1, atom_paths[atom_path])
+			if(ispath(atom_path))
+				SSpersistence.deficit_items[atom_path] += max(1, atom_paths[atom_path])
 
 /datum/atom_creator/proc/create(var/loc)
 	return

@@ -64,6 +64,8 @@
 	color = "#322235"
 	uid = "chem_potassium_iodide"
 	metabolism = 0.05
+	overdose = 15
+	recommended_dose_bolus = 5
 	drug_category = DRUG_CATEGORY_TOX
 
 /decl/material/liquid/pentenate_calcium_trisodium
@@ -73,6 +75,8 @@
 	color = "#cecece"
 	uid = "chem_pentenate_calcium_trisodium"
 	metabolism = 0.1
+	overdose = 15
+	recommended_dose_bolus = 5
 	drug_category = DRUG_CATEGORY_TOX
 
 /decl/material/liquid/pentenate_calcium_trisodium/affect_blood(mob/living/carbon/human/H, removed, datum/reagents/holder)
@@ -86,6 +90,7 @@
 	color = "#e2e2e2"
 	uid = "sodium_bicarbonate"
 	metabolism = 0.1
+	recommended_dose_bolus = 10
 	drug_category = DRUG_CATEGORY_TOX
 
 /decl/material/solid/sodium_bicarbonate/affect_blood(mob/living/carbon/human/H, removed, datum/reagents/holder)
@@ -97,6 +102,7 @@
 	color = "#e2e2e2"
 	uid = "metoclopramide"
 	overdose = 15
+	recommended_dose_bolus = 5
 	metabolism = REM*0.1
 	drug_category = DRUG_CATEGORY_TOX
 
@@ -106,5 +112,6 @@
 	color = "#1a6181"
 	uid = "naloxone"
 	overdose = 8
+	recommended_dose_bolus = 3
 	metabolism = REM * 0.2
 	drug_category = DRUG_CATEGORY_TOX

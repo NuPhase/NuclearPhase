@@ -63,12 +63,11 @@
 	var/last_successful_breath
 	var/breath_fail_ratio // How badly they failed a breath. Higher is worse.
 	oxygen_consumption = 0.5
-	var/oxygen_generation = 0.57 // default per breath
 	var/breath_rate = 16 //per minute
 	var/last_breath_efficiency = 1
 	var/datum/composite_sound/breath_sound/soundloop
 
-	var/tidal_volume = 500 // Volume of air inhaled per breath. Changes with fitness skill.
+	var/tidal_volume = 440 // Volume of air inhaled per breath. Changes with fitness skill.
 
 /obj/item/organ/internal/lungs/Destroy()
 	. = ..()
@@ -273,7 +272,7 @@
 
 	// Moved after reagent injection so we don't instantly poison ourselves with CO2 or whatever.
 	var/obj/item/clothing/mask/mask = owner.get_equipped_item(slot_wear_mask_str)
-	if(exhale_type && (!istype(mask) || !(exhale_type in mask.filtered_gases)))
+	if(exhale_type && (!istype(mask)))
 		breath.adjust_gas_temp(exhale_type, inhaled_gas_used, owner.bodytemperature, update = 0) //update afterwards
 
 	// Were we able to breathe?

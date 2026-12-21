@@ -1,5 +1,6 @@
-import { useBackend } from "../backend";
-import { AnimatedNumber, Blink, Box, LabeledList, Section, Flex, Button, Chart } from 'tgui-core/components';
+import { useBackend, useSharedState } from '../backend';
+import { toFixed } from 'tgui-core/math';
+import { AnimatedNumber, Blink, Box, LabeledList, Section, Flex, Button, Chart, Tabs, ProgressBar, Slider } from 'tgui-core/components';
 import { Window } from "../layouts";
 
 type InputData = {
@@ -21,6 +22,23 @@ type InputData = {
   heart_alarm: number;
   muted: boolean;
   history: History;
+  bodytemperature: number;
+  setpoint_preset: string;
+  setpoint_bpm_lowlow: number;
+  setpoint_bpm_low: number;
+  setpoint_bpm_hi: number;
+  setpoint_bpm_hihi: number;
+  setpoint_oxy_low: number;
+  setpoint_oxy_lowlow: number;
+  setpoint_map_lowlow: number;
+  setpoint_map_low: number;
+  setpoint_map_hi: number;
+  setpoint_map_hihi: number;
+  setpoint_breath_lowlow: number;
+  setpoint_breath_low: number;
+  setpoint_breath_hi: number;
+  setpoint_breath_hihi: number;
+  do_heart_alarm: boolean;
 }
 
 type History = {
@@ -31,6 +49,35 @@ type History = {
 
 export const CardiacMonitor = (props: any) => {
   const { act, data } = useBackend<InputData>();
+  const [mainTab, setMainTab] = useSharedState('main', "Main");
+  return (
+    <Window width={800} height={800}>
+      <Window.Content>
+        <Tabs>
+          <Tabs.Tab
+            key = "Main"
+            selected={mainTab === "Main"}
+            onClick={() => setMainTab("Main")}>
+            Main
+          </Tabs.Tab>
+          <Tabs.Tab
+            key = "Setpoints"
+            selected={mainTab === "Setpoints"}
+            onClick={() => setMainTab("Setpoints")}>
+            Setpoints
+          </Tabs.Tab>
+        </Tabs>
+        <Section>
+          {mainTab == "Main" && <MainTab></MainTab>}
+          {mainTab == "Setpoints" && <SetpointsTab></SetpointsTab>}
+        </Section>
+      </Window.Content>
+    </Window>
+  );
+};
+
+const MainTab = (props: any) => {
+  const { act, data } = useBackend<InputData>();
   const bpmData = data.history.bpm.map((value, i) => [i, value]);
   const saturationData = data.history.saturation.map((value, i) => [i, value]);
   const pressureData = data.history.pressure.map((value, i) => [i, value]);
@@ -38,8 +85,7 @@ export const CardiacMonitor = (props: any) => {
   const maxSaturationValue = Math.max(0, ...data.history.saturation);
   const maxPressureValue = Math.max(1, ...data.history.pressure);
   return (
-    <Window width={800} height={750}>
-      <Window.Content>
+    <Box>
         <Section fontSize = {1.5}>
           <Flex>
             <Flex.Item width="30%">
@@ -70,6 +116,9 @@ export const CardiacMonitor = (props: any) => {
               </Box>
               <Box textColor = {data.breath_alarm > 0 ? "#211e1e" : "white"} backgroundColor = {data.breath_alarm == 2 ? "#ed1c1c" : data.breath_alarm == 1 ? "yellow" : null}>
                 RR: <AnimatedNumber value={data.breath_rate}></AnimatedNumber>/m
+              </Box>
+              <Box>
+                Temp: {toFixed(data.bodytemperature-273.15, 1)}C
               </Box>
             </Flex.Item>
             <Flex.Item width="70%">
@@ -133,7 +182,171 @@ export const CardiacMonitor = (props: any) => {
           >MUTE ALARMS
           </Button>
         </Section>
-      </Window.Content>
-    </Window>
+    </Box>
+  );
+};
+
+const SetpointsTab = (props: any) => {
+  const { act, data } = useBackend<InputData>();
+  return (
+    <Box>
+      <LabeledList>
+        <LabeledList.Item label = "Preset">
+          <Button
+            selected={data.setpoint_preset == "Default"}
+            onClick = {() => act('set_preset', { setpointPreset: "Default" })}
+          >Default</Button>
+          <Button
+            selected={data.setpoint_preset == "Bypass"}
+            onClick = {() => act('set_preset', { setpointPreset: "Bypass" })}
+          >Bypass</Button>
+          <Button
+            selected={data.setpoint_preset == "Disabled"}
+            onClick = {() => act('set_preset', { setpointPreset: "Disabled" })}
+          >Disabled</Button>
+          <Button
+            selected={data.setpoint_preset == "Death Care"}
+            onClick = {() => act('set_preset', { setpointPreset: "Death Care" })}
+          >Death Care</Button>
+        </LabeledList.Item>
+        <LabeledList.Item label = "BPM Low-Low">
+          <Slider
+            value={data.setpoint_bpm_lowlow}
+            minValue={0}
+            maxValue={60}
+            color="red"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "bpm_lowlow", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "BPM Low">
+          <Slider
+            value={data.setpoint_bpm_low}
+            minValue={data.setpoint_bpm_lowlow}
+            maxValue={60}
+            color="red"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "bpm_low", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "BPM High">
+          <Slider
+            value={data.setpoint_bpm_hi}
+            minValue={data.setpoint_bpm_low}
+            maxValue={120}
+            color="red"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "bpm_hi", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "BPM High-High">
+          <Slider
+            value={data.setpoint_bpm_hihi}
+            minValue={data.setpoint_bpm_hi}
+            maxValue={300}
+            color="red"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "bpm_hihi", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Divider></LabeledList.Divider>
+        <LabeledList.Item label = "SAT Low-Low">
+          <Slider
+            value={data.setpoint_oxy_lowlow}
+            minValue={0}
+            maxValue={100}
+            color="teal"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "oxy_lowlow", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "SAT Low">
+          <Slider
+            value={data.setpoint_oxy_low}
+            minValue={data.setpoint_oxy_lowlow}
+            maxValue={100}
+            color="teal"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "oxy_low", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Divider></LabeledList.Divider>
+        <LabeledList.Item label = "MAP Low-Low">
+          <Slider
+            value={data.setpoint_map_lowlow}
+            minValue={0}
+            maxValue={200}
+            color="yellow"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "map_lowlow", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "MAP Low">
+          <Slider
+            value={data.setpoint_map_low}
+            minValue={data.setpoint_map_lowlow}
+            maxValue={200}
+            color="yellow"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "map_low", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "MAP High">
+          <Slider
+            value={data.setpoint_map_hi}
+            minValue={data.setpoint_map_low}
+            maxValue={200}
+            color="yellow"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "map_hi", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "MAP High-High">
+          <Slider
+            value={data.setpoint_map_hihi}
+            minValue={data.setpoint_map_hi}
+            maxValue={200}
+            color="yellow"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "map_hihi", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Divider></LabeledList.Divider>
+        <LabeledList.Item label = "BR Low-Low">
+          <Slider
+            value={data.setpoint_breath_lowlow}
+            minValue={0}
+            maxValue={40}
+            color="white"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "breath_lowlow", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "BR Low">
+          <Slider
+            value={data.setpoint_breath_low}
+            minValue={data.setpoint_breath_lowlow}
+            maxValue={40}
+            color="white"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "breath_low", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "BR High">
+          <Slider
+            value={data.setpoint_breath_hi}
+            minValue={data.setpoint_breath_low}
+            maxValue={40}
+            color="white"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "breath_hi", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Item label = "BR High-High">
+          <Slider
+            value={data.setpoint_breath_hihi}
+            minValue={data.setpoint_breath_hi}
+            maxValue={45}
+            color="white"
+            onChange = {(_, value) => act('set_setpoint', { setpointType: "breath_hihi", setpointValue: (value) })}
+          ></Slider>
+        </LabeledList.Item>
+        <LabeledList.Divider></LabeledList.Divider>
+        <LabeledList.Item label = "AutoECG">
+          <Button
+          color="red"
+          selected={data.do_heart_alarm}
+          onClick = {() => act('set_setpoint', { setpointType: "do_heart_alarm", setpointValue: (0) })}
+          >Alarm</Button>
+        </LabeledList.Item>
+      </LabeledList>
+    </Box>
   );
 };
