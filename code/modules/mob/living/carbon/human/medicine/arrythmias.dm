@@ -30,7 +30,7 @@
 	cardiac_output_mod = 0.95
 	required_instability = 20
 	evolves_into = /decl/arrythmia/atrial_fibrillation
-	severity = 1
+	severity = 1.5
 
 /decl/arrythmia/atrial_flaunt/get_pulse_mod()
 	return rand(-20, 20)
@@ -45,15 +45,6 @@
 
 /decl/arrythmia/atrial_fibrillation/get_pulse_mod()
 	return rand(20, 70)
-
-/decl/arrythmia/bradycardia
-	name = "Bradycardia"
-	cardiac_output_mod = 0.85
-	required_instability = 30
-	severity = 1
-
-/decl/arrythmia/bradycardia/get_pulse_mod()
-	return rand(-30, -50)
 
 /decl/arrythmia/tachycardia
 	name = "Tachycardia"
