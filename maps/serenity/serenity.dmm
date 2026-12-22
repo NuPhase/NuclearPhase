@@ -398,10 +398,6 @@
 /obj/effect/catwalk_plated/white,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/atmos/cryogenic)
-"ako" = (
-/obj/structure/closet/secure_closet/warden,
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "akq" = (
 /obj/structure/railing/mapped{
 	dir = 8
@@ -1294,6 +1290,10 @@
 /obj/machinery/artifact_scanpad,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/diagnostics_room)
+"aKQ" = (
+/obj/effect/floor_decal/corner/paleblue/mono,
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/admin/security)
 "aKU" = (
 /obj/structure/flora/pottedplant/minitree,
 /obj/effect/floor_decal/spline/fancy/black,
@@ -1361,6 +1361,16 @@
 	},
 /turf/simulated/open,
 /area/serenity/shelter/engineering/pumps_b)
+"aMK" = (
+/obj/structure/bed/chair/office/dark{
+	dir = 4
+	},
+/obj/effect/floor_decal/floordetail/tiled,
+/obj/abstract/landmark/start{
+	name = "LO Assistant Director"
+	},
+/turf/simulated/floor/tiled/monotile,
+/area/serenity/shelter/medbay/floor3/shift_director_office)
 "aMW" = (
 /obj/effect/floor_decal/corner/red/border{
 	dir = 9
@@ -1658,9 +1668,16 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/mining/processing)
 "aUE" = (
-/obj/structure/mattress,
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
+/obj/structure/cable/heavy{
+	icon_state = "4-8";
+	name = "TURBINE cable"
+	},
+/obj/effect/floor_decal/corner/yellow/mono,
+/obj/abstract/landmark/start{
+	name = "RO Specialist"
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/engineering/reactor_operations)
 "aUH" = (
 /obj/machinery/atmospherics/pipe/simple/visible/blue{
 	dir = 4
@@ -2021,8 +2038,9 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_one)
 "bcK" = (
-/obj/structure/mattress,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled/dark/half{
+	dir = 1
+	},
 /area/serenity/shelter/admin/security)
 "bcP" = (
 /obj/machinery/atmospherics/unary/reagent_inlet{
@@ -2740,6 +2758,10 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/diagnostics_room)
+"bwr" = (
+/obj/structure/reagent_dispensers/water_cooler,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "bwx" = (
 /obj/machinery/light/ceiling{
 	dir = 4
@@ -2765,6 +2787,10 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/surgery_prep)
+"bwU" = (
+/obj/structure/window/reinforced,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "bwY" = (
 /obj/structure/bed/padded,
 /obj/structure/iv_drip{
@@ -4068,13 +4094,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels/heat_exchanger)
-"cfa" = (
-/obj/structure/bookcase/skill_books/random{
-	density = 0;
-	pixel_y = 24
-	},
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "cfy" = (
 /obj/structure/bed/chair/wood{
 	dir = 8;
@@ -4094,11 +4113,10 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/staircase)
 "cgm" = (
-/obj/structure/railing/mapped{
-	dir = 8
+/obj/machinery/light/ceiling{
+	dir = 4
 	},
-/obj/structure/closet/wardrobe/orange,
-/turf/simulated/floor/tiled/dark/monotile,
+/turf/simulated/floor/tiled/dark,
 /area/serenity/shelter/admin/security)
 "cgu" = (
 /obj/machinery/light/ceiling{
@@ -4361,6 +4379,23 @@
 /obj/item/stack/material/shiny/mapped/aluminium/fifty,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/alpha)
+"coA" = (
+/obj/structure/table/steel_reinforced,
+/obj/effect/item_spawner{
+	name = "MEDICAL Intubation Bag";
+	spawn_paths = /obj/item/intubation_bag
+	},
+/obj/effect/item_spawner{
+	name = "MEDICAL Thermometer";
+	spawn_paths = /obj/item/thermometer
+	},
+/obj/effect/item_spawner{
+	name = "MEDICAL Sutures";
+	spawn_paths = /obj/item/sutures
+	},
+/obj/effect/floor_decal/corner/paleblue/mono,
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/admin/security)
 "coD" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red,
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
@@ -4573,6 +4608,12 @@
 	},
 /turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/break_room)
+"ctZ" = (
+/obj/abstract/landmark/start{
+	name = "Sanitation Specialist"
+	},
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/habitationdeck/crew)
 "cup" = (
 /obj/structure/closet/crate/secure/biohazard/alt{
 	anchored = 1;
@@ -4802,6 +4843,12 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos/processing)
+"cAJ" = (
+/obj/structure/wall_frame/standard,
+/obj/structure/window/reinforced/full,
+/obj/effect/paint_stripe/red,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "cBh" = (
 /obj/structure/table/steel_reinforced,
 /turf/simulated/floor/tiled/white/monotile,
@@ -5001,6 +5048,9 @@
 /obj/structure/bed/chair/office/comfy/black{
 	dir = 4
 	},
+/obj/abstract/landmark/start{
+	name = "RO Chief Engineer"
+	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/engineering/reactor_operations/reactormonitoring)
 "cGc" = (
@@ -5048,6 +5098,14 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/ch4_out/layer3,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/biolab_annex)
+"cHB" = (
+/obj/structure/hygiene/urinal{
+	dir = 4;
+	pixel_x = -33
+	},
+/obj/structure/mopbucket,
+/turf/simulated/floor/tiled/dark,
+/area/serenity/shelter/admin/security)
 "cHM" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/item/trash/candy/proteinbar,
@@ -5148,8 +5206,13 @@
 	},
 /area/serenity/shelter/admin/annex)
 "cKz" = (
-/obj/structure/window/reinforced,
-/turf/simulated/floor/tiled/dark/monotile,
+/obj/structure/table/steel,
+/obj/item/toy/desk/fan{
+	pixel_y = 12
+	},
+/obj/item/clothing/mask/gas,
+/obj/item/flashlight/maglight,
+/turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/admin/security)
 "cKC" = (
 /obj/machinery/portable_atmospherics/canister/oxygen,
@@ -5681,6 +5744,12 @@
 /obj/item/stack/medical/bruise_pack,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor3)
+"cVf" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "cVg" = (
 /obj/structure/sign/warning/radioactive{
 	pixel_y = 32
@@ -6041,18 +6110,12 @@
 /obj/effect/floor_decal/corner/yellow/mono,
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical/substation)
-"dgx" = (
-/obj/machinery/light/ceiling{
-	dir = 4
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
 "dgL" = (
 /obj/structure/bed/chair/office/comfy/green{
 	dir = 8
+	},
+/obj/abstract/landmark/start{
+	name = "RO Director"
 	},
 /turf/simulated/floor/carpet/purple,
 /area/serenity/shelter/admin/operations_rod)
@@ -6280,9 +6343,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/entrance_zone/elevators)
-"dnc" = (
-/turf/exterior/wall/ice,
-/area/serenity/shelter/admin/security)
 "dng" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/railing/mapped{
@@ -6601,15 +6661,6 @@
 /obj/effect/floor_decal/corner/yellow/bordercorner,
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels)
-"due" = (
-/obj/structure/table/steel,
-/obj/item/toy/desk/fan{
-	pixel_y = 12
-	},
-/obj/item/clothing/mask/gas,
-/obj/item/flashlight/maglight,
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "duj" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/heavy{
@@ -7702,11 +7753,14 @@
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/reactor_operations)
 "dWa" = (
-/obj/structure/hygiene/toilet{
+/obj/machinery/light/ceiling{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
+/obj/abstract/landmark/start{
+	name = "Logistics Officer"
+	},
+/turf/simulated/floor/concrete/light_gray,
+/area/serenity/shelter/cargo)
 "dWb" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
@@ -8545,6 +8599,12 @@
 	},
 /turf/simulated/floor,
 /area/serenity/shelter/engineering/reactor_operations/cavern)
+"eqS" = (
+/obj/structure/door/sliding{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "eqT" = (
 /obj/machinery/atmospherics/binary/heat_exchanger{
 	minimum_temperature = 300;
@@ -9173,6 +9233,9 @@
 /obj/structure/catwalk,
 /turf/simulated/open,
 /area/serenity/shelter/staircase)
+"eHv" = (
+/turf/exterior/wall/ice,
+/area/serenity/shelter/admin/security)
 "eHC" = (
 /obj/structure/table/steel_reinforced,
 /obj/machinery/computer/modular/preset/aislot/sysadmin{
@@ -9866,6 +9929,9 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/concrete,
 /area/serenity/shelter/entrance_zone)
+"fap" = (
+/turf/exterior/wall/ice,
+/area/serenity/shelter/admin/annex)
 "faq" = (
 /obj/structure/cable/heavy{
 	icon_state = "4-8";
@@ -10147,12 +10213,6 @@
 /obj/machinery/portable_atmospherics/canister/liquid_methane,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/entrance_zone)
-"fgs" = (
-/obj/structure/bed,
-/obj/structure/curtain/open/bed,
-/obj/item/bedsheet/red,
-/turf/simulated/floor/wood/walnut,
-/area/serenity/shelter/admin/security)
 "fgG" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
@@ -10369,6 +10429,12 @@
 /obj/structure/bed/chair/pew/left,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/crew)
+"flp" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "flE" = (
 /obj/structure/closet/secure_closet/personal/labs,
 /turf/simulated/floor/tiled/white/monotile,
@@ -10514,6 +10580,14 @@
 	},
 /turf/simulated/floor/concrete,
 /area/serenity/shelter/engineering/electrical/turbinehall)
+"fqn" = (
+/obj/structure/hygiene/sink{
+	dir = 4;
+	pixel_x = 12;
+	pixel_y = 12
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "fqF" = (
 /obj/structure/cable/white{
 	icon_state = "4-8"
@@ -10542,7 +10616,12 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck)
 "fry" = (
-/turf/exterior/wall,
+/obj/structure/table/steel,
+/obj/machinery/computer/modular/preset/security{
+	dir = 1;
+	pixel_y = 6
+	},
+/turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/admin/security)
 "frE" = (
 /obj/structure/door/fire,
@@ -11599,6 +11678,12 @@
 /obj/structure/window/reinforced/full,
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/cargo)
+"fUY" = (
+/obj/machinery/light/ceiling{
+	dir = 4
+	},
+/turf/simulated/floor/concrete,
+/area/serenity/shelter/admin/security)
 "fVr" = (
 /obj/structure/table/steel,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -11687,6 +11772,14 @@
 	dir = 8
 	},
 /area/serenity/shelter/admin/annex)
+"fXc" = (
+/obj/structure/closet/secure_closet/security,
+/obj/effect/floor_decal/corner/red/mono,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "fXo" = (
 /turf/simulated/floor/carpet/blue,
 /area/serenity/shelter/admin/operations_hq)
@@ -11854,12 +11947,7 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/admin/security)
 "gbN" = (
-/mob/living/simple_animal/robot{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/dark/half{
-	dir = 1
-	},
+/turf/exterior/wall,
 /area/serenity/shelter/admin/security)
 "gbZ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -11979,6 +12067,15 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/electrical/generator_bay)
+"geX" = (
+/obj/structure/bed/chair/office/dark{
+	dir = 4
+	},
+/obj/abstract/landmark/start{
+	name = "RO Specialist"
+	},
+/turf/simulated/floor/tiled/dark/herringbone,
+/area/serenity/shelter/engineering/reactor_operations/office)
 "gfg" = (
 /obj/structure/bookcase/skill_books/random,
 /obj/structure/fire_hydrant_manual{
@@ -12720,10 +12817,6 @@
 /obj/machinery/atmospherics/pipe/simple/visible/supply,
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_one)
-"gzt" = (
-/obj/machinery/door/airlock/hatch/maintenance,
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "gzD" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/yellow,
 /obj/effect/paint_stripe/yellow,
@@ -12918,36 +13011,10 @@
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor)
 "gDy" = (
-/obj/structure/rack,
-/obj/effect/item_spawner{
-	name = "ARMOR Light Plate";
-	spawn_paths = /obj/item/clothing/accessory/armor/plate
+/obj/machinery/light/ceiling{
+	dir = 4
 	},
-/obj/effect/item_spawner{
-	name = "ARMOR Light Plate";
-	spawn_paths = /obj/item/clothing/accessory/armor/plate
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Light Plate";
-	spawn_paths = /obj/item/clothing/accessory/armor/plate
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Medium Plate";
-	spawn_paths = /obj/item/clothing/accessory/armor/plate/medium
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Medium Plate";
-	spawn_paths = /obj/item/clothing/accessory/armor/plate/medium
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Heavy Plate";
-	spawn_paths = /obj/item/clothing/accessory/armor/plate/tactical
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Heavy Plate";
-	spawn_paths = /obj/item/clothing/accessory/armor/plate/tactical
-	},
-/turf/simulated/floor/tiled/dark/monotile,
+/turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/admin/security)
 "gDz" = (
 /obj/structure/table,
@@ -14863,18 +14930,37 @@
 "hyK" = (
 /obj/structure/table/steel_reinforced,
 /obj/effect/item_spawner{
-	name = "MEDICAL Intubation Bag";
-	spawn_paths = /obj/item/intubation_bag
+	name = "MEDICAL Roll of Bandages";
+	spawn_paths = /obj/item/stack/medical/bruise_pack
 	},
 /obj/effect/item_spawner{
-	name = "MEDICAL Thermometer";
-	spawn_paths = /obj/item/thermometer
+	name = "MEDICAL Roll of Bandages";
+	spawn_paths = /obj/item/stack/medical/bruise_pack
 	},
 /obj/effect/item_spawner{
-	name = "MEDICAL Sutures";
-	spawn_paths = /obj/item/sutures
+	name = "MEDICAL Expansive Cotton";
+	spawn_paths = /obj/item/stack/medical/wound_filler
+	},
+/obj/effect/item_spawner{
+	name = "MEDICAL Expansive Cotton";
+	spawn_paths = /obj/item/stack/medical/wound_filler
+	},
+/obj/effect/item_spawner{
+	name = "MEDICAL Decomp Needle";
+	spawn_paths = /obj/item/chest_tube
+	},
+/obj/effect/item_spawner{
+	name = "MEDICAL Emer Oxygen Tank";
+	spawn_paths = /obj/item/tank/emergency/oxygen/medical
+	},
+/obj/effect/item_spawner{
+	name = "MEDICAL Mask";
+	spawn_paths = /obj/item/clothing/mask/breath/medical
 	},
 /obj/effect/floor_decal/corner/paleblue/mono,
+/obj/effect/floor_decal/corner/black/line{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/admin/security)
 "hyW" = (
@@ -15252,6 +15338,10 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/edge,
 /area/serenity/shelter/engineering/reactor_operations/reactormonitoring)
+"hIV" = (
+/obj/structure/mattress,
+/turf/simulated/floor/tiled/dark,
+/area/serenity/shelter/admin/security)
 "hJe" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/monotile,
@@ -15712,10 +15802,6 @@
 /obj/machinery/space_heater/on,
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/staircase)
-"hSe" = (
-/obj/machinery/light/small,
-/turf/simulated/floor/wood/walnut,
-/area/serenity/shelter/admin/security)
 "hSu" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/concrete/black,
@@ -15772,42 +15858,6 @@
 	},
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_one)
-"hTF" = (
-/obj/structure/table/steel_reinforced,
-/obj/effect/item_spawner{
-	name = "MEDICAL Roll of Bandages";
-	spawn_paths = /obj/item/stack/medical/bruise_pack
-	},
-/obj/effect/item_spawner{
-	name = "MEDICAL Roll of Bandages";
-	spawn_paths = /obj/item/stack/medical/bruise_pack
-	},
-/obj/effect/item_spawner{
-	name = "MEDICAL Expansive Cotton";
-	spawn_paths = /obj/item/stack/medical/wound_filler
-	},
-/obj/effect/item_spawner{
-	name = "MEDICAL Expansive Cotton";
-	spawn_paths = /obj/item/stack/medical/wound_filler
-	},
-/obj/effect/item_spawner{
-	name = "MEDICAL Decomp Needle";
-	spawn_paths = /obj/item/chest_tube
-	},
-/obj/effect/item_spawner{
-	name = "MEDICAL Emer Oxygen Tank";
-	spawn_paths = /obj/item/tank/emergency/oxygen/medical
-	},
-/obj/effect/item_spawner{
-	name = "MEDICAL Mask";
-	spawn_paths = /obj/item/clothing/mask/breath/medical
-	},
-/obj/effect/floor_decal/corner/paleblue/mono,
-/obj/effect/floor_decal/corner/black/line{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/admin/security)
 "hTI" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /obj/effect/floor_decal/corner/yellow/line{
@@ -16154,12 +16204,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/diagnostics_room)
-"ieY" = (
-/obj/machinery/light/ceiling{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark,
-/area/serenity/shelter/admin/security)
 "ifr" = (
 /obj/structure/bed/sofa/m/black,
 /obj/effect/floor_decal/carpet/blue{
@@ -18149,18 +18193,6 @@
 /obj/machinery/fabricator/pipe/filled,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos/climatecontrol)
-"jem" = (
-/obj/structure/closet/secure_closet/guncabinet,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/effect/floor_decal/industrial/outline/red,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/dark/small,
-/area/serenity/shelter/admin/security)
 "jex" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/green,
 /turf/simulated/floor/tiled/white/monotile,
@@ -18333,6 +18365,13 @@
 /obj/effect/invisible_barrier,
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/engineering/electrical/turbinehall)
+"jjc" = (
+/obj/effect/item_spawner{
+	spawn_paths = /obj/item/soap;
+	name = "Soap"
+	},
+/turf/simulated/floor/plating,
+/area/serenity/shelter/admin/security)
 "jjo" = (
 /obj/effect/floor_decal/corner/yellow/line{
 	dir = 5;
@@ -18629,10 +18668,12 @@
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/pumps_a)
 "jsJ" = (
-/obj/structure/table/steel,
-/obj/item/paper_bin,
-/obj/item/pen/multi,
-/turf/simulated/floor/tiled/dark/textured,
+/mob/living/simple_animal/robot{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/half{
+	dir = 1
+	},
 /area/serenity/shelter/admin/security)
 "jsR" = (
 /obj/effect/floor_decal/corner/grey/border{
@@ -18684,6 +18725,9 @@
 "jtJ" = (
 /obj/structure/bed/chair/office{
 	dir = 4
+	},
+/obj/abstract/landmark/start{
+	name = "Sanitation Specialist"
 	},
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/entrance_zone/offices)
@@ -19183,6 +19227,9 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/corner/grey/mono,
+/obj/abstract/landmark/start{
+	name = "LO Specialist"
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/biolab_annex)
 "jHy" = (
@@ -20323,6 +20370,10 @@
 /obj/structure/closet/modernsuit_basic,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/entrance_zone)
+"kmK" = (
+/obj/machinery/door/airlock/hatch/maintenance,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "kng" = (
 /obj/structure/railing/mapped{
 	dir = 8
@@ -20476,11 +20527,6 @@
 	},
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/pumps_b)
-"ksf" = (
-/turf/simulated/floor/tiled/dark/half{
-	dir = 1
-	},
-/area/serenity/shelter/admin/security)
 "kso" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -21349,6 +21395,12 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/asteroid,
 /area/serenity/maintenance/sublevel_one)
+"kRQ" = (
+/obj/structure/bed/sofa/r/red{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "kSn" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 10
@@ -21927,14 +21979,6 @@
 /obj/effect/floor_decal/industrial/warning/dust,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/brig)
-"lid" = (
-/obj/structure/hygiene/sink{
-	dir = 4;
-	pixel_x = 12;
-	pixel_y = 12
-	},
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
 "lif" = (
 /obj/structure/railing/mapped,
 /obj/structure/catwalk,
@@ -22398,6 +22442,38 @@
 /obj/structure/undies_wardrobe,
 /turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/habitationdeck/crew)
+"lvZ" = (
+/obj/structure/rack,
+/obj/effect/item_spawner{
+	name = "ARMOR Light Plate";
+	spawn_paths = /obj/item/clothing/accessory/armor/plate
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Light Plate";
+	spawn_paths = /obj/item/clothing/accessory/armor/plate
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Light Plate";
+	spawn_paths = /obj/item/clothing/accessory/armor/plate
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Medium Plate";
+	spawn_paths = /obj/item/clothing/accessory/armor/plate/medium
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Medium Plate";
+	spawn_paths = /obj/item/clothing/accessory/armor/plate/medium
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Heavy Plate";
+	spawn_paths = /obj/item/clothing/accessory/armor/plate/tactical
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Heavy Plate";
+	spawn_paths = /obj/item/clothing/accessory/armor/plate/tactical
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "lwc" = (
 /obj/machinery/dna_extractor,
 /turf/simulated/floor/tiled/white/monotile,
@@ -22979,6 +23055,13 @@
 /obj/structure/lattice,
 /turf/simulated/open,
 /area/serenity/maintenance/sublevel_three)
+"lPE" = (
+/obj/structure/bookcase/skill_books/random{
+	density = 0;
+	pixel_y = 24
+	},
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "lPO" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow{
 	dir = 9
@@ -23763,6 +23846,10 @@
 	},
 /turf/simulated/open,
 /area/serenity/shelter/entrance_zone)
+"mjK" = (
+/obj/structure/closet/secure_closet/guncabinet/nonlethals,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "mjW" = (
 /obj/machinery/power/generator/port_gen/liquid/diesel,
 /turf/simulated/floor/concrete/black,
@@ -23991,6 +24078,12 @@
 /obj/item/trash/beef,
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_three)
+"mow" = (
+/obj/abstract/landmark/start{
+	name = "Particle Physics Specialist"
+	},
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/labs/bottom)
 "moz" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -24016,9 +24109,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/icu)
-"moX" = (
-/turf/space,
-/area/serenity)
 "mpf" = (
 /obj/machinery/light/ceiling,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -24200,6 +24290,12 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/serenity/shelter/medbay/floor2/ward)
+"mtt" = (
+/obj/machinery/light/ceiling{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "mtE" = (
 /obj/effect/floor_decal/corner/red/border{
 	dir = 1
@@ -24961,6 +25057,14 @@
 /obj/item/hydraulic_cutter,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/mining)
+"mKq" = (
+/mob/living/simple_animal/robot{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark/half{
+	dir = 1
+	},
+/area/serenity/shelter/admin/security)
 "mKs" = (
 /obj/effect/paint/silver,
 /turf/simulated/wall/concrete/nano,
@@ -26266,7 +26370,7 @@
 /obj/structure/curtain/open/bed,
 /obj/item/bedsheet/red,
 /obj/abstract/landmark/start{
-	name = "Trooper"
+	name = "Military Policeman"
 	},
 /turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/admin/security)
@@ -26925,14 +27029,6 @@
 /obj/structure/rack,
 /turf/simulated/floor/tiled/dark/small,
 /area/serenity/shelter/admin/security)
-"nKv" = (
-/obj/structure/table/steel,
-/obj/machinery/computer/modular/preset/security{
-	dir = 1;
-	pixel_y = 6
-	},
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "nKA" = (
 /obj/machinery/light/ceiling{
 	dir = 4
@@ -27177,8 +27273,11 @@
 /turf/simulated/floor/wood/maple,
 /area/serenity/shelter/habitationdeck/crew)
 "nQD" = (
-/turf/simulated/floor/concrete/light_gray,
-/area/serenity/shelter/admin/security)
+/obj/abstract/landmark/start{
+	name = "LO Assistant"
+	},
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/medbay/floor3)
 "nQN" = (
 /obj/item/chems/syringe/drugs,
 /turf/simulated/floor/concrete/gray,
@@ -27971,14 +28070,6 @@
 	},
 /turf/simulated/floor/carpet/blue,
 /area/serenity/shelter/admin/head_hall)
-"okz" = (
-/mob/living/simple_animal/robot{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark/half{
-	dir = 1
-	},
-/area/serenity/shelter/admin/security)
 "okI" = (
 /obj/machinery/button/blast_door{
 	name = "Biodome Access";
@@ -28333,12 +28424,6 @@
 /obj/structure/railing/mapped,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/electrical/generator_bay)
-"osu" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
 "osB" = (
 /obj/structure/curtain/open/medical,
 /obj/machinery/medical/lung_ventilator{
@@ -28573,6 +28658,9 @@
 /obj/effect/floor_decal/corner/yellow/mono,
 /obj/structure/bed/chair/office/dark{
 	dir = 4
+	},
+/obj/abstract/landmark/start{
+	name = "RO Maintenance Director"
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/reactor_operations)
@@ -29178,6 +29266,10 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/charlie)
+"oTV" = (
+/obj/item/target,
+/turf/simulated/floor/concrete,
+/area/serenity/shelter/admin/security)
 "oTX" = (
 /obj/structure/table/stainless_steel,
 /obj/item/chems/glass/beaker/large,
@@ -29325,10 +29417,6 @@
 	dir = 1
 	},
 /area/serenity/shelter/admin/operations_hq)
-"oWP" = (
-/obj/structure/reagent_dispensers/water_cooler,
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "oWQ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/water,
 /turf/simulated/floor/concrete/black,
@@ -29366,6 +29454,12 @@
 /obj/effect/paint,
 /turf/simulated/wall/r_wall/prepainted,
 /area/serenity/shelter/engineering/atmos/processing)
+"oYt" = (
+/obj/structure/bed/sofa/l/red{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "oYu" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow{
 	dir = 6
@@ -29673,6 +29767,26 @@
 /obj/structure/table/steel,
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/habitationdeck/crew)
+"pgi" = (
+/obj/structure/cable/heavy{
+	icon_state = "4-8";
+	name = "BUS cable"
+	},
+/obj/structure/cable/heavy{
+	icon_state = "1-8";
+	name = "BUS cable"
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/yellow{
+	dir = 4
+	},
+/obj/abstract/landmark/start{
+	name = "RO Specialist"
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/engineering/electrical/substation)
 "pgj" = (
 /obj/structure/bookcase,
 /obj/effect/decal/cleanable/dirt,
@@ -29697,12 +29811,6 @@
 /obj/effect/paint_stripe/yellow,
 /turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/engineering/service_tunnels)
-"pgT" = (
-/obj/machinery/light/ceiling{
-	dir = 4
-	},
-/turf/simulated/floor/concrete,
-/area/serenity/shelter/admin/security)
 "phv" = (
 /obj/machinery/alarm{
 	dir = 1
@@ -29778,6 +29886,12 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/engineering/electrical/turbinehall)
+"piW" = (
+/obj/abstract/landmark/start{
+	name = "Provision Specialist"
+	},
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/habitationdeck/messhall)
 "pjo" = (
 /obj/effect/spider/stickyweb,
 /obj/effect/spider/cocoon,
@@ -29864,6 +29978,9 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
+/obj/abstract/landmark/start{
+	name = "RO Assistant Director"
+	},
 /turf/simulated/floor/wood/yew,
 /area/serenity/shelter/admin/operations_rod)
 "plu" = (
@@ -29881,6 +29998,9 @@
 	dir = 4
 	},
 /obj/structure/bed/chair/office/comfy/blue,
+/obj/abstract/landmark/start{
+	name = "LO Genetics Specialist"
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/icu)
 "pmh" = (
@@ -30017,6 +30137,42 @@
 /obj/machinery/alarm,
 /turf/simulated/floor/tiled/monotile,
 /area/serenity/shelter/medbay/floor3)
+"pqP" = (
+/obj/structure/rack,
+/obj/effect/item_spawner{
+	name = "ARMOR Arm Guards";
+	spawn_paths = /obj/item/clothing/accessory/armguards
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Arm Guards";
+	spawn_paths = /obj/item/clothing/accessory/armguards
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Arm Guards";
+	spawn_paths = /obj/item/clothing/accessory/armguards
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Arm Guards";
+	spawn_paths = /obj/item/clothing/accessory/armguards
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Leg Guards";
+	spawn_paths = /obj/item/clothing/accessory/legguards
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Leg Guards";
+	spawn_paths = /obj/item/clothing/accessory/legguards
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Leg Guards";
+	spawn_paths = /obj/item/clothing/accessory/legguards
+	},
+/obj/effect/item_spawner{
+	name = "ARMOR Leg Guards";
+	spawn_paths = /obj/item/clothing/accessory/legguards
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "pqR" = (
 /obj/effect/floor_decal/corner/yellow/mono,
 /obj/machinery/atmospherics/pipe/simple/hidden/ch4_in/layer1,
@@ -30154,10 +30310,13 @@
 /turf/simulated/floor/plating,
 /area/serenity/shelter/labs/biolab_annex)
 "ptu" = (
-/obj/structure/bed/sofa/r/red{
+/obj/machinery/light/ceiling{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/security)
 "ptZ" = (
 /obj/structure/cable/heavy{
@@ -30321,14 +30480,6 @@
 /obj/effect/floor_decal/corner/brown/full,
 /turf/simulated/floor/tiled/white,
 /area/serenity/shelter/medbay/floor2/ward)
-"pyc" = (
-/obj/structure/hygiene/urinal{
-	dir = 4;
-	pixel_x = -33
-	},
-/obj/structure/mopbucket,
-/turf/simulated/floor/tiled/dark,
-/area/serenity/shelter/admin/security)
 "pyv" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -31106,11 +31257,7 @@
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/entrance_zone/offices)
 "pRF" = (
-/obj/effect/item_spawner{
-	spawn_paths = /obj/item/soap;
-	name = "Soap"
-	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/admin/security)
 "pRM" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow/layer1{
@@ -31287,15 +31434,11 @@
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/atmos/cryogenic)
 "pUh" = (
-/obj/effect/floor_decal/corner/red/border{
-	dir = 8
+/obj/structure/hygiene/toilet{
+	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/cap/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/cap/hidden/supply,
-/turf/simulated/floor/tiled/dark/half{
-	dir = 1
-	},
-/area/serenity/shelter/admin/annex)
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "pUu" = (
 /obj/structure/catwalk,
 /turf/simulated/open,
@@ -31551,6 +31694,9 @@
 /obj/effect/floor_decal/carpet/blue{
 	dir = 9
 	},
+/obj/abstract/landmark/start{
+	name = "LO Assistant"
+	},
 /turf/simulated/floor/carpet/blue2,
 /area/serenity/shelter/medbay/floor3/break_room)
 "pYW" = (
@@ -31639,6 +31785,11 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck)
+"qaF" = (
+/obj/structure/bed,
+/obj/item/bedsheet/red,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "qaG" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/green{
 	dir = 5
@@ -32077,6 +32228,12 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/engineering/atmos/cryogenic)
+"qjD" = (
+/obj/abstract/landmark/start{
+	name = "LO Specialist"
+	},
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/medbay/floor3)
 "qjI" = (
 /obj/effect/floor_decal/corner/lightgrey/mono,
 /turf/simulated/floor/tiled/monotile,
@@ -32462,6 +32619,18 @@
 	dir = 1
 	},
 /area/serenity/shelter/admin/head_hall)
+"qsq" = (
+/obj/structure/closet/secure_closet/guncabinet,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/outline/red,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/small,
+/area/serenity/shelter/admin/security)
 "qsr" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers/layer3{
 	dir = 1
@@ -32728,11 +32897,6 @@
 /obj/machinery/firealarm,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs)
-"qyS" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/modernsuit_storage/security_cold,
-/turf/simulated/floor/tiled/dark/small,
-/area/serenity/shelter/admin/security)
 "qyW" = (
 /obj/structure/table/steel_reinforced,
 /obj/machinery/computer/modular/preset/medical{
@@ -33476,12 +33640,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/surgery_prep)
-"qNZ" = (
-/obj/machinery/light/ceiling{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "qOz" = (
 /obj/structure/cable/heavy{
 	icon_state = "4-8"
@@ -33980,6 +34138,9 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/engineering/pumps_a)
+"rbN" = (
+/turf/space,
+/area/serenity)
 "rbP" = (
 /obj/effect/decal/cleanable/spiderling_remains,
 /obj/effect/decal/cleanable/dirt,
@@ -34872,10 +35033,6 @@
 "rxb" = (
 /turf/exterior/surface/lake,
 /area/surface)
-"rxC" = (
-/obj/item/target,
-/turf/simulated/floor/concrete,
-/area/serenity/shelter/admin/security)
 "rxF" = (
 /turf/simulated/open/asteroid,
 /area/serenity)
@@ -35421,6 +35578,9 @@
 "rMN" = (
 /obj/structure/bed/chair/office/dark,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/abstract/landmark/start{
+	name = "MP Sergeant"
+	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/security)
 "rMQ" = (
@@ -36965,12 +37125,11 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/engineering/pumps_a)
 "sxL" = (
-/obj/structure/closet/secure_closet/security,
-/obj/effect/floor_decal/corner/red/mono,
-/obj/structure/railing/mapped{
-	dir = 8
+/obj/structure/bed/chair/office/dark,
+/obj/abstract/landmark/start{
+	name = "Chief MP"
 	},
-/turf/simulated/floor/tiled/dark/monotile,
+/turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/admin/security)
 "sxM" = (
 /obj/structure/flora/bush/genericbush,
@@ -37557,6 +37716,10 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/reactor_operations/cavern)
+"sLO" = (
+/obj/machinery/light/small,
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/admin/security)
 "sMk" = (
 /obj/structure/table/steel_reinforced,
 /obj/effect/spider/stickyweb,
@@ -37731,12 +37894,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/entrance_zone/main_hallway)
-"sQq" = (
-/obj/structure/table/steel_reinforced,
-/obj/machinery/cardiac_monitor,
-/obj/effect/floor_decal/corner/paleblue/mono,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/admin/security)
 "sQF" = (
 /obj/machinery/door/blast/regular/open{
 	id_tag = "atmos_decont_interior"
@@ -38013,6 +38170,12 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/serenity/shelter/habitationdeck/crew)
+"sZO" = (
+/obj/structure/sign/goldenplaque/security{
+	pixel_y = 28
+	},
+/turf/simulated/floor/concrete,
+/area/serenity/shelter/admin/security)
 "tak" = (
 /obj/structure/closet/crate/paper_refill,
 /obj/effect/decal/cleanable/dirt,
@@ -38051,6 +38214,11 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/messhall)
+"tbn" = (
+/obj/structure/table/steel_reinforced,
+/obj/item/communications/pocket_radio,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "tbw" = (
 /obj/effect/floor_decal/industrial/traffic{
 	dir = 8
@@ -38332,42 +38500,6 @@
 /obj/item/cell/doublecapacity,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/entrance_zone)
-"thV" = (
-/obj/structure/rack,
-/obj/effect/item_spawner{
-	name = "ARMOR Arm Guards";
-	spawn_paths = /obj/item/clothing/accessory/armguards
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Arm Guards";
-	spawn_paths = /obj/item/clothing/accessory/armguards
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Arm Guards";
-	spawn_paths = /obj/item/clothing/accessory/armguards
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Arm Guards";
-	spawn_paths = /obj/item/clothing/accessory/armguards
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Leg Guards";
-	spawn_paths = /obj/item/clothing/accessory/legguards
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Leg Guards";
-	spawn_paths = /obj/item/clothing/accessory/legguards
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Leg Guards";
-	spawn_paths = /obj/item/clothing/accessory/legguards
-	},
-/obj/effect/item_spawner{
-	name = "ARMOR Leg Guards";
-	spawn_paths = /obj/item/clothing/accessory/legguards
-	},
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
 "thW" = (
 /obj/structure/reactor_table{
 	dir = 4;
@@ -38436,6 +38568,12 @@
 /obj/structure/bed/chair/pew,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/crew)
+"tkj" = (
+/obj/structure/table/steel,
+/obj/item/paper_bin,
+/obj/item/pen/multi,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "tkk" = (
 /obj/machinery/light/ceiling{
 	dir = 4
@@ -38502,6 +38640,12 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/icu)
+"tmb" = (
+/obj/abstract/landmark/start{
+	name = "LO Genetics Specialist"
+	},
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/medbay/floor2/diagnostics_room)
 "tmA" = (
 /obj/structure/bed/icu{
 	dir = 1
@@ -39190,6 +39334,11 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/entrance_zone/offices)
+"tAT" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/modernsuit_storage/security_cold,
+/turf/simulated/floor/tiled/dark/small,
+/area/serenity/shelter/admin/security)
 "tAV" = (
 /obj/structure/sign/redcross{
 	pixel_y = 32
@@ -39377,13 +39526,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor3)
-"tFT" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/closet/wardrobe/tactical,
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
 "tFV" = (
 /obj/machinery/atmospherics/unary/reagent_inlet{
 	dir = 8
@@ -40364,6 +40506,9 @@
 	icon_state = "4-8"
 	},
 /obj/structure/bed/chair/office/dark,
+/obj/abstract/landmark/start{
+	name = "Logistics Officer"
+	},
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/cargo)
 "ueY" = (
@@ -40550,12 +40695,6 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/it_operations)
-"ujI" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
 "ukA" = (
 /obj/structure/railing/mapped,
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers/layer3{
@@ -40619,12 +40758,6 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/engineering/reactor_operations/office/changing_room)
-"ulz" = (
-/obj/structure/wall_frame/standard,
-/obj/structure/window/reinforced/full,
-/obj/effect/paint_stripe/red,
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
 "ulU" = (
 /obj/item/card/emag,
 /obj/item/trash/beans,
@@ -40950,6 +41083,9 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/corner/lightgrey/mono,
+/obj/abstract/landmark/start{
+	name = "LO Director"
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/serenity/shelter/medbay/floor3/shift_director_office)
 "uuP" = (
@@ -40968,6 +41104,9 @@
 "uvo" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/red{
 	dir = 4
+	},
+/obj/abstract/landmark/start{
+	name = "LO Specialist"
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs)
@@ -42653,13 +42792,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/bottom)
-"vlK" = (
-/obj/structure/bed/chair/office/dark,
-/obj/abstract/landmark/start{
-	name = "Troop Commander"
-	},
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "vmf" = (
 /turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/engineering/electrical/turbinehall)
@@ -42795,9 +42927,6 @@
 	},
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/cargo)
-"vqh" = (
-/turf/exterior/wall/ice,
-/area/serenity/shelter/admin/annex)
 "vqu" = (
 /obj/machinery/atmospherics/pipe/simple/visible/ch4_out{
 	dir = 6
@@ -43067,11 +43196,11 @@
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/admin/operations_hq)
 "vxs" = (
-/obj/machinery/light/ceiling{
-	dir = 4
+/obj/abstract/landmark/start{
+	name = "Particle Physics Specialist"
 	},
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/labs/alpha)
 "vxG" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/cyan{
 	dir = 1
@@ -43159,11 +43288,6 @@
 /obj/effect/floor_decal/corner/red/bordercorner,
 /turf/simulated/floor/tiled/dark/corner,
 /area/serenity/shelter/admin/annex)
-"vzq" = (
-/obj/structure/table/steel_reinforced,
-/obj/item/communications/pocket_radio,
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "vzs" = (
 /turf/simulated/open,
 /area/serenity/shelter/engineering/electrical/turbinehall)
@@ -43897,9 +44021,11 @@
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/staircase)
 "vSB" = (
-/obj/structure/bed,
-/obj/item/bedsheet/red,
-/turf/simulated/floor/tiled/dark/textured,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/closet/wardrobe/orange,
+/turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/security)
 "vSN" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -43969,6 +44095,14 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/surgery_prep)
+"vVD" = (
+/obj/effect/floor_decal/corner/lightgrey/full,
+/obj/effect/floor_decal/corner/lightgrey/full,
+/obj/abstract/landmark/start{
+	name = "Provision Specialist"
+	},
+/turf/simulated/floor/tiled/white,
+/area/serenity/shelter/habitationdeck/kitchen)
 "vVG" = (
 /obj/effect/paint_stripe/red,
 /turf/simulated/wall/concrete/nano,
@@ -44034,6 +44168,9 @@
 /area/serenity/shelter/labs/biodome)
 "vXA" = (
 /obj/effect/floor_decal/corner/paleblue/mono,
+/obj/abstract/landmark/start{
+	name = "MP Field Medic"
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/admin/security)
 "vXG" = (
@@ -44140,19 +44277,13 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/lab_airlock)
-"waP" = (
-/obj/structure/sign/goldenplaque/security{
-	pixel_y = 28
-	},
-/turf/simulated/floor/concrete,
-/area/serenity/shelter/admin/security)
 "waQ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green,
 /obj/structure/catwalk,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/electrical/generator_bay)
-"wbi" = (
-/obj/structure/coatrack,
+"waU" = (
+/obj/structure/closet/secure_closet/warden,
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/admin/security)
 "wbk" = (
@@ -45006,6 +45137,9 @@
 /obj/structure/fire_sprinkler,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply/layer1,
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers/layer3,
+/obj/abstract/landmark/start{
+	name = "LO Specialist"
+	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/lab_airlock)
 "wtP" = (
@@ -45111,6 +45245,10 @@
 	},
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/mining/drill)
+"wwh" = (
+/obj/structure/coatrack,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/admin/security)
 "wwq" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red,
 /obj/machinery/atmospherics/pipe/simple/visible/yellow{
@@ -45318,6 +45456,12 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/admin/operations_hq)
+"wAT" = (
+/obj/structure/table/steel_reinforced,
+/obj/machinery/cardiac_monitor,
+/obj/effect/floor_decal/corner/paleblue/mono,
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/admin/security)
 "wAX" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 6
@@ -46072,6 +46216,13 @@
 	},
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/mining/drill)
+"wWu" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/closet/wardrobe/tactical,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/admin/security)
 "wWF" = (
 /turf/simulated/wall/concrete/nano,
 /area/serenity)
@@ -46643,12 +46794,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood/maple,
 /area/serenity/shelter/entrance_zone/viewing_area)
-"xkk" = (
-/obj/structure/bed/sofa/l/red{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/dark/textured,
-/area/serenity/shelter/admin/security)
 "xkl" = (
 /obj/structure/ore_box,
 /obj/structure/cable/heavy{
@@ -47235,6 +47380,9 @@
 /obj/structure/bed/chair/office/comfy/blue{
 	dir = 4
 	},
+/obj/abstract/landmark/start{
+	name = "LO Genetics Specialist"
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/procedure_room)
 "xBO" = (
@@ -47578,9 +47726,7 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_one)
 "xIv" = (
-/obj/structure/door/sliding{
-	dir = 8
-	},
+/obj/structure/mattress,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/security)
 "xIK" = (
@@ -47905,6 +48051,16 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/serenity/shelter/engineering/reactor_operations)
+"xQf" = (
+/obj/effect/floor_decal/corner/red/border{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/cap/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/cap/hidden/supply,
+/turf/simulated/floor/tiled/dark/half{
+	dir = 1
+	},
+/area/serenity/shelter/admin/annex)
 "xQj" = (
 /obj/structure/table/steel,
 /obj/machinery/microwave{
@@ -48493,10 +48649,6 @@
 /obj/effect/catwalk_plated/white,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/atmos/cryogenic)
-"yfb" = (
-/obj/structure/closet/secure_closet/guncabinet/nonlethals,
-/turf/simulated/floor/tiled/dark/monotile,
-/area/serenity/shelter/admin/security)
 "yfg" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -48633,6 +48785,9 @@
 /obj/structure/bed/chair/office/dark{
 	dir = 8
 	},
+/obj/abstract/landmark/start{
+	name = "LO Genetics Specialist"
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/ward/kitchen)
 "yiA" = (
@@ -48691,6 +48846,9 @@
 	dir = 4
 	},
 /obj/effect/floor_decal/corner/yellow/mono,
+/obj/abstract/landmark/start{
+	name = "RO Specialist"
+	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical)
 "yka" = (
@@ -319266,7 +319424,7 @@ rAV
 vND
 rAV
 tee
-eTs
+mow
 flE
 eTs
 flE
@@ -319274,7 +319432,7 @@ rAV
 tee
 eTs
 flE
-eTs
+mow
 flE
 rAV
 ebM
@@ -321583,7 +321741,7 @@ rBp
 mjA
 fka
 rBp
-fka
+vxs
 fka
 lFB
 rsi
@@ -357657,7 +357815,7 @@ bBb
 bBb
 jBt
 lsg
-bBb
+tmb
 gwS
 bBb
 sia
@@ -358491,7 +358649,7 @@ nYj
 nYj
 uGp
 cma
-sEr
+aUE
 eDL
 nYj
 wAx
@@ -361578,7 +361736,7 @@ oJE
 eUX
 dsJ
 okN
-qEY
+pgi
 nBX
 iaT
 cmS
@@ -396851,7 +397009,7 @@ hzX
 tHa
 eNc
 ndG
-bzi
+aMK
 bzi
 mVb
 jZs
@@ -398053,7 +398211,7 @@ nlE
 ehp
 vFy
 esz
-rsX
+geX
 hpY
 xyB
 hso
@@ -398427,7 +398585,7 @@ riS
 iSr
 tBQ
 tBQ
-tBQ
+nQD
 tBQ
 qXG
 pnH
@@ -398614,7 +398772,7 @@ hdf
 riS
 jpC
 obl
-tBQ
+qjD
 tBQ
 dtt
 riS
@@ -402315,7 +402473,7 @@ cHg
 elD
 aXm
 azM
-bwx
+dWa
 xUp
 fUU
 azM
@@ -432353,7 +432511,7 @@ peZ
 peZ
 peZ
 bIc
-rxC
+oTV
 peZ
 bIc
 bIc
@@ -432544,7 +432702,7 @@ gtV
 gtV
 gtV
 peZ
-rxC
+oTV
 bIc
 bIc
 peZ
@@ -432739,12 +432897,12 @@ kqK
 gtV
 peZ
 peZ
-pgT
+fUY
 peZ
 peZ
 peZ
 peZ
-pgT
+fUY
 peZ
 peZ
 bIc
@@ -433132,7 +433290,7 @@ bIc
 bIc
 bIc
 bIc
-rxC
+oTV
 peZ
 bIc
 bIc
@@ -433311,7 +433469,7 @@ tzL
 tzL
 tzL
 gtV
-qyS
+tAT
 nlb
 xir
 pdk
@@ -433322,7 +433480,7 @@ gtV
 peZ
 peZ
 peZ
-rxC
+oTV
 bIc
 bIc
 peZ
@@ -433705,16 +433863,16 @@ bHQ
 fmH
 jMb
 sok
-jem
+qsq
 gtV
 peZ
 peZ
-pgT
+fUY
 peZ
 peZ
 peZ
 peZ
-pgT
+fUY
 peZ
 peZ
 bIc
@@ -433891,7 +434049,7 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 lqI
 cAn
 cZI
@@ -433912,7 +434070,7 @@ peZ
 peZ
 peZ
 bIc
-vqh
+fap
 tzL
 tzL
 tzL
@@ -434085,7 +434243,7 @@ tzL
 tzL
 tzL
 bIc
-nQD
+pRF
 gtV
 nKs
 ehI
@@ -434095,7 +434253,7 @@ dbf
 hUa
 dbf
 gtV
-waP
+sZO
 peZ
 peZ
 peZ
@@ -434106,7 +434264,7 @@ peZ
 peZ
 peZ
 bIc
-vqh
+fap
 tzL
 tzL
 tzL
@@ -434279,7 +434437,7 @@ tzL
 tzL
 tzL
 bIc
-nQD
+pRF
 gtV
 mLY
 pVC
@@ -434289,7 +434447,7 @@ gtV
 gtV
 gtV
 gtV
-xIv
+eqS
 gtV
 gtV
 gtV
@@ -434473,7 +434631,7 @@ bIc
 bIc
 bIc
 bIc
-nQD
+pRF
 gtV
 mUq
 mUq
@@ -434485,11 +434643,11 @@ pUS
 pUS
 pUS
 gtV
-vSB
-dWa
+qaF
+pUh
 gtV
-bcK
-pyc
+hIV
+cHB
 gtV
 quU
 pUS
@@ -434659,15 +434817,15 @@ pNZ
 tzL
 tzL
 bIc
-nQD
-nQD
-nQD
-nQD
-nQD
-nQD
-nQD
-nQD
-nQD
+pRF
+pRF
+pRF
+pRF
+pRF
+pRF
+pRF
+pRF
+pRF
 qls
 pUS
 pUS
@@ -434679,13 +434837,13 @@ mUq
 mUq
 pUS
 gtV
-cfa
-qNZ
+lPE
+gDy
 gtV
 anL
-ieY
+cgm
 gtV
-aUE
+xIv
 lMK
 pUS
 gtV
@@ -434853,35 +435011,35 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 bIc
 bIc
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
-tFT
-ujI
-ujI
-ujI
-vxs
+wWu
+flp
+flp
+flp
+mtt
 pUS
 mUq
 mUq
-vxs
+mtt
 gtV
 nFi
-vzq
+tbn
 gtV
 anL
 anL
 gtV
 wYl
-pRF
-vxs
+jjc
+mtt
 gtV
 pSA
 eVY
@@ -435047,30 +435205,30 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 bIc
 bIc
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
-sxL
+fXc
 xrD
-sxL
-cKz
-gDy
+fXc
+bwU
+lvZ
 pUS
 mUq
 mUq
 pUS
 gtV
 nSz
-ulz
+cAJ
 gtV
-ulz
+cAJ
 nSz
 gtV
 eJG
@@ -435241,21 +435399,21 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
 gtV
 gtV
-gzt
+kmK
 gtV
 gtV
 gtV
 wMq
 xrD
 wMq
-cKz
-thV
+bwU
+pqP
 pUS
 pUS
 pUS
@@ -435266,7 +435424,7 @@ pUS
 ntV
 pUS
 pUS
-ulz
+cAJ
 pUS
 pUS
 eJG
@@ -435435,34 +435593,34 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
-ako
-qNZ
+waU
+gDy
 nFi
 nFi
-ptu
+kRQ
 gtV
 wMq
 xrD
 wMq
-cKz
-yfb
+bwU
+mjK
 pUS
 pUS
 pUS
 pUS
 gtV
-cgm
+vSB
 pUS
 pUS
 pUS
 pUS
 rBw
 pUS
-lid
+fqn
 rjc
 gtV
 sKr
@@ -435629,15 +435787,15 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
-oWP
+bwr
 nFi
 nFi
 nFi
-xkk
+oYt
 gtV
 gtV
 gtV
@@ -435645,8 +435803,8 @@ gtV
 gtV
 gtV
 gtV
-xIv
-xIv
+eqS
+eqS
 gtV
 gtV
 gtV
@@ -435823,31 +435981,31 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
 nFi
 nFi
-due
+cKz
 nFi
 nFi
-osu
-ksf
-okz
+cVf
+bcK
+mKq
 oIu
 oIu
-ksf
-ksf
-ksf
-ksf
-ksf
-ksf
-ksf
-ksf
-ksf
-ksf
-ksf
+bcK
+bcK
+bcK
+bcK
+bcK
+bcK
+bcK
+bcK
+bcK
+bcK
+bcK
 oyG
 oyG
 oyG
@@ -436013,37 +436171,37 @@ pNZ
 pNZ
 pNZ
 pNZ
-moX
+rbN
 tzL
 tzL
 bIc
-nQD
-nQD
-nQD
-gzt
+pRF
+pRF
+pRF
+kmK
 nFi
-vlK
+sxL
 vDw
 mDR
 nFi
-dgx
+ptu
 pUS
 pUS
 pUS
 pUS
 pUS
-vxs
+mtt
 pUS
 pUS
 pUS
 pUS
 pUS
-vxs
+mtt
 pUS
 pUS
 pUS
 pIz
-pUh
+xQf
 kxu
 hnz
 gSj
@@ -436211,31 +436369,31 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
 nFi
+tkj
+fry
+nFi
+nFi
+cVf
+bcK
+bcK
+bcK
+bcK
+bcK
+bcK
+bcK
+bcK
 jsJ
-nKv
-nFi
-nFi
-osu
-ksf
-ksf
-ksf
-ksf
-ksf
-ksf
-ksf
-ksf
-gbN
 rCj
 rCj
 oIu
-ksf
-ksf
-ksf
+bcK
+bcK
+bcK
 tyY
 smR
 gHz
@@ -436405,7 +436563,7 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
@@ -436416,7 +436574,7 @@ nFi
 nFi
 gtV
 gtV
-xIv
+eqS
 gtV
 gtV
 gtV
@@ -436427,8 +436585,8 @@ gtV
 gtV
 gtV
 gtV
-ulz
-ulz
+cAJ
+cAJ
 qKN
 oyG
 kZf
@@ -436599,12 +436757,12 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
-wbi
-qNZ
+wwh
+gDy
 nFi
 nFi
 nFi
@@ -436793,13 +436951,13 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
 gtV
 gtV
-gzt
+kmK
 gtV
 gtV
 gtV
@@ -436807,7 +436965,7 @@ ntV
 pUS
 vCD
 rOF
-hSe
+sLO
 gtV
 pQl
 nFi
@@ -436817,7 +436975,7 @@ nFi
 gtV
 jIS
 tmA
-vXA
+aKQ
 vVG
 vVG
 vVG
@@ -436987,13 +437145,13 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 bIc
 bIc
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
@@ -437005,13 +437163,13 @@ nvn
 gtV
 uBD
 nFi
-qNZ
+gDy
 nFi
 nFi
 gtV
-sQq
+wAT
 fWJ
-vXA
+aKQ
 vVG
 bFf
 iGs
@@ -437181,13 +437339,13 @@ pNZ
 tzL
 tzL
 bIc
-nQD
+pRF
 bIc
 bIc
 bIc
 bIc
 bIc
-nQD
+pRF
 bIc
 bIc
 gtV
@@ -437201,11 +437359,11 @@ vjY
 nFi
 ouM
 vDw
-jsJ
+tkj
 gtV
 nnQ
 vXA
-hyK
+coA
 vVG
 dxL
 iGs
@@ -437375,15 +437533,15 @@ pNZ
 tzL
 tzL
 bIc
-nQD
-nQD
-nQD
-nQD
-nQD
-nQD
-nQD
-nQD
-nQD
+pRF
+pRF
+pRF
+pRF
+pRF
+pRF
+pRF
+pRF
+pRF
 qls
 pUS
 pUS
@@ -437399,7 +437557,7 @@ nFi
 gtV
 iTd
 pDH
-hTF
+hyK
 vVG
 drO
 iGs
@@ -437583,7 +437741,7 @@ ntV
 pUS
 vCD
 rOF
-hSe
+sLO
 gtV
 nFi
 nFi
@@ -437620,7 +437778,7 @@ efz
 czJ
 ckY
 qMm
-bri
+ctZ
 nUb
 jun
 hTv
@@ -437776,7 +437934,7 @@ gtV
 pUS
 pUS
 gtV
-fgs
+nvn
 nvn
 gtV
 gtV
@@ -437785,9 +437943,9 @@ gtV
 gtV
 gtV
 gtV
-dnc
-dnc
-dnc
+eHv
+eHv
+eHv
 vVG
 dxL
 iGs
@@ -437979,9 +438137,9 @@ tzL
 tzL
 tzL
 tzL
-dnc
-dnc
-dnc
+eHv
+eHv
+eHv
 vVG
 ffe
 ygz
@@ -438173,9 +438331,9 @@ tzL
 tzL
 tzL
 tzL
-dnc
-dnc
-dnc
+eHv
+eHv
+eHv
 vVG
 tHm
 tHm
@@ -438368,9 +438526,9 @@ pNZ
 pNZ
 pNZ
 rsC
-fry
-fry
-fry
+gbN
+gbN
+gbN
 vND
 vND
 vND
@@ -438562,9 +438720,9 @@ pNZ
 pNZ
 pNZ
 rsC
-fry
-fry
-fry
+gbN
+gbN
+gbN
 vND
 vND
 vND
@@ -440353,7 +440511,7 @@ gyF
 dHH
 iTS
 tcT
-wpN
+piW
 jKz
 iki
 pSe
@@ -442875,7 +443033,7 @@ quv
 lkO
 uUj
 mDL
-cGG
+vVD
 uQF
 mIh
 pSe
@@ -475217,10 +475375,10 @@ pNZ
 pNZ
 pNZ
 pNZ
-dnc
-dnc
-dnc
-dnc
+eHv
+eHv
+eHv
+eHv
 gbz
 gbz
 gbz
@@ -475411,12 +475569,12 @@ pNZ
 pNZ
 pNZ
 pNZ
-dnc
-dnc
-dnc
-dnc
-dnc
-dnc
+eHv
+eHv
+eHv
+eHv
+eHv
+eHv
 gbz
 rwg
 fNZ
@@ -475605,12 +475763,12 @@ aWa
 aWa
 aWa
 aWa
-dnc
-dnc
-dnc
-dnc
-dnc
-dnc
+eHv
+eHv
+eHv
+eHv
+eHv
+eHv
 gbz
 xNK
 dMO
@@ -475799,12 +475957,12 @@ aWa
 aWa
 aWa
 aWa
-dnc
-dnc
-dnc
-dnc
-dnc
-dnc
+eHv
+eHv
+eHv
+eHv
+eHv
+eHv
 gbz
 xNK
 mqt
@@ -475993,12 +476151,12 @@ aWa
 aWa
 aWa
 aWa
-dnc
-dnc
-dnc
-dnc
-dnc
-dnc
+eHv
+eHv
+eHv
+eHv
+eHv
+eHv
 gbz
 tAG
 fNZ
@@ -476187,12 +476345,12 @@ aWa
 aWa
 aWa
 aWa
-dnc
-dnc
-dnc
-dnc
-dnc
-dnc
+eHv
+eHv
+eHv
+eHv
+eHv
+eHv
 gbz
 gbz
 gbz
