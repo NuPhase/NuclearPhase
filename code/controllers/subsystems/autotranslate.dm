@@ -12,7 +12,7 @@ SUBSYSTEM_DEF(autotranslate)
 
 	// Requests we're waiting a response on
 	// An assoclist
-	// message = list(users_waiting, target_language, tag)
+	// message = list(users_waiting, target_language, tag, sender)
 	var/list/translating = list()
 
 	// Finished requests waiting to be shipped to clients
@@ -43,7 +43,7 @@ SUBSYSTEM_DEF(autotranslate)
 	for(var/message in to_translate)
 		var/list/users_waiting = to_translate[message][1]
 		var/target_lang = get_target_lang(message)
-		translating[message] = list(users_waiting, target_lang, to_translate[message][2])
+		translating[message] = list(users_waiting, target_lang, to_translate[message][2], to_translate[message][3])
 		send_request(message, target_lang, users_waiting, to_translate[message][2], to_translate[message][3])
 		to_translate -= message
 
@@ -97,11 +97,11 @@ SUBSYSTEM_DEF(autotranslate)
 	fdel(json_file)
 
 	if(result)
-		log_error("AT: Autotranslation returned non-zero code: [result]")
+		error("AT: Autotranslation returned non-zero code: [result]")
 		return
 
 	if(!fexists(out_file))
-		log_error("AT: No file output for autotranslation")
+		error("AT: No file output for autotranslation")
 		return
 
 	var/list/request_output = json_decode(file2text(out_file))
@@ -109,12 +109,16 @@ SUBSYSTEM_DEF(autotranslate)
 
 	var/list/translations = request_output["translations"]
 	if(!translations)
-		log_error("AT: No 'translations' for autotranslation")
+		// try again
+		to_translate[text] = list(users_waiting, tag, sender)
+		error("AT: No 'translations' for autotranslation")
 		return
 
 	var/list/first_entry = translations[1]
 	if(!first_entry)
-		log_error("AT: No 'first entry' for autotranslation")
+		// try again
+		to_translate[text] = list(users_waiting, tag, sender)
+		error("AT: No 'first entry' for autotranslation")
 		return
 
 	translating -= text
