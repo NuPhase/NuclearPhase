@@ -23,7 +23,7 @@
 
 	var/datum/gas_mixture/air_contents
 
-	var/wanted_temperature = 550
+	var/wanted_temperature = 552
 
 /obj/machinery/multitile/steam_generator/Initialize()
 	. = ..()
@@ -73,9 +73,10 @@
 		steam_outlet.merge(air_contents.remove_phase(target_moles, MAT_PHASE_GAS))
 		outlet_port.daddy_forced_flow = target_moles * steam_outlet.specific_mass()
 		air_contents.add_thermal_energy(0, TRUE, TRUE, 0.2)
+		air_contents.update_values()
 
 	if(!air1.total_moles || air2.pressure > MAX_PUMP_PRESSURE)
-		air_contents.add_thermal_energy(0, TRUE, TRUE, 0.01)
+		air_contents.add_thermal_energy(0, TRUE, TRUE, 0.2)
 		air_contents.update_values()
 		return
 

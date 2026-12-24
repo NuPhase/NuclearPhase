@@ -89,7 +89,8 @@
 	taste_description = "alkaline"
 	color = "#e2e2e2"
 	uid = "sodium_bicarbonate"
-	metabolism = 0.1
+	metabolism = 0.01
+	overdose = 30
 	recommended_dose_bolus = 10
 	drug_category = DRUG_CATEGORY_TOX
 

@@ -128,7 +128,7 @@
 
 /obj/item/chems/ivbag/sodium_bicarbonate
 	name = "sodium bicarbonate infusion pack"
-	additional_examine_info = "85% saline|15% sodium bicarbonate."
+	additional_examine_info = "85% saline|15% sodium bicarbonate. Max injection rate - 30ml/min."
 	volume = 800
 
 /obj/item/chems/ivbag/sodium_bicarbonate/Initialize()
@@ -138,7 +138,7 @@
 
 /obj/item/chems/ivbag/antibiotics
 	name = "weak antibiotics infusion pack"
-	additional_examine_info = "96% saline|4% amicile."
+	additional_examine_info = "96% saline|4% amicile. Max injection rate - 5ml/min."
 	volume = 800
 
 /obj/item/chems/ivbag/antibiotics/Initialize()
@@ -148,7 +148,7 @@
 
 /obj/item/chems/ivbag/emergency_antibiotics
 	name = "emergency antibiotics infusion pack"
-	additional_examine_info = "87% saline|8% amicile|5% ceftriaxone."
+	additional_examine_info = "87% saline|8% amicile|5% ceftriaxone. Max injection rate - 60ml/hour."
 	volume = 800
 
 /obj/item/chems/ivbag/emergency_antibiotics/Initialize()

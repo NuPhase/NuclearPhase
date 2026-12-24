@@ -1,23 +1,3 @@
-/datum/reactor_control_system/proc/initialize()
-	turbine1 = reactor_components["turbine1"]
-	turbine2 = reactor_components["turbine2"]
-	generator1 = reactor_components["generator1"]
-	generator2 = reactor_components["generator2"]
-	if(!turbine1 || !turbine2)
-		spawn(50)
-			make_log("CLEARED LOG 1.", 1)
-			make_log("CLEARED LOG 2.", 1)
-			make_log("CLEARED LOG 3.", 1)
-			make_log("CLEARED LOG 4.", 1)
-			make_log("CLEARED LOG 5.", 1)
-			make_log("CLEARED LOG 6.", 1)
-			make_log("CLEARED LOG 7.", 1)
-			make_log("CLEARED LOG 8.", 1)
-			make_log("CLEARED LOG 9.", 1)
-			make_log("CLEARED LOG 10.", 1)
-			make_log("START OF LOG.", 1)
-			initialize()
-
 /datum/reactor_control_system/proc/control()
 	make_reports()
 	do_alarms()
