@@ -72,3 +72,28 @@
 	var/last_vibration_log = 0
 	var/last_temperature_log = 0
 	var/last_pressure_log = 0
+
+	var/datum/pid_controller/pid_turb1
+	var/datum/pid_controller/pid_turb2
+
+/datum/reactor_control_system/proc/initialize()
+	turbine1 = reactor_components["turbine1"]
+	turbine2 = reactor_components["turbine2"]
+	generator1 = reactor_components["generator1"]
+	generator2 = reactor_components["generator2"]
+	make_log("CLEARED LOG 1.", 1)
+	make_log("CLEARED LOG 2.", 1)
+	make_log("CLEARED LOG 3.", 1)
+	make_log("CLEARED LOG 4.", 1)
+	make_log("CLEARED LOG 5.", 1)
+	make_log("CLEARED LOG 6.", 1)
+	make_log("CLEARED LOG 7.", 1)
+	make_log("CLEARED LOG 8.", 1)
+	make_log("CLEARED LOG 9.", 1)
+	make_log("CLEARED LOG 10.", 1)
+	make_log("START OF LOG.", 1)
+	if(!turbine1 || !turbine2)
+		spawn(50)
+			initialize()
+	pid_turb1 = new(0.02, 0.001, 0.01, 3600, 0)
+	pid_turb2 = new(0.02, 0.001, 0.01, 3600, 0)

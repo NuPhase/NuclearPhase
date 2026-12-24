@@ -58,40 +58,37 @@
 #define IDEAL_EXHAUST_TEMP 340
 /datum/reactor_control_system/proc/control_turbine_rpm()
 	var/obj/machinery/reactor_button/rswitch/current_switch
-	var/rpm_difference = 0
 	var/target_valve_openage = 0
 
 	if((turbine1.feeder_valve_openage > 0 || turbine1.rpm > 3000) && !has_trip("TURBINE #1 TRIP")) //don't start turbines from a complete standstill
-		rpm_difference = 3600 - turbine1.rpm
-		target_valve_openage = Clamp(rpm_difference * 2, 0, 100) //main spinup function
+		target_valve_openage = CLAMP01(pid_turb1.control(turbine1.rpm, turbine1.feeder_valve_openage)) //main spinup function
 		target_valve_openage *= min(OPTIMAL_TURBINE_PRESSURE, get_meter_pressure("T-M-TURB IN")) / OPTIMAL_TURBINE_PRESSURE //low pressure protection
 		if(turbine1.rpm > 3600) //overspeed protection
-			target_valve_openage -= 0.15
-		turbine1.feeder_valve_openage = Interpolate(turbine1.feeder_valve_openage, Clamp(target_valve_openage * 0.01, 0, 1), 0.2)
+			target_valve_openage -= 0.01
+		turbine1.feeder_valve_openage = CLAMP01(target_valve_openage)
 		current_switch = reactor_buttons["turbine1"]
 		current_switch.update_icon(turbine1.feeder_valve_openage)
 	if((turbine2.feeder_valve_openage > 0 || turbine2.rpm > 3000) && !has_trip("TURBINE #2 TRIP")) //don't start turbines from a complete standstill
-		rpm_difference = 3600 - turbine2.rpm
-		target_valve_openage = Clamp(rpm_difference * 2, 0, 100) //main spinup function
+		target_valve_openage = CLAMP01(pid_turb1.control(turbine2.rpm, turbine2.feeder_valve_openage)) //main spinup function
 		target_valve_openage *= min(OPTIMAL_TURBINE_PRESSURE, get_meter_pressure("T-M-TURB IN")) / OPTIMAL_TURBINE_PRESSURE //low pressure protection
 		if(turbine2.rpm > 3600) //overspeed protection
-			target_valve_openage -= 0.15
-		turbine2.feeder_valve_openage = Interpolate(turbine2.feeder_valve_openage, Clamp(target_valve_openage * 0.01, 0, 1), 0.2)
+			target_valve_openage -= 0.01
+		turbine2.feeder_valve_openage = CLAMP01(target_valve_openage)
 		current_switch = reactor_buttons["turbine2"]
 		current_switch.update_icon(turbine2.feeder_valve_openage)
 
 	//control the expansion so we get the ideal temperature at the exhaust
 	if(turbine1.feeder_valve_openage > 0)
 		if(turbine1.exhaust_temperature < IDEAL_EXHAUST_TEMP)
-			turbine1.expansion_ratio += 0.01
+			turbine1.expansion_ratio += 0.005
 		else if(turbine1.exhaust_temperature > IDEAL_EXHAUST_TEMP)
-			turbine1.expansion_ratio -= 0.01
+			turbine1.expansion_ratio -= 0.005
 		turbine1.expansion_ratio = Clamp(turbine1.expansion_ratio, 0.15, 0.87)
 	if(turbine2.feeder_valve_openage > 0)
 		if(turbine2.exhaust_temperature < IDEAL_EXHAUST_TEMP)
-			turbine2.expansion_ratio += 0.01
+			turbine2.expansion_ratio += 0.005
 		else if(turbine2.exhaust_temperature > IDEAL_EXHAUST_TEMP)
-			turbine2.expansion_ratio -= 0.01
+			turbine2.expansion_ratio -= 0.005
 		turbine2.expansion_ratio = Clamp(turbine2.expansion_ratio, 0.15, 0.87)
 
 /datum/reactor_control_system/proc/control_exchanging()
