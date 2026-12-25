@@ -12,7 +12,7 @@
 	drug_category = DRUG_CATEGORY_RESUSCITATION
 
 /decl/material/liquid/adrenaline/affect_blood(var/mob/living/carbon/human/H, var/removed, var/datum/reagents/holder)
-	var/met_amount = H.bloodstr.has_reagent(/decl/material/solid/metoprolol, removed)
+	var/met_amount = H.bloodstr.has_reagent(/decl/material/solid/metoprolol)
 	if(met_amount > 1) // metoprolol inhibits us
 		removed /= (1 + (met_amount*0.25))
 
@@ -149,6 +149,9 @@
 	drug_category = DRUG_CATEGORY_PAIN_SLEEP
 
 /decl/material/liquid/lidocaine/affect_blood(var/mob/living/carbon/human/H, removed, datum/reagents/holder)
+	var/stim_amount = H.bloodstr.has_reagent(/decl/material/liquid/adrenaline) + H.bloodstr.has_reagent(/decl/material/liquid/atropine) + H.bloodstr.has_reagent(/decl/material/liquid/dopamine)
+	if(stim_amount > 1) // Dirty fix against abuse. Metagamers be damned.
+		removed /= (1 + stim_amount)
 	var/obj/item/organ/internal/heart/heart = GET_INTERNAL_ORGAN(H, BP_HEART)
 	heart.bpm_modifiers[name] = removed * -20
 	heart.stability_modifiers[name] = removed * 600
@@ -170,6 +173,9 @@
 	drug_category = DRUG_CATEGORY_CARDIAC
 
 /decl/material/solid/amiodarone/affect_blood(mob/living/carbon/human/H, removed, datum/reagents/holder)
+	var/stim_amount = H.bloodstr.has_reagent(/decl/material/liquid/adrenaline) + H.bloodstr.has_reagent(/decl/material/liquid/atropine) + H.bloodstr.has_reagent(/decl/material/liquid/dopamine)
+	if(stim_amount > 1) // Dirty fix against abuse. Metagamers be damned.
+		removed /= (1 + stim_amount)
 	var/obj/item/organ/internal/heart/heart = GET_INTERNAL_ORGAN(H, BP_HEART)
 	heart.bpm_modifiers[name] = removed * -600
 	heart.stability_modifiers[name] = removed * 2000
@@ -192,6 +198,9 @@
 	drug_category = DRUG_CATEGORY_CARDIAC
 
 /decl/material/solid/betapace/affect_blood(mob/living/carbon/human/H, removed, datum/reagents/holder)
+	var/stim_amount = H.bloodstr.has_reagent(/decl/material/liquid/adrenaline) + H.bloodstr.has_reagent(/decl/material/liquid/atropine) + H.bloodstr.has_reagent(/decl/material/liquid/dopamine)
+	if(stim_amount > 1) // Dirty fix against abuse. Metagamers be damned.
+		removed /= (1 + stim_amount)
 	var/obj/item/organ/internal/heart/heart = GET_INTERNAL_ORGAN(H, BP_HEART)
 	heart.bpm_modifiers[name] = removed * -300
 	heart.stability_modifiers[name] = removed * 2500
@@ -210,6 +219,9 @@
 	drug_category = DRUG_CATEGORY_CARDIAC
 
 /decl/material/liquid/dronedarone/affect_blood(mob/living/carbon/human/H, removed, datum/reagents/holder)
+	var/stim_amount = H.bloodstr.has_reagent(/decl/material/liquid/adrenaline) + H.bloodstr.has_reagent(/decl/material/liquid/atropine) + H.bloodstr.has_reagent(/decl/material/liquid/dopamine)
+	if(stim_amount > 1) // Dirty fix against abuse. Metagamers be damned.
+		removed /= (1 + stim_amount)
 	var/obj/item/organ/internal/heart/heart = GET_INTERNAL_ORGAN(H, BP_HEART)
 	heart.stability_modifiers[name] = removed * 3000
 
