@@ -37,6 +37,7 @@
 	glass_desc = "A well-known alcohol with a variety of applications."
 	value = 1.2
 	metabolism = 0.001
+	drug_category = DRUG_CATEGORY_MISC
 
 /decl/material/liquid/ethanol/affect_blood(var/mob/living/M, var/removed, var/datum/reagents/holder)
 	..()

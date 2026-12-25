@@ -303,6 +303,7 @@
 	narcosis = 5
 	overdose = 2
 	scannable = TRUE
+	drug_category = DRUG_CATEGORY_MISC
 
 /decl/material/liquid/neuroreparin/affect_blood(mob/living/M, removed, datum/reagents/holder)
 	. = ..()
