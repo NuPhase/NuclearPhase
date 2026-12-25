@@ -28,9 +28,9 @@
 	var/nmax_value = 100
 	switch(transfer_mode)
 		if("ml/sec")
-			nmax_value = 8
+			nmax_value = 2
 		if("ml/min")
-			nmax_value = 480
+			nmax_value = 120
 		if("ml/hour")
 			nmax_value = 7200
 	var/new_transfer_amount = tgui_input_number(usr, "Select transfer volume in [transfer_mode].", "IV Pump Configuration", transfer_amount*0.5, min_value = 0.01, max_value = nmax_value, round_value = FALSE)
