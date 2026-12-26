@@ -37,9 +37,9 @@
 	anchored = TRUE
 	a_intent = I_HURT
 	default_pixel_x = -9
-	default_pixel_y = -9
+	default_pixel_y = -5
 	pixel_x = -9
-	pixel_y = -9
+	pixel_y = -5
 
 	var/obj/item/gun/projectile/automatic/snapdragon/robot/nonlethal_rifle
 	var/obj/item/gun/projectile/automatic/smg/robot/lethal_rifle
