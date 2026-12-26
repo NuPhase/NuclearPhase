@@ -28,25 +28,3 @@
 
 	player.current.show_message("You work for [global.using_map.company_name], tasked with the production and broadcasting of entertainment to all of its assets.")
 	player.current.show_message("Entertain the crew! Try not to disrupt them from their work too much and remind them how great [global.using_map.company_name] is!")
-
-/client/verb/join_as_actor()
-	set category = "IC"
-	set name = "Join as Actor"
-	set desc = "Join as an Actor to entertain the crew through television!"
-
-	var/decl/special_role/actors = GET_DECL(/decl/special_role/actor)
-	if(!MayRespawn(1) || !actors.can_become_antag(usr.mind, 1))
-		return
-
-	var/choice = alert("Are you sure you'd like to join as an actor?", "Confirmation","Yes", "No")
-	if(choice != "Yes")
-		return
-
-	if(isghostmind(usr.mind) || isnewplayer(usr))
-		if(actors.current_antagonists.len >= actors.hard_cap)
-			to_chat(usr, "No more actors may spawn at the current time.")
-			return
-		actors.create_default(usr)
-		return
-
-	to_chat(usr, "You must be observing or be a new player to spawn as an actor.")
