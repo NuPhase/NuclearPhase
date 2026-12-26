@@ -101,6 +101,9 @@
 	gas_flags = XGM_GAS_FUEL|XGM_GAS_OXIDIZER
 	oxidizer_power = 5
 	combustion_energy = 3291500
+	combustion_activation_energy = 135000
+	oxidizer_to_fuel_ratio = 1
+	combustion_products = list(/decl/material/gas/oxygen = /decl/material/gas/carbon_dioxide)
 	uid = "tnt"
 	ignition_point = 986
 	molar_mass = 0.227
@@ -118,6 +121,9 @@
 	gas_flags = XGM_GAS_FUEL|XGM_GAS_OXIDIZER
 	oxidizer_power = 7
 	combustion_energy = 4937250
+	combustion_activation_energy = 135000
+	oxidizer_to_fuel_ratio = 1
+	combustion_products = list(/decl/material/gas/oxygen = /decl/material/gas/carbon_dioxide)
 	uid = "cyclonite"
 	ignition_point = 477
 	molar_mass = 0.222

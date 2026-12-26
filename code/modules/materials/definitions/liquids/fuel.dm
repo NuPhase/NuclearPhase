@@ -91,3 +91,26 @@
 	burn_product = /decl/material/gas/carbon_dioxide
 	toxicity_targets_organ = BP_EYES
 	toxicity = 10
+
+/decl/material/liquid/btx
+	name = "BTX"
+	uid = "btx"
+	color = "#f4ff7c91"
+	gas_specific_heat = 134.8
+	molar_mass = 0.078114
+	boiling_point = 353.2
+	melting_point = 278.68
+	critical_point = 562
+	latent_heat = 33900
+	fusion_enthalpy = 9900
+	gas_symbol_html = "C<sub>6<sub>H<sub>6<sub>"
+	gas_symbol = "C6H6"
+	taste_description = "sweet aromatic"
+	glass_name = "sweet vodka"
+	liquid_density = 876
+	gas_flags = XGM_GAS_FUEL
+	combustion_energy = 3267600
+	combustion_activation_energy = 84000
+	oxidizer_to_fuel_ratio = 3.07
+	combustion_products = list(/decl/material/gas/oxygen = /decl/material/gas/carbon_dioxide)
+	toxicity = 6.7

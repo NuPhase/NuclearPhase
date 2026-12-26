@@ -27,3 +27,10 @@
 	result_amount = 1
 	minimum_temperature = 543
 	minimum_pressure = 5000
+
+/decl/chemical_reaction/trinitrotoluene
+	name = "Trinitrotoluene"
+	result = /decl/material/solid/trinitrotoluene
+	required_reagents = list(/decl/material/liquid/btx = 2, /decl/material/liquid/acid = 1, /decl/material/liquid/acid/nitric = 1)
+	result_amount = 1
+	minimum_temperature = 41 CELSIUS

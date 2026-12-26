@@ -120,6 +120,16 @@
 	minimum_temperature = T0C
 	mix_message = "The solution bubbles and gets thicker."
 
+/decl/chemical_reaction/ft_synthesis
+	name = "Fischer-Tropsch Synthesis"
+	result = /decl/material/liquid/btx
+	required_reagents = list(/decl/material/gas/carbon_dioxide = 1.28, /decl/material/gas/hydrogen = 1)
+	catalysts = list(/decl/material/solid/metal/rare_metals = 100)
+	result_amount = 3.3
+	minimum_temperature = 270 CELSIUS
+	maximum_temperature = 300 CELSIUS
+	minimum_pressure = 1000
+
 /decl/chemical_reaction/sabatier
 	name = "Sabatier Reaction"
 	result = /decl/material/gas/methane
