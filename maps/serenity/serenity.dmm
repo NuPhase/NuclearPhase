@@ -1304,6 +1304,10 @@
 /obj/effect/floor_decal/floordetail/tiled,
 /turf/simulated/floor/tiled/monotile,
 /area/serenity/shelter/medbay/floor3/shift_director_office)
+"aLv" = (
+/obj/structure/flora/pottedplant/shoot,
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "aLx" = (
 /obj/machinery/atmospherics/valve/open,
 /obj/effect/floor_decal/corner/white/border{
@@ -1551,7 +1555,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/obj/structure/bed/chair/office/comfy/black{
+	dir = 4
+	},
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "aRq" = (
 /obj/structure/flora/bush/brflowers,
@@ -3572,8 +3579,8 @@
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/engineering/reactor_operations/cavern)
 "bSf" = (
-/obj/structure/glass_tank/aquarium,
 /mob/living/simple_animal/aquatic/fish/grump,
+/obj/structure/glass_tank/aquarium,
 /turf/simulated/floor/tiled/monotile,
 /area/serenity/shelter/medbay/floor3/shift_director_office)
 "bSn" = (
@@ -3773,6 +3780,14 @@
 	},
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
+"bXX" = (
+/obj/structure/table/steel,
+/obj/machinery/computer/modular/preset/medical{
+	pixel_y = 12;
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "bYd" = (
 /obj/machinery/atmospherics/binary/relief_valve{
 	dir = 8;
@@ -4726,6 +4741,23 @@
 /obj/item/toy/plushie/mouse,
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/maintenance/safezone)
+"cxC" = (
+/obj/structure/filingcabinet{
+	density = 0;
+	pixel_x = -10;
+	pixel_y = 22
+	},
+/obj/structure/filingcabinet{
+	density = 0;
+	pixel_y = 22
+	},
+/obj/structure/filingcabinet{
+	density = 0;
+	pixel_x = 10;
+	pixel_y = 22
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "cxK" = (
 /obj/structure/cable/heavy{
 	icon_state = "4-8"
@@ -4905,7 +4937,10 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/engineering/atmos)
 "cDj" = (
-/turf/simulated/floor/tiled/dark/textured,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 4
+	},
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "cDl" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow{
@@ -6005,6 +6040,13 @@
 /obj/effect/catwalk_plated/white,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/labs/biolab_annex)
+"dew" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/table/woodentable_reinforced/walnut/maple,
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "deB" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers/layer3{
 	dir = 6
@@ -8338,7 +8380,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 4
+	},
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "ekk" = (
 /obj/machinery/atmospherics/pipe/simple/visible/ch4_out,
@@ -11952,7 +11997,7 @@
 "gbZ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/dark/textured,
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "gcb" = (
 /obj/effect/decal/cleanable/dirt,
@@ -13281,6 +13326,10 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos/processing)
+"gKg" = (
+/obj/structure/bed/chair/office/comfy/black,
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "gKD" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/visible/supply,
@@ -14264,6 +14313,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers/layer3,
 /turf/simulated/floor/wood/maple,
 /area/serenity/shelter/entrance_zone/viewing_area)
+"hhE" = (
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "hhO" = (
 /obj/structure/curtain/open/medical,
 /obj/machinery/medical/lung_ventilator{
@@ -14577,6 +14629,12 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/pumps_a)
+"hqa" = (
+/obj/structure/bed/chair/office/comfy/black{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "hqg" = (
 /obj/effect/spider/stickyweb,
 /obj/effect/decal/cleanable/dirt,
@@ -14612,6 +14670,13 @@
 /obj/machinery/light/ceiling,
 /turf/simulated/floor/tiled/techfloor,
 /area/serenity/shelter/entrance_zone)
+"hrZ" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 8
+	},
+/obj/structure/bed/chair/office/comfy/black,
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "hsa" = (
 /obj/structure/wall_frame/standard,
 /obj/structure/window/reinforced/full,
@@ -15015,6 +15080,14 @@
 	},
 /turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/habitationdeck/crew)
+"hBt" = (
+/obj/machinery/light/ceiling{
+	dir = 4
+	},
+/obj/structure/table/steel,
+/obj/item/toy/desk/fan,
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "hBx" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers/layer3{
 	dir = 1
@@ -16090,6 +16163,12 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/red,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs)
+"ibm" = (
+/obj/structure/bed/chair/office/comfy/black{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "ibx" = (
 /obj/structure/railing/mapped,
 /obj/effect/floor_decal/industrial/warning/dust/corner{
@@ -16239,6 +16318,10 @@
 /obj/effect/catwalk_plated/white,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/atmos/cryogenic)
+"ifT" = (
+/obj/effect/floor_decal/spline/fancy/wood,
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "ifU" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/blue{
@@ -17014,7 +17097,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "izf" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -18014,7 +18097,8 @@
 /obj/structure/cable/blue{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/obj/effect/floor_decal/spline/fancy/wood,
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "iXH" = (
 /obj/effect/floor_decal/corner/yellow/bordercorner,
@@ -19727,6 +19811,12 @@
 	},
 /turf/simulated/floor/concrete,
 /area/serenity/shelter/entrance_zone)
+"jUP" = (
+/obj/structure/flora/pottedplant/flower{
+	pixel_x = 8
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "jUS" = (
 /obj/structure/wall_frame/standard,
 /obj/structure/window/reinforced/full,
@@ -20390,6 +20480,16 @@
 /obj/effect/floor_decal/spline/fancy/black,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck)
+"knz" = (
+/obj/machinery/photocopier{
+	pixel_x = -14;
+	pixel_y = -3
+	},
+/obj/machinery/papershredder{
+	pixel_x = 8
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "knE" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 1
@@ -20441,7 +20541,7 @@
 /area/serenity/shelter/staircase)
 "koC" = (
 /obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/dark/textured,
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "koJ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/black{
@@ -21408,6 +21508,12 @@
 /obj/effect/catwalk_plated/dark,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/electrical/substation)
+"kSy" = (
+/obj/structure/door/fire{
+	name = "examination office 1"
+	},
+/turf/simulated/floor/tiled/monotile,
+/area/serenity/shelter/medbay/floor3)
 "kSB" = (
 /obj/machinery/atmospherics/pipe/simple/visible/hafnium_carbide/inconel_coated{
 	dir = 4
@@ -22044,6 +22150,12 @@
 /obj/item/stock_parts/seal,
 /turf/simulated/floor/tiled/dark/textured/half,
 /area/serenity/shelter/engineering/reactor_operations)
+"ljz" = (
+/obj/structure/table/steel,
+/obj/item/paper_bin,
+/obj/item/pen,
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "ljB" = (
 /obj/structure/railing/mapped{
 	dir = 8
@@ -23055,6 +23167,9 @@
 /obj/structure/lattice,
 /turf/simulated/open,
 /area/serenity/maintenance/sublevel_three)
+"lPD" = (
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "lPE" = (
 /obj/structure/bookcase/skill_books/random{
 	density = 0;
@@ -23982,6 +24097,11 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/entrance_zone)
+"mmi" = (
+/obj/structure/table/steel,
+/obj/item/toy/desk/fan,
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "mmk" = (
 /obj/structure/filingcabinet{
 	density = 0;
@@ -24314,7 +24434,7 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "mtK" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green{
@@ -25548,6 +25668,14 @@
 	},
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/pumps_a)
+"mYE" = (
+/obj/structure/table/steel,
+/obj/machinery/computer/modular/preset/medical{
+	pixel_y = 4;
+	dir = 1
+	},
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "mYL" = (
 /obj/structure/railing/mapped{
 	dir = 8
@@ -26036,6 +26164,13 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/serenity/shelter/admin/head_hall)
+"nmk" = (
+/obj/effect/floor_decal/spline/fancy/wood,
+/obj/structure/bed/sofa/l/black{
+	dir = 1
+	},
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "nmm" = (
 /obj/structure/railing/mapped,
 /obj/structure/railing/mapped{
@@ -26189,6 +26324,12 @@
 	},
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/entrance_zone)
+"nqA" = (
+/obj/structure/bed/sofa/r/black{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "nqR" = (
 /obj/structure/hygiene/drain,
 /turf/simulated/floor/tiled/monotile,
@@ -28565,7 +28706,8 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/obj/effect/floor_decal/spline/fancy/wood,
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "ovg" = (
 /obj/structure/cable/heavy{
@@ -28671,6 +28813,14 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/surgery_two)
+"oyz" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 1
+	},
+/obj/structure/glass_tank/aquarium,
+/mob/living/simple_animal/aquatic/fish/grump,
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "oyC" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 4
@@ -28880,6 +29030,11 @@
 	},
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels/heat_exchanger)
+"oFW" = (
+/obj/structure/coatrack,
+/obj/item/clothing/suit/storage/toggle/labcoat,
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "oGa" = (
 /obj/machinery/atmospherics/pipe/simple/visible/ch4_out/layer3,
 /obj/machinery/atmospherics/pipe/simple/visible/ch4_in,
@@ -29757,6 +29912,15 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/serenity/shelter/admin/head_hall)
+"pfJ" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 5
+	},
+/obj/structure/flora/pottedplant/flower{
+	pixel_x = 8
+	},
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "pfR" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
@@ -30496,7 +30660,10 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/obj/effect/floor_decal/corner/brown/border{
+	dir = 8
+	},
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "pyE" = (
 /obj/effect/floor_decal/industrial/warning/dust,
@@ -30967,6 +31134,15 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/messhall)
+"pLv" = (
+/obj/structure/flora/pottedplant/flower{
+	pixel_x = 8
+	},
+/obj/structure/reagent_dispensers/water_cooler{
+	pixel_x = -10
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "pLA" = (
 /obj/machinery/portable_atmospherics/powered/scrubber,
 /turf/simulated/floor/tiled/dark/monotile,
@@ -31655,7 +31831,9 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/it_operations/server)
 "pXI" = (
-/obj/structure/door/fire,
+/obj/structure/door/fire{
+	name = "therapist's office"
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/serenity/shelter/medbay/floor3)
 "pXY" = (
@@ -33524,7 +33702,10 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 8
+	},
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "qLD" = (
 /obj/structure/cable/yellow{
@@ -34055,6 +34236,12 @@
 	},
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels/heat_exchanger)
+"qZM" = (
+/obj/structure/door/fire{
+	name = "examination office 2"
+	},
+/turf/simulated/floor/tiled/monotile,
+/area/serenity/shelter/medbay/floor3)
 "qZV" = (
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
 	dir = 9
@@ -35526,6 +35713,12 @@
 	},
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels/heat_exchanger)
+"rLq" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 10
+	},
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "rLu" = (
 /obj/structure/catwalk,
 /obj/structure/railing/mapped{
@@ -35925,7 +36118,10 @@
 /obj/structure/cable/blue{
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 1
+	},
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "rVZ" = (
 /obj/structure/railing/mapped{
@@ -38096,6 +38292,17 @@
 	},
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor)
+"sXi" = (
+/obj/structure/cable/blue{
+	icon_state = "4-8"
+	},
+/obj/effect/floor_decal/spline/fancy/wood/corner{
+	dir = 1
+	},
+/obj/effect/floor_decal/spline/fancy/wood,
+/obj/effect/floor_decal/spline/fancy/wood/corner,
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "sXm" = (
 /obj/machinery/light/small/old{
 	dir = 8
@@ -38131,6 +38338,12 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/serenity/shelter/habitationdeck/crew)
+"sYl" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "sZe" = (
 /obj/structure/bed/sofa/m/blue{
 	dir = 8
@@ -38489,7 +38702,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark/textured,
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "thR" = (
 /obj/structure/rack/dark,
@@ -39122,6 +39335,17 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/it_operations)
+"txL" = (
+/obj/machinery/light/ceiling{
+	dir = 4
+	},
+/obj/structure/table/steel,
+/obj/machinery/computer/modular/preset/medical{
+	pixel_y = 12;
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "txT" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers/layer3{
 	dir = 4
@@ -39376,6 +39600,14 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2)
+"tBN" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 9
+	},
+/obj/structure/coatrack,
+/obj/item/clothing/suit/storage/toggle/labcoat,
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "tBQ" = (
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor3)
@@ -41618,6 +41850,15 @@
 	dir = 8
 	},
 /area/serenity/shelter/habitationdeck/crew)
+"uKY" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 8
+	},
+/obj/structure/table/steel,
+/obj/item/paper_bin,
+/obj/item/pen,
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "uLi" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -43378,7 +43619,10 @@
 /area/serenity/shelter/engineering/service_tunnels)
 "vBQ" = (
 /obj/structure/closet/secure_closet/psychiatry,
-/turf/simulated/floor/tiled/dark/textured,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 1
+	},
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "vBS" = (
 /obj/structure/cable/heavy{
@@ -43962,6 +44206,13 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/it_operations)
+"vRg" = (
+/obj/structure/hygiene/sink{
+	pixel_y = 22
+	},
+/obj/structure/bed/padded,
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "vRm" = (
 /obj/structure/fire_sprinkler,
 /turf/simulated/floor/tiled/dark/monotile,
@@ -46484,7 +46735,10 @@
 "xdp" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/machinery/alarm,
-/turf/simulated/floor/tiled/dark/textured,
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 1
+	},
+/turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "xdA" = (
 /obj/structure/flora/bush/leafybush,
@@ -48371,10 +48625,30 @@
 	},
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/it_operations/server)
+"xXG" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 5
+	},
+/obj/machinery/photocopier{
+	pixel_x = -14;
+	pixel_y = -3
+	},
+/obj/machinery/papershredder{
+	pixel_x = 8
+	},
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "xXI" = (
 /obj/effect/floor_decal/corner/yellow/line,
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels)
+"xXS" = (
+/obj/effect/floor_decal/spline/fancy/wood,
+/obj/structure/bed/sofa/r/black{
+	dir = 1
+	},
+/turf/simulated/floor/wood/walnut,
+/area/serenity/shelter/medbay/floor3/psychiatrist_office)
 "xXT" = (
 /obj/structure/lattice,
 /obj/structure/railing/mapped,
@@ -48443,6 +48717,12 @@
 	},
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/engineering/reactor_operations)
+"xZC" = (
+/obj/structure/bed/sofa/l/black{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor3)
 "xZE" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -394089,11 +394369,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+vRg
+hhE
+hhE
+hqa
+hhE
 riS
 tHa
 tHa
@@ -394283,11 +394563,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-gib
-tHa
-tHa
+oFW
+hhE
+txL
+ljz
+mmi
 riS
 tHa
 tHa
@@ -394477,12 +394757,12 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
-pXI
+cxC
+hhE
+hhE
+ibm
+hhE
+qZM
 tHa
 tHa
 riS
@@ -394671,11 +394951,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+knz
+hhE
+hhE
+hhE
+aLv
 riS
 hzX
 tHa
@@ -394877,12 +395157,12 @@ gTY
 vdd
 ruu
 gTY
-cDj
-cDj
-cDj
-cDj
+tBN
+hrZ
+uKY
+hrZ
 qLn
-cDj
+rLq
 hNb
 eRy
 eRy
@@ -395059,11 +395339,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+vRg
+hhE
+hhE
+hqa
+hhE
 riS
 tHa
 tHa
@@ -395071,12 +395351,12 @@ gTY
 dYo
 lMY
 gTY
-cDj
-cDj
-cDj
+oyz
+lPD
+mYE
 koC
 aRp
-cDj
+ifT
 hNb
 eRy
 eRy
@@ -395253,11 +395533,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-gib
-tHa
-tHa
+oFW
+hhE
+txL
+ljz
+mmi
 riS
 tHa
 tHa
@@ -395265,12 +395545,12 @@ gTY
 jdH
 tzm
 gTY
+xXG
 cDj
-cDj
-cDj
-cDj
-aRp
-cDj
+lPD
+lPD
+dew
+xXS
 hNb
 riS
 riS
@@ -395447,12 +395727,12 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
-pXI
+cxC
+hhE
+hhE
+ibm
+hhE
+kSy
 tHa
 tHa
 gTY
@@ -395462,9 +395742,9 @@ gTY
 gTY
 gTY
 vBQ
-cDj
-aRp
-cDj
+lPD
+sYl
+nmk
 hNb
 xuH
 xuH
@@ -395641,11 +395921,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+knz
+hhE
+hhE
+hhE
+jUP
 riS
 tHa
 tHa
@@ -396029,11 +396309,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+oFW
+hhE
+hhE
+hhE
+nqA
 riS
 tHa
 tHa
@@ -396043,10 +396323,10 @@ sAO
 eyF
 bZr
 gTY
-cDj
+pfJ
 cDj
 ejY
-ovd
+sXi
 hNb
 xuH
 xuH
@@ -396223,11 +396503,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-gib
-tHa
-tHa
+cxC
+hhE
+hBt
+hhE
+xZC
 riS
 tHa
 tHa
@@ -396417,11 +396697,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+pLv
+gKg
+ljz
+gKg
+hhE
 pXI
 tHa
 tHa
@@ -396611,11 +396891,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+knz
+hhE
+bXX
+hhE
+hhE
 riS
 tHa
 tHa
@@ -396999,11 +397279,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+oFW
+hhE
+hhE
+hhE
+nqA
 riS
 hzX
 tHa
@@ -397193,11 +397473,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-gib
-tHa
-tHa
+cxC
+hhE
+hBt
+hhE
+xZC
 riS
 tHa
 tHa
@@ -397387,11 +397667,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+pLv
+gKg
+ljz
+gKg
+hhE
 pXI
 tHa
 tHa
@@ -397581,11 +397861,11 @@ tzL
 tzL
 tzL
 riS
-tHa
-tHa
-tHa
-tHa
-tHa
+knz
+hhE
+bXX
+hhE
+hhE
 riS
 tHa
 tHa
