@@ -53,6 +53,10 @@
 	spawn_reagent = /decl/material/liquid/ethanol
 /obj/item/chems/chem_disp_cartridge/sacid
 	spawn_reagent = /decl/material/liquid/acid
+/obj/item/chems/chem_disp_cartridge/oxygen
+	spawn_reagent = /decl/material/gas/oxygen
+/obj/item/chems/chem_disp_cartridge/methane
+	spawn_reagent = /decl/material/gas/methane
 /obj/item/chems/chem_disp_cartridge/tungsten
 	spawn_reagent = /decl/material/solid/metal/tungsten
 /obj/item/chems/chem_disp_cartridge/small/diborane

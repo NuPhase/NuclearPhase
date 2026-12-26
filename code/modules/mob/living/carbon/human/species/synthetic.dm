@@ -55,6 +55,8 @@ We have a very powerful computer system that allows our neural network to fully 
 
 		if(radiation > 500)
 			add_chemical_effect(CE_GLOWINGEYES, 1)
+	if(srec_dose)
+		handle_srec()
 
 /mob/living/carbon/human/synthetic/handle_nutrition()
 	return

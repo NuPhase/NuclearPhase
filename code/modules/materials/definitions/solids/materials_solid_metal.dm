@@ -465,6 +465,10 @@
 	color = "#92aae4"
 	construction_difficulty = MAT_VALUE_NORMAL_DIY
 	reflectiveness = MAT_VALUE_MATTE
+	dissolves_in = MAT_SOLVENT_MILD
+	dissolves_into = list(/decl/material/gas/hydrogen=1, /decl/material/solid/slag=1)
+	dissolve_sound = null
+	dissolve_message = null
 
 /decl/material/solid/metal/chromium
 	name = "chromium"

@@ -1,6 +1,6 @@
 /obj/machinery/chemical_dispenser/full
 	spawn_cartridges = list(
-			/obj/item/chems/chem_disp_cartridge/hydrazine,
+			/obj/item/chems/chem_disp_cartridge/oxygen,
 			/obj/item/chems/chem_disp_cartridge/lithium,
 			/obj/item/chems/chem_disp_cartridge/carbon,
 			/obj/item/chems/chem_disp_cartridge/ammonia,
@@ -14,7 +14,7 @@
 			/obj/item/chems/chem_disp_cartridge/potassium,
 			/obj/item/chems/chem_disp_cartridge/iron,
 			/obj/item/chems/chem_disp_cartridge/copper,
-			/obj/item/chems/chem_disp_cartridge/mercury,
+			/obj/item/chems/chem_disp_cartridge/methane,
 			/obj/item/chems/chem_disp_cartridge/radium,
 			/obj/item/chems/chem_disp_cartridge/water,
 			/obj/item/chems/chem_disp_cartridge/ethanol,

@@ -127,7 +127,7 @@
 	catalysts = list(/decl/material/solid/metal/osmium = 10)
 	result_amount = 1
 	minimum_temperature = 300 CELSIUS
-	thermal_product = 299 CELSIUS
+	thermal_product = 310 CELSIUS
 
 /decl/chemical_reaction/saline
 	name = "Saline Solution"
@@ -145,7 +145,7 @@
 /decl/chemical_reaction/hydrogen_peroxide
 	name = "Hydrogen Peroxide"
 	result = /decl/material/liquid/acid/hydrogen_peroxide
-	required_reagents = list(/decl/material/gas/hydrogen = 550, /decl/material/gas/oxygen = 550)
+	required_reagents = list(/decl/material/gas/hydrogen = 1.2, /decl/material/gas/oxygen = 1.2)
 	catalysts = list(/decl/material/liquid/anthraquinone = 10, /decl/material/solid/metal/beryllium = 10)
 	result_amount = 1
 
@@ -154,6 +154,13 @@
 	result = /decl/material/solid/water_purifier_first
 	required_reagents = list(/decl/material/gas/chlorine = 1, /decl/material/solid/potash = 2)
 	result_amount = 1
+
+/decl/chemical_reaction/cyanide
+	name = "Cyanide Synthesis"
+	result = /decl/material/liquid/cyanide
+	required_reagents = list(/decl/material/gas/methane = 2, /decl/material/gas/ammonia = 2, /decl/material/gas/oxygen = 3)
+	catalysts = list(/decl/material/solid/metal/platinum = 10)
+	result_amount = 2
 
 /decl/chemical_reaction/hydrogen_peroxide
 	name = "Uranium Tetrafluoride"
