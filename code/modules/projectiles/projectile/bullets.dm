@@ -280,9 +280,9 @@
 	icon_state = "bullet1"
 	damage_type = BURN
 	damage_flags = DAM_LASER
-	damage = 20
+	damage = 5
 	eyeblur = 2
-	agony = 850
+	agony = 350
 	armor_penetration = ARMOR_LASER_SMALL
 	embed = FALSE
 	penetrating = FALSE

@@ -78,6 +78,9 @@
 	if(ismob(over))
 		our_ai.mob_target = over
 		our_ai.last_seen_mob = world.time
+	else
+		our_ai.mob_target = null
+		our_ai.last_seen_mob = 0
 	. = ..()
 
 /mob/living/simple_animal/robot/has_dexterity(dex_level)
