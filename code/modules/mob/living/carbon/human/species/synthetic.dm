@@ -376,6 +376,12 @@ We have a very powerful computer system that allows our neural network to fully 
 
 	return (tally+get_config_value(/decl/config/num/movement_human))
 
+/mob/living/carbon/human/synthetic/metabolize_ingested_reagents()
+	var/obj/item/organ/internal/stomach/stomach = get_organ(BP_STOMACH, /obj/item/organ/internal/stomach)
+	if(stomach)
+		stomach.metabolize()
+	return stomach?.ingested
+
 /mob/living/carbon/human/synthetic/handle_environment(datum/gas_mixture/environment)
 
 	SHOULD_CALL_PARENT(FALSE)

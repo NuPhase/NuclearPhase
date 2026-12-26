@@ -356,6 +356,13 @@
 		client.prefs.copy_to(src)
 		regenerate_voice()
 
+/mob/living/carbon/human/proc/convert_to_synth()
+	var/mob/living/carbon/human/synthetic/new_mob = new(loc)
+	if(client)
+		mind.transfer_to(new_mob)
+		new_mob.carryover_prefs()
+	qdel(src)
+
 /mob/living/carbon/human/regenerate_voice()
 	var/datum/appearance_descriptor/age = LAZYACCESS(species.appearance_descriptors, "age")
 	var/custom_addition

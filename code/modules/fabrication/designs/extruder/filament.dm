@@ -36,4 +36,4 @@
 /decl/extruder_recipe/filament/copper
 	name = "Copper Filament"
 	input_material = /decl/material/solid/metal/copper
-	output_item = /obj/item/stack/material/filament/carbon/ten
+	output_item = /obj/item/stack/material/filament/copper/ten
