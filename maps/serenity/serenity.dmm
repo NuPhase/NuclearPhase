@@ -419,13 +419,12 @@
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels)
 "akB" = (
-/obj/structure/cable/blue{
-	icon_state = "4-8"
+/obj/structure/table/steel_reinforced,
+/obj/machinery/computer/modular/preset/medical{
+	pixel_y = 12
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "alc" = (
 /obj/structure/door/sliding{
 	dir = 8
@@ -779,14 +778,16 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos/processing)
 "auO" = (
-/obj/effect/floor_decal/industrial/loading{
-	dir = 8
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/blue{
-	icon_state = "4-8"
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/area/serenity/shelter/medbay/floor2)
 "auS" = (
 /obj/structure/table/steel,
 /obj/effect/floor_decal/spline/fancy/wood{
@@ -828,13 +829,6 @@
 	},
 /turf/simulated/floor/concrete,
 /area/serenity/shelter/engineering/electrical/turbinehall)
-"awY" = (
-/obj/structure/cable/blue{
-	icon_state = "4-8"
-	},
-/obj/machinery/alarm,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "axb" = (
 /obj/machinery/atmospherics/pipe/simple/visible/blue{
 	dir = 8
@@ -933,8 +927,11 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/it_operations/server)
 "aAf" = (
-/obj/structure/bed/sofa/l/black,
-/turf/simulated/floor/tiled/white/monotile,
+/obj/structure/stairs/long/north,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/medbay/floor2/admissions)
 "aAj" = (
 /obj/machinery/light/ceiling{
@@ -2078,14 +2075,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/charlie)
-"bec" = (
-/obj/structure/cable/blue{
-	icon_state = "2-8"
-	},
-/obj/machinery/light/ceiling,
-/obj/machinery/space_heater/on,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "bem" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 4
@@ -2122,17 +2111,11 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/head_hall)
 "bfr" = (
-/obj/structure/bed/sofa/r/black{
-	dir = 1
+/obj/structure/curtain/open/black{
+	pixel_y = 32
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 5
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "bfy" = (
 /obj/structure/flora/tree/jungle,
 /obj/structure/flora/bush/lavendergrass,
@@ -3526,9 +3509,12 @@
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels/heat_exchanger)
 "bQO" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/monotile,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/railing/mapped,
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
 /area/serenity/shelter/medbay/floor2/admissions)
 "bRd" = (
 /obj/structure/window/reinforced{
@@ -3694,10 +3680,6 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical/generator_bay)
-"bUS" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "bVb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/monotile,
@@ -4057,13 +4039,16 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/serenity/shelter/medbay/floor3)
 "cdX" = (
-/obj/structure/cable/blue{
+/obj/structure/cable/heavy{
 	icon_state = "1-2"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2)
+/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/blast/shutters/open{
+	name = "Medbay Lockdown";
+	id_tag = "medbay_lockdown"
+	},
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/serenity/shelter/medbay/floor3)
 "cdY" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/wood/maple,
@@ -4177,16 +4162,13 @@
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/structure/cable/blue{
-	icon_state = "2-4"
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers/layer3{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply/layer1{
-	dir = 1
-	},
 /obj/machinery/light/ceiling,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2)
 "chB" = (
@@ -4253,17 +4235,12 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/bravo)
 "cjC" = (
-/obj/structure/catwalk,
-/obj/structure/cable/blue{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/simulated/open,
-/area/serenity/shelter/medbay/floor3)
+/obj/structure/wall_frame/titanium,
+/obj/structure/window/reinforced/full,
+/obj/effect/paint_stripe/green,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "cjL" = (
 /obj/structure/railing/mapped{
 	dir = 4
@@ -4375,8 +4352,11 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/scrub_room)
+/obj/structure/curtain/open/black{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "cnV" = (
 /obj/machinery/light,
 /turf/simulated/floor/concrete/black,
@@ -4576,10 +4556,6 @@
 /obj/effect/floor_decal/corner/yellow/bordercee,
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/reactor_operations)
-"csI" = (
-/obj/structure/closet/body_bag,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
 "csJ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -4713,11 +4689,7 @@
 /turf/simulated/floor/tiled/white,
 /area/serenity/shelter/medbay/floor2/ward)
 "cwP" = (
-/obj/structure/cable/blue{
-	icon_state = "4-8"
-	},
-/obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/white/monotile,
+/turf/exterior/wall,
 /area/serenity/shelter/medbay/floor2/admissions)
 "cwR" = (
 /turf/simulated/floor/concrete/light_gray,
@@ -4795,9 +4767,6 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/atmos)
-"cyI" = (
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "cyY" = (
 /obj/structure/stairs/long/north,
 /turf/simulated/floor/concrete/light_gray,
@@ -5150,14 +5119,11 @@
 /turf/simulated/wall/r_wall,
 /area/serenity/shelter/mining/drill)
 "cHQ" = (
-/obj/structure/catwalk,
-/obj/structure/cable/blue{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/open,
-/area/serenity/shelter/medbay/floor3)
+/obj/structure/wall_frame/titanium,
+/obj/structure/window/reinforced/full,
+/obj/effect/paint_stripe/green,
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "cIt" = (
 /obj/structure/table/steel,
 /obj/machinery/reactor_monitor/maintenance{
@@ -5171,16 +5137,14 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/crew)
 "cII" = (
-/obj/machinery/door/airlock/double/glass/medical{
-	initial_access = list("ACCESS_MEDICAL");
-	name = "Medbay";
-	id_tag = "medentry"
+/obj/machinery/power/apc{
+	dir = 8
 	},
-/obj/structure/cable/blue{
-	icon_state = "1-2"
+/obj/structure/cable/blue,
+/turf/simulated/floor/tiled/dark/textured/half{
+	dir = 1
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/area/serenity/shelter/medbay/floor2/admission_office)
 "cIL" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers/layer3{
 	dir = 4
@@ -6260,7 +6224,6 @@
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/it_operations)
 "diJ" = (
-/obj/structure/disposalpipe/segment,
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
@@ -6328,9 +6291,8 @@
 /turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/engineering/pumps_b)
 "dlE" = (
-/obj/structure/table/steel_reinforced,
-/obj/structure/window/reinforced,
-/turf/simulated/floor/tiled/white/monotile,
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
 /area/serenity/shelter/medbay/floor2/admissions)
 "dlS" = (
 /obj/machinery/light/small/old{
@@ -7461,12 +7423,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/entrance_zone/offices)
-"dNL" = (
-/obj/effect/floor_decal/industrial/loading{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "dOi" = (
 /turf/simulated/floor/tiled/steel_grid,
 /area/serenity/shelter/brig)
@@ -8203,9 +8159,6 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/icu)
 "ehp" = (
-/obj/structure/disposalpipe/segment/bent{
-	dir = 2
-	},
 /obj/structure/sign/warning/high_voltage{
 	dir = 1;
 	pixel_y = -32
@@ -8347,18 +8300,6 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/lab_airlock)
-"eiX" = (
-/obj/structure/cable/blue{
-	icon_state = "1-4"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "ejj" = (
 /obj/machinery/atmospherics/binary/pump/adv{
 	dir = 1
@@ -8578,15 +8519,6 @@
 "eph" = (
 /turf/exterior/wall/ice,
 /area/space)
-"epn" = (
-/obj/machinery/power/apc{
-	dir = 1
-	},
-/obj/structure/cable/blue{
-	icon_state = "0-4"
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "epp" = (
 /obj/machinery/camera/network/engineering,
 /turf/simulated/floor/concrete/black,
@@ -8781,15 +8713,6 @@
 /obj/item/chems/chem_disp_cartridge/small/nitricoxide,
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/labs/bravo)
-"evq" = (
-/obj/structure/sign/bluecross_2{
-	pixel_y = 32
-	},
-/obj/structure/cable/blue{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
 "evs" = (
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1;
@@ -9229,17 +9152,13 @@
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/pumps_a)
 "eGr" = (
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/effect/floor_decal/corner/grey/full,
+/obj/machinery/power/apc{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/structure/cable/blue,
+/turf/simulated/floor/tiled,
+/area/serenity/shelter/medbay/floor2/admissions)
 "eGv" = (
 /obj/machinery/atmospherics/pipe/simple/visible/ch4_in{
 	dir = 4
@@ -9903,10 +9822,6 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/serenity/shelter/admin/operations_rod)
 "eYQ" = (
-/obj/structure/catwalk,
-/obj/structure/railing/mapped{
-	dir = 4
-	},
 /obj/structure/cable{
 	icon_state = "32-1"
 	},
@@ -9916,7 +9831,7 @@
 /obj/machinery/atmospherics/pipe/zpipe/down/supply{
 	dir = 1
 	},
-/turf/simulated/open,
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor3)
 "eZm" = (
 /obj/structure/filingcabinet{
@@ -10336,20 +10251,11 @@
 /turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/habitationdeck/crew)
 "fil" = (
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 1
-	},
 /obj/structure/cable/blue{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
+	icon_state = "2-4"
 	},
 /turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/area/serenity/shelter/medbay/floor2/scrub_room)
 "fiq" = (
 /obj/effect/floor_decal/corner/beige/full,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -10649,6 +10555,12 @@
 /obj/machinery/power/apc{
 	dir = 1
 	},
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/cable/blue{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/scrub_room)
 "frp" = (
@@ -10901,8 +10813,12 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_one)
 "fvY" = (
-/obj/turbolift_map_holder/serenity/med_staff_elevator,
-/turf/simulated/floor/tiled/steel_ridged,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/blue{
+	icon_state = "1-2"
+	},
+/turf/simulated/wall/concrete/nano,
 /area/serenity)
 "fwv" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -11021,19 +10937,12 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck)
 "fAe" = (
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 1
-	},
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
-	},
-/turf/simulated/floor/tiled/white/monotile,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor3)
 "fAq" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -11103,7 +11012,6 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/structure/disposalpipe/segment,
 /obj/effect/floor_decal/sector_markup{
 	icon_state = "d"
 	},
@@ -11837,8 +11745,11 @@
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor_operations/cavern)
 "fXM" = (
-/obj/structure/railing/mapped,
-/turf/simulated/floor/concrete/light_gray,
+/obj/structure/bed/sofa/r/black{
+	dir = 1
+	},
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
 /area/serenity/shelter/medbay/floor2/admissions)
 "fXY" = (
 /obj/structure/barricade,
@@ -12490,20 +12401,13 @@
 /turf/simulated/floor/carpet/red,
 /area/serenity/shelter/admin/operations_cso)
 "gqf" = (
-/obj/structure/table/steel,
-/obj/item/tank/emergency/oxygen/medical,
-/obj/item/tank/emergency/oxygen/medical,
-/obj/item/tank/emergency/oxygen/medical,
-/obj/item/tank/emergency/oxygen/medical,
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 1
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
+/obj/machinery/light/ceiling,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor3)
 "gqs" = (
@@ -13642,12 +13546,11 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/it_operations/server)
 "gSA" = (
-/obj/structure/cable/blue{
-	icon_state = "1-2"
+/obj/structure/railing/mapped{
+	dir = 8
 	},
-/obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/turf/simulated/floor/concrete/light_gray,
+/area/serenity/shelter/medbay/floor2/admissions)
 "gSK" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
@@ -13716,9 +13619,13 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/icu)
 "gTQ" = (
-/obj/structure/railing/mapped,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/blue{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/area/serenity/shelter/medbay/floor2)
 "gTT" = (
 /obj/structure/cable/heavy{
 	icon_state = "4-8";
@@ -13737,16 +13644,6 @@
 	},
 /turf/simulated/floor/tiled/dark/textured/half,
 /area/serenity/shelter/engineering/reactor_operations)
-"gTU" = (
-/obj/structure/cable/blue{
-	icon_state = "1-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 5
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "gTX" = (
 /obj/structure/window/reinforced/tinted{
 	dir = 4
@@ -13952,15 +13849,10 @@
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/entrance_zone/main_hallway)
 "gXO" = (
-/obj/structure/bed/roller/hydraulic,
-/obj/structure/iv_drip{
-	pixel_y = 16;
-	pixel_x = -8
-	},
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor3)
 "gYa" = (
 /obj/structure/catwalk,
@@ -15160,12 +15052,13 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/engineering/reactor_operations/cavern)
 "hCv" = (
-/obj/structure/disposalpipe/segment,
-/obj/structure/cable/blue{
-	icon_state = "1-2"
+/obj/machinery/door/airlock/double/glass/medical{
+	initial_access = list("ACCESS_MEDICAL");
+	name = "Medbay";
+	id_tag = "medentry"
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/turf/simulated/floor/tiled/white,
+/area/serenity/shelter/medbay/floor2/admissions)
 "hCW" = (
 /obj/machinery/atmospherics/pipe/simple/visible{
 	dir = 10
@@ -15657,11 +15550,8 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck)
 "hNX" = (
-/obj/structure/table/steel_reinforced,
-/obj/machinery/computer/modular/preset/medical{
-	pixel_y = 12
-	},
-/turf/simulated/floor/tiled/white/monotile,
+/obj/effect/floor_decal/corner/green/full,
+/turf/simulated/floor/tiled,
 /area/serenity/shelter/medbay/floor2/admissions)
 "hOa" = (
 /obj/machinery/atmospherics/valve/digital{
@@ -16590,15 +16480,6 @@
 /obj/structure/lattice,
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor)
-"imS" = (
-/obj/effect/floor_decal/industrial/loading{
-	dir = 1
-	},
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
 "imW" = (
 /obj/effect/paint_stripe/white{
 	color = "#C9612A"
@@ -17494,8 +17375,9 @@
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor_fission)
 "iJh" = (
-/obj/machinery/light/ceiling,
-/obj/structure/closet/wardrobe/white,
+/obj/structure/cable/blue{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/scrub_room)
 "iJw" = (
@@ -17819,15 +17701,10 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos/cryogenic)
 "iSr" = (
-/obj/structure/sign/directions/infirmary{
-	dir = 1;
-	pixel_y = 32
-	},
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/machinery/communications/relay,
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
+/area/serenity/shelter/medbay/floor2/admissions)
 "iSx" = (
 /obj/effect/floor_decal/industrial/traffic/corner{
 	dir = 1
@@ -17985,12 +17862,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/engineering/reactor_operations/cavern)
-"iVm" = (
-/obj/structure/cable/blue{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2)
 "iVA" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -18027,9 +17898,14 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/machinery/light/ceiling,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/area/serenity/shelter/medbay/floor3)
 "iWb" = (
 /obj/structure/curtain/open/medical,
 /obj/structure/iv_drip{
@@ -18369,26 +18245,18 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/laboratory)
 "jha" = (
-/obj/structure/bed/sofa/r/black{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/obj/machinery/alarm,
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "jhg" = (
 /obj/structure/cable/blue{
 	icon_state = "4-8"
 	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply/layer1{
-	dir = 8
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
 	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers/layer3{
-	dir = 8
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2)
@@ -18472,10 +18340,6 @@
 	},
 /turf/simulated/floor/concrete/black,
 /area/serenity/maintenance/sublevel_one)
-"jjU" = (
-/obj/turbolift_map_holder/serenity/med_public_elevator,
-/turf/simulated/floor/tiled/steel_ridged,
-/area/serenity)
 "jkl" = (
 /obj/structure/closet/toolcloset,
 /obj/effect/decal/cleanable/dirt,
@@ -18560,11 +18424,9 @@
 /turf/simulated/floor/carpet/green,
 /area/serenity/shelter/habitationdeck/crew)
 "jnt" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/simulated/floor/concrete/light_gray,
-/area/serenity/shelter/medbay/floor2/admissions)
+/obj/structure/table/steel_reinforced,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "jnv" = (
 /obj/effect/floor_decal/sign,
 /obj/effect/floor_decal/industrial/outline/orange,
@@ -18785,7 +18647,7 @@
 /obj/structure/cable{
 	icon_state = "16-0"
 	},
-/turf/simulated/floor/concrete/light_gray,
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor2/admissions)
 "jtA" = (
 /obj/machinery/door/blast/shutters/open{
@@ -19009,18 +18871,6 @@
 	},
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/entrance_zone)
-"jzu" = (
-/obj/structure/cable/blue{
-	icon_state = "4-8"
-	},
-/obj/machinery/power/apc{
-	dir = 1
-	},
-/obj/structure/cable/blue{
-	icon_state = "0-4"
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
 "jzC" = (
 /obj/structure/railing/mapped{
 	dir = 8
@@ -19053,10 +18903,6 @@
 	},
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/engineering/atmos)
-"jAr" = (
-/obj/machinery/communications/relay,
-/turf/simulated/floor/concrete/light_gray,
-/area/serenity/shelter/medbay/floor2/admissions)
 "jAA" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -19337,13 +19183,11 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/bravo)
 "jIa" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/structure/table/steel_reinforced,
+/obj/machinery/door/window/southleft,
+/obj/item/toy/desk/fan,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "jIb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -19911,11 +19755,10 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/staircase)
 "jWB" = (
-/obj/effect/floor_decal/industrial/loading{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/structure/bed/sofa/r/black,
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
+/area/serenity/shelter/medbay/floor2/admissions)
 "jWO" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -20224,12 +20067,12 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/mining/processing)
 "kfc" = (
-/obj/structure/curtain/open/medical,
-/obj/structure/hygiene/shower{
-	pixel_y = 24
+/obj/structure/closet/wardrobe/medic_white,
+/obj/structure/railing/mapped{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/area/serenity/shelter/medbay/floor2/scrub_room)
 "kfk" = (
 /obj/structure/window/reinforced{
 	dir = 8
@@ -20371,11 +20214,6 @@
 /obj/structure/emergency_dispenser/north,
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/entrance_zone)
-"kjD" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/bed/chair/office/comfy/blue,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "kjH" = (
 /obj/effect/floor_decal/corner/black/line{
 	dir = 4
@@ -20569,11 +20407,14 @@
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/maintenance/safezone)
 "kpF" = (
-/obj/effect/floor_decal/corner/lime/bordercorner{
-	dir = 4
+/obj/machinery/door/airlock/double/glass/medical{
+	initial_access = list("ACCESS_MEDICAL");
+	name = "Medbay";
+	id_tag = "medentry"
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
+/area/serenity/shelter/medbay/floor2/admissions)
 "kpR" = (
 /obj/structure/closet/radiation,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -20684,8 +20525,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/door/fire,
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor3)
 "kuG" = (
 /obj/structure/door/sliding,
@@ -20755,11 +20595,10 @@
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/entrance_zone/elevators)
 "kwE" = (
-/obj/structure/cable/blue{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/structure/table/steel_reinforced,
+/obj/structure/window/reinforced,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "kwO" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers/layer3{
 	dir = 4
@@ -21223,18 +21062,21 @@
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/structure/disposalpipe/segment,
 /obj/structure/cable/blue{
 	icon_state = "2-8"
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/lab_airlock)
 "kKu" = (
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 1
+/obj/effect/floor_decal/corner/grey/full,
+/obj/machinery/alarm{
+	dir = 8
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/structure/cable/blue{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/tiled,
+/area/serenity/shelter/medbay/floor2/admissions)
 "kKQ" = (
 /obj/structure/fission_reactor_lid{
 	pixel_x = -96;
@@ -21346,10 +21188,11 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/cargo)
 "kOl" = (
-/obj/structure/table/steel_reinforced,
-/obj/machinery/door/window/southright,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/obj/structure/cable/blue{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/tiled/dark/textured/corner,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "kOn" = (
 /obj/structure/cable/heavy{
 	icon_state = "4-8"
@@ -21576,10 +21419,9 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/mining/processing)
 "kUN" = (
-/obj/structure/bed/sofa/l/black,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/monotile,
+/obj/effect/floor_decal/corner/grey/full,
+/obj/structure/bed/roller/hydraulic,
+/turf/simulated/floor/tiled,
 /area/serenity/shelter/medbay/floor2/admissions)
 "kUR" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/yellow{
@@ -22433,14 +22275,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/diagnostics_room)
-"lsN" = (
-/obj/structure/bed/roller/hydraulic,
-/obj/structure/sign/directions/infirmary{
-	dir = 8;
-	pixel_y = 32
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
 "lsX" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/monotile,
@@ -22710,9 +22544,12 @@
 /turf/simulated/floor/carpet/red,
 /area/serenity/shelter/admin/operations_cso)
 "lCi" = (
-/obj/structure/disposalpipe/segment,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2)
+/obj/structure/bed/sofa/l/black{
+	dir = 1
+	},
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
+/area/serenity/shelter/medbay/floor2/admissions)
 "lCz" = (
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/lab_airlock)
@@ -22941,7 +22778,6 @@
 /obj/structure/cable/heavy{
 	icon_state = "4-8"
 	},
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/lab_airlock)
 "lJa" = (
@@ -24344,8 +24180,11 @@
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/admin/security)
 "mqI" = (
-/turf/simulated/floor/tiled/steel_ridged,
-/area/serenity)
+/obj/structure/cable/blue{
+	icon_state = "2-8"
+	},
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/medbay/floor2/scrub_room)
 "mqP" = (
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/it_operations/server)
@@ -24450,8 +24289,8 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/bottom)
 "mtT" = (
-/obj/structure/disposalpipe/segment,
 /obj/effect/paint/silver,
+/obj/effect/paint_stripe/green,
 /turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor2/scrub_room)
 "mux" = (
@@ -24824,21 +24663,7 @@
 /turf/simulated/floor/plating,
 /area/serenity/shelter/engineering/service_tunnels)
 "mBz" = (
-/obj/item/clothing/mask/breath/medical,
-/obj/item/clothing/mask/breath/medical,
-/obj/item/clothing/mask/breath/medical,
-/obj/item/clothing/mask/breath/medical,
-/obj/structure/table/steel,
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/medbay/floor3)
 "mBB" = (
 /obj/machinery/button/blast_door{
@@ -25278,9 +25103,13 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_two)
 "mNx" = (
-/obj/structure/railing/mapped,
-/turf/simulated/open,
-/area/serenity/shelter/medbay/floor3)
+/obj/effect/floor_decal/corner/grey/full,
+/obj/structure/door/fire{
+	dir = 2;
+	name = "Staircase"
+	},
+/turf/simulated/floor/tiled,
+/area/serenity/shelter/medbay/floor2/admissions)
 "mNI" = (
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_one)
@@ -26140,10 +25969,20 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/entrance_zone)
 "nlQ" = (
-/obj/structure/stairs/long/west,
-/obj/structure/railing/mapped,
-/turf/simulated/floor/concrete/light_gray,
-/area/serenity/shelter/medbay/floor2/admissions)
+/obj/structure/cable/blue{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/blue{
+	icon_state = "2-8"
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply/layer1{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers/layer3{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/white/monotile,
+/area/serenity/shelter/medbay/floor2)
 "nlR" = (
 /turf/simulated/floor/tiled/dark/textured/half{
 	dir = 1
@@ -26483,18 +26322,6 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/serenity/shelter/habitationdeck/crew)
-"nuG" = (
-/obj/structure/bed/sofa/l/black{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "nvb" = (
 /obj/effect/floor_decal/industrial/fire{
 	dir = 8
@@ -26618,10 +26445,11 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/serenity/shelter/admin/servers)
 "nxy" = (
-/obj/structure/bed/chair/office/comfy/blue{
-	dir = 4
+/obj/effect/floor_decal/corner/grey/full,
+/obj/structure/cable/blue{
+	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/floor/tiled,
 /area/serenity/shelter/medbay/floor2/admissions)
 "nxX" = (
 /obj/structure/cable/yellow{
@@ -26678,13 +26506,10 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/it_operations/server)
 "nzv" = (
-/obj/structure/sign/warning/nosmoking_1{
-	pixel_y = 32
-	},
 /obj/structure/cable/blue{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor3)
 "nzE" = (
 /obj/structure/catwalk,
@@ -27252,10 +27077,6 @@
 	},
 /turf/simulated/floor/carpet/green,
 /area/serenity/shelter/habitationdeck/crew)
-"nMn" = (
-/obj/structure/stairs/long/west,
-/turf/simulated/floor/concrete/light_gray,
-/area/serenity/shelter/medbay/floor2/admissions)
 "nMK" = (
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/yellow,
 /turf/simulated/floor/tiled/dark/monotile,
@@ -27571,17 +27392,10 @@
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/habitationdeck/crew)
 "nUI" = (
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers/layer3{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply/layer1{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/effect/paint/silver,
+/obj/effect/paint_stripe/green,
+/turf/simulated/wall/concrete/nano,
+/area/serenity/shelter/medbay/floor2/admissions)
 "nUM" = (
 /obj/structure/catwalk,
 /obj/structure/railing/mapped,
@@ -28024,9 +27838,9 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/mining/processing)
 "ofj" = (
-/obj/structure/wall_frame/titanium,
-/obj/structure/window/reinforced/full,
-/turf/simulated/floor/tiled/white/monotile,
+/obj/structure/table,
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
 /area/serenity/shelter/medbay/floor2/admissions)
 "ofo" = (
 /obj/effect/floor_decal/industrial/traffic/corner{
@@ -28493,10 +28307,12 @@
 "orc" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 1
+/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/blast/shutters/open{
+	name = "Medbay Lockdown";
+	id_tag = "medbay_lockdown"
 	},
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/medbay/floor3)
 "ord" = (
 /obj/machinery/space_heater,
@@ -28959,18 +28775,6 @@
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/labs/charlie)
-"oEo" = (
-/obj/effect/floor_decal/industrial/loading{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "oEI" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -29221,10 +29025,6 @@
 /obj/structure/window/reinforced/full,
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/habitationdeck/messhall)
-"oMK" = (
-/obj/structure/closet/wardrobe/genetics_white,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/scrub_room)
 "oNh" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red/layer1{
 	dir = 4
@@ -29478,21 +29278,6 @@
 	},
 /turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/habitationdeck/crew)
-"oVq" = (
-/obj/structure/cable/blue{
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/door/fire{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "oVx" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers/layer3,
 /obj/machinery/reagent_temperature/cooler,
@@ -29833,16 +29618,12 @@
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/service_tunnels/heat_exchanger)
 "pdz" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/blue{
-	icon_state = "2-8"
+	icon_state = "1-2"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 10
-	},
-/turf/simulated/floor/concrete/light_gray,
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor2/admissions)
 "pdO" = (
 /obj/effect/floor_decal/corner/yellow/half,
@@ -30377,10 +30158,7 @@
 /area/serenity/shelter/habitationdeck/messhall)
 "prs" = (
 /obj/structure/cable/blue{
-	icon_state = "2-4"
-	},
-/obj/structure/cable/blue{
-	icon_state = "1-2"
+	icon_state = "1-4"
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2)
@@ -30821,14 +30599,6 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/biolab_annex)
-"pCg" = (
-/obj/structure/cable/blue{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/concrete/light_gray,
-/area/serenity/shelter/medbay/floor2/admissions)
 "pCz" = (
 /obj/machinery/atmospherics/pipe/simple/visible/ch4_in{
 	dir = 9
@@ -30989,7 +30759,12 @@
 /area/serenity/shelter/entrance_zone)
 "pHx" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/closet/wardrobe/chemistry_white,
+/obj/structure/cable/blue{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/blue{
+	icon_state = "1-4"
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/scrub_room)
 "pIk" = (
@@ -31620,11 +31395,9 @@
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor_fission)
 "pUE" = (
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/machinery/light/ceiling,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "pUP" = (
 /obj/structure/cable/heavy{
 	icon_state = "1-4"
@@ -32615,11 +32388,10 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/charlie)
 "qov" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/scrub_room)
+/obj/structure/bed/sofa/l/black,
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
+/area/serenity/shelter/medbay/floor2/admissions)
 "qoP" = (
 /obj/structure/table/steel_reinforced,
 /obj/item/taperecorder,
@@ -33223,13 +32995,6 @@
 /obj/effect/catwalk_plated/white,
 /turf/simulated/floor/plating,
 /area/serenity/shelter/labs/biolab_annex)
-"qCm" = (
-/obj/structure/cable/blue{
-	icon_state = "1-4"
-	},
-/obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "qCB" = (
 /obj/effect/floor_decal/corner/lightgrey/full,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -33548,11 +33313,16 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/engineering/atmos)
 "qGS" = (
-/obj/machinery/light/ceiling,
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/white/monotile,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor3)
 "qHt" = (
 /obj/structure/wall_frame/titanium,
@@ -33934,14 +33704,10 @@
 /turf/simulated/floor/tiled/monotile,
 /area/serenity/shelter/entrance_zone)
 "qQX" = (
-/obj/machinery/door/firedoor/autoset,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/obj/effect/floor_decal/corner/grey/full,
+/obj/machinery/light/ceiling,
+/turf/simulated/floor/tiled,
+/area/serenity/shelter/medbay/floor2/admissions)
 "qRi" = (
 /obj/machinery/floodlight,
 /obj/effect/decal/cleanable/dirt,
@@ -33963,12 +33729,11 @@
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/reactor_operations/cavern)
 "qRV" = (
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 8
+/obj/structure/door/fire{
+	dir = 8;
+	name = "Staircase"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/medbay/floor3)
 "qSb" = (
 /obj/structure/fire_sprinkler,
@@ -34017,12 +33782,10 @@
 /turf/simulated/wall/r_wall/prepainted,
 /area/serenity/shelter/engineering/atmos/climatecontrol)
 "qTu" = (
-/obj/structure/disposalpipe/trunk{
-	dir = 8
-	},
-/obj/structure/disposaloutlet,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/scrub_room)
+/obj/structure/table/steel_reinforced,
+/obj/machinery/door/window/southright,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "qTN" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
@@ -34554,8 +34317,7 @@
 	},
 /area/serenity/shelter/engineering/reactor_operations)
 "rgz" = (
-/obj/structure/closet/secure_closet/personal/patient,
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/floor/tiled/white,
 /area/serenity/shelter/medbay/floor2/admissions)
 "rgH" = (
 /obj/effect/floor_decal/corner/lightgrey/full,
@@ -34628,6 +34390,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/paint/silver,
+/obj/effect/paint_stripe/green,
 /turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor2/scrub_room)
 "riC" = (
@@ -34739,10 +34502,11 @@
 /turf/simulated/floor/tiled/dark/herringbone,
 /area/serenity/shelter/brig)
 "rnp" = (
-/obj/structure/cable/blue{
-	icon_state = "1-2"
+/obj/structure/railing/mapped{
+	dir = 4
 	},
-/turf/simulated/floor/tiled/white/monotile,
+/obj/effect/floor_decal/corner/grey/full,
+/turf/simulated/floor/tiled,
 /area/serenity/shelter/medbay/floor2/admissions)
 "rnw" = (
 /obj/machinery/atmospherics/pipe/simple/visible/steam{
@@ -34833,13 +34597,14 @@
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/maintenance/safezone)
 "rpC" = (
-/obj/machinery/door/firedoor/autoset,
-/obj/structure/disposalpipe/segment,
+/obj/effect/paint/silver,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
+/turf/simulated/wall/concrete/nano,
+/area/serenity)
 "rpE" = (
 /obj/random/trash,
 /obj/effect/decal/cleanable/dirt,
@@ -35257,13 +35022,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/tiled/dark/small,
 /area/serenity/shelter/admin/security)
-"ryh" = (
-/obj/machinery/door/firedoor/autoset,
-/obj/structure/cable/heavy{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
 "ryy" = (
 /obj/structure/mopbucket,
 /obj/effect/decal/cleanable/dirt,
@@ -37348,9 +37106,12 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/serenity/shelter/entrance_zone)
 "syz" = (
-/obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/obj/structure/coatrack,
+/obj/machinery/light_switch{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/dark/textured/half,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "syQ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red{
 	dir = 10
@@ -37623,12 +37384,9 @@
 /area/serenity/shelter/entrance_zone)
 "sEV" = (
 /obj/structure/cable/blue{
-	icon_state = "1-8"
-	},
-/obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/floor/tiled/white,
 /area/serenity/shelter/medbay/floor2/admissions)
 "sFk" = (
 /obj/structure/stairs/very_long/north,
@@ -37764,7 +37522,6 @@
 /obj/structure/cable/blue{
 	icon_state = "2-8"
 	},
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/lab_airlock)
 "sJn" = (
@@ -39228,11 +38985,8 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/shelter/engineering/pumps_b)
 "tve" = (
-/obj/structure/disposalpipe/segment/bent{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/lab_airlock)
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "tvf" = (
 /obj/effect/floor_decal/spline/fancy/black/corner{
 	dir = 8
@@ -39809,14 +39563,6 @@
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/serenity/shelter/engineering/reactor_operations)
-"tGD" = (
-/obj/structure/table/steel_reinforced,
-/obj/machinery/door/window/southleft,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "tGM" = (
 /obj/machinery/smartfridge/seeds,
 /obj/effect/floor_decal/corner/grey/mono,
@@ -40272,7 +40018,6 @@
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor_operations)
 "tSf" = (
-/obj/structure/disposalpipe/segment,
 /obj/structure/closet/wardrobe/medic_white,
 /obj/machinery/alarm,
 /turf/simulated/floor/tiled/white/monotile,
@@ -40662,14 +40407,15 @@
 /turf/simulated/floor/wood/walnut,
 /area/serenity/shelter/habitationdeck/crew)
 "ucG" = (
-/obj/structure/disposalpipe/segment,
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
-/obj/effect/floor_decal/corner/lime/border{
-	dir = 1
+/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/blast/shutters/open{
+	name = "Medbay Lockdown";
+	id_tag = "medbay_lockdown"
 	},
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/medbay/floor3)
 "ucH" = (
 /obj/machinery/atmospherics/pipe/simple/visible/ch4_in/layer1{
@@ -41027,6 +40773,9 @@
 /area/serenity/shelter/labs)
 "umU" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable/blue{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/scrub_room)
 "unf" = (
@@ -42520,7 +42269,6 @@
 /obj/machinery/door/blast/regular/open{
 	id_tag = "lab_decont_interior"
 	},
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/lab_airlock)
 "uZM" = (
@@ -42679,15 +42427,6 @@
 	},
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor)
-"vds" = (
-/obj/structure/sign/warning/nosmoking_1{
-	pixel_y = 32
-	},
-/obj/structure/cable/blue{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor3)
 "vdz" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
 /obj/effect/floor_decal/corner/beige/diagonal,
@@ -42965,8 +42704,9 @@
 /area/serenity/shelter/it_operations/faid)
 "vjT" = (
 /obj/effect/paint/silver,
+/obj/effect/paint_stripe/green,
 /turf/simulated/wall/concrete/nano,
-/area/serenity/shelter/medbay/floor2/scrub_room)
+/area/serenity/shelter/medbay/floor2/admission_office)
 "vjY" = (
 /obj/structure/table/steel,
 /obj/machinery/forensic/microscope,
@@ -44140,14 +43880,9 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/habitationdeck/messhall)
 "vOV" = (
-/obj/structure/door/sliding/opaque,
-/obj/structure/cable/blue{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/obj/structure/bed/chair/office/comfy/blue,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "vOY" = (
 /obj/effect/floor_decal/corner/white/mono{
 	color = "#2A91C9"
@@ -44537,13 +44272,6 @@
 /obj/structure/closet/secure_closet/warden,
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/admin/security)
-"wbk" = (
-/obj/structure/railing/mapped,
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "wbl" = (
 /obj/structure/table/steel,
 /obj/machinery/button/blast_door{
@@ -44844,13 +44572,10 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/diagnostics_room)
 "wig" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
+/obj/turbolift_map_holder/serenity/med_staff_elevator{
+	lift_size_x = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white/monotile,
+/turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/medbay/floor2/admissions)
 "wik" = (
 /obj/structure/cable/heavy{
@@ -45205,11 +44930,9 @@
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/engineering/reactor_operations)
 "wpo" = (
-/obj/structure/disposalpipe/segment/bent{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/scrub_room)
+/obj/structure/closet/secure_closet/personal/patient,
+/turf/simulated/floor/tiled/white,
+/area/serenity/shelter/medbay/floor2/admissions)
 "wpw" = (
 /obj/machinery/alarm{
 	dir = 8
@@ -45250,9 +44973,11 @@
 /turf/simulated/floor/tiled/dark/textured/monotile,
 /area/serenity/shelter/engineering/electrical/substation)
 "wpZ" = (
-/obj/structure/bed/roller/hydraulic,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/obj/structure/wall_frame/titanium,
+/obj/structure/window/reinforced/full,
+/obj/effect/paint_stripe/green,
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "wqe" = (
 /obj/structure/closet/crate/trashcart,
 /obj/effect/decal/cleanable/dirt,
@@ -45582,11 +45307,6 @@
 /obj/machinery/light/ceiling,
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/charlie)
-"wxY" = (
-/obj/structure/closet/secure_closet/personal/patient,
-/obj/machinery/alarm,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "wyi" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red,
 /obj/structure/railing/mapped,
@@ -45792,12 +45512,14 @@
 /turf/simulated/floor/concrete/light_gray,
 /area/serenity/shelter/engineering/reactor_operations)
 "wDS" = (
-/obj/structure/sign/directions/infirmary{
-	dir = 8;
-	pixel_y = 32
-	},
 /obj/structure/cable/blue{
 	icon_state = "4-8"
+	},
+/obj/structure/cable/blue{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/apc{
+	dir = 1
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor3)
@@ -46087,15 +45809,12 @@
 /turf/simulated/floor/grass,
 /area/serenity/shelter/labs/biodome)
 "wMW" = (
-/obj/structure/railing/mapped{
-	dir = 4
-	},
 /obj/structure/cable/blue{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/concrete/light_gray,
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor2/admissions)
 "wNm" = (
 /obj/structure/table/steel,
@@ -46532,8 +46251,13 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/security)
 "wYv" = (
-/obj/machinery/light/ceiling,
-/turf/simulated/floor/tiled/white/monotile,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/wall/concrete/nano,
 /area/serenity/shelter/medbay/floor3)
 "wYD" = (
 /obj/structure/door/sliding/opaque{
@@ -47127,11 +46851,10 @@
 /turf/simulated/floor/concrete/gray,
 /area/serenity/maintenance/sublevel_one)
 "xmW" = (
-/obj/structure/cable/blue{
-	icon_state = "4-8"
+/turf/simulated/floor/tiled/dark/textured/half{
+	dir = 1
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/area/serenity/shelter/medbay/floor2/admission_office)
 "xna" = (
 /obj/machinery/light/small,
 /obj/effect/decal/cleanable/dirt,
@@ -47722,11 +47445,12 @@
 /turf/simulated/floor/tiled/dark/small,
 /area/serenity/shelter/admin/security)
 "xDQ" = (
-/obj/structure/sign/warning/nosmoking_1{
-	pixel_y = 32
+/obj/structure/door/sliding/opaque,
+/obj/structure/cable/blue{
+	icon_state = "1-2"
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
+/turf/simulated/floor/tiled/dark/textured,
+/area/serenity/shelter/medbay/floor2/admission_office)
 "xDY" = (
 /obj/structure/table,
 /obj/effect/decal/cleanable/dirt,
@@ -47755,16 +47479,6 @@
 /obj/structure/table/steel_reinforced,
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/engineering/reactor_operations/reactormonitoring)
-"xEs" = (
-/obj/structure/table/steel_reinforced,
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
-/obj/item/paper_bin,
-/obj/item/pen,
-/obj/machinery/alarm,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "xEz" = (
 /obj/machinery/button/blast_door{
 	id_tag = "atmospurge";
@@ -48074,11 +47788,11 @@
 /turf/exterior/surface,
 /area/surface)
 "xLG" = (
-/obj/structure/disposalpipe/segment/bent{
-	dir = 2
+/obj/machinery/light/ceiling{
+	dir = 4
 	},
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2)
+/turf/simulated/floor/tiled/white,
+/area/serenity/shelter/medbay/floor2/admissions)
 "xLH" = (
 /obj/structure/closet/wardrobe/medic_white,
 /obj/structure/window/reinforced{
@@ -48398,10 +48112,6 @@
 /obj/effect/floor_decal/corner/lightgrey/full,
 /turf/simulated/floor/tiled/white,
 /area/serenity/shelter/habitationdeck/kitchen)
-"xRR" = (
-/obj/structure/table/steel_reinforced,
-/turf/simulated/floor/tiled/white/monotile,
-/area/serenity/shelter/medbay/floor2/admissions)
 "xRY" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -48491,8 +48201,11 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/serenity/shelter/entrance_zone)
 "xSK" = (
-/obj/structure/bed/sofa/r/black,
-/turf/simulated/floor/tiled/white/monotile,
+/obj/effect/floor_decal/corner/grey/full,
+/obj/structure/flora/pottedplant/flower{
+	pixel_x = -8
+	},
+/turf/simulated/floor/tiled,
 /area/serenity/shelter/medbay/floor2/admissions)
 "xST" = (
 /obj/machinery/atmospherics/unary/freezer{
@@ -49009,11 +48722,12 @@
 /turf/simulated/open,
 /area/serenity/shelter/engineering/reactor)
 "yhN" = (
-/obj/effect/floor_decal/industrial/loading{
-	dir = 8
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers/layer3{
+	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply/layer1{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor3)
 "yhO" = (
@@ -355587,10 +355301,10 @@ ovR
 aYO
 fie
 fLh
-kra
-kra
-kra
-kra
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -355781,10 +355495,10 @@ jRo
 dGi
 iFc
 fLh
-rgz
-cyI
-rgz
-kra
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -355975,10 +355689,10 @@ reK
 wdh
 dXB
 fLh
-rgz
-syz
-rgz
-kra
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -356169,10 +355883,10 @@ qsy
 hfh
 lok
 fLh
-rgz
-cyI
-rgz
-kra
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -356363,15 +356077,15 @@ iWn
 vJT
 fLh
 fLh
-wxY
-cyI
-rgz
-kra
-kra
-kra
-kra
-kra
-kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -356556,16 +356270,16 @@ cbW
 aPv
 aPv
 kra
-kfc
-cyI
-cyI
-cyI
-kra
-epn
-cyI
-wpZ
-wpZ
-kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -356748,18 +356462,18 @@ nZp
 ltN
 gCk
 prs
-iVm
-cII
-rnp
-rnp
-iVZ
-rnp
-cII
-sEV
-rnp
-qCm
-cyI
+aPv
 kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -356942,18 +356656,18 @@ rOe
 rtV
 kQw
 jhg
-fSN
-bQO
-bQO
-bQO
-bQO
-bQO
-bQO
-bQO
-kUN
-akB
-bfr
+aPv
 kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -357138,16 +356852,16 @@ aPv
 cbW
 aPv
 kra
-ofj
-ofj
-ofj
-ofj
-kra
-xDQ
-xSK
-xmW
-nuG
-kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -357332,16 +357046,16 @@ aPv
 cbW
 aPv
 kra
-epn
-cyI
-cyI
-xRR
-dlE
-cyI
-cyI
-xmW
-wig
-kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -357524,18 +357238,18 @@ qcE
 ltN
 pGg
 cgZ
-cdX
-vOV
-gTU
-bUS
-bUS
-kjD
-tGD
-wbk
-aAf
-xmW
-jha
+aPv
 kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -357720,16 +357434,16 @@ kai
 dIj
 aPv
 kra
-xEs
-cyI
-syz
-cyI
-kOl
-gTQ
-xSK
-xmW
-nuG
-kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -357914,16 +357628,16 @@ aPv
 cbW
 aPv
 kra
-hNX
-nxy
-cyI
-cyI
-ofj
-gTQ
-cyI
 cwP
-wig
-kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -358108,16 +357822,16 @@ aPv
 cbW
 aPv
 kra
-hNX
-xRR
-xRR
-cyI
-ofj
-dNL
-cyI
-xmW
-wig
-kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -358303,15 +358017,15 @@ cbW
 aPv
 kra
 kra
-kra
-kra
-kra
-kra
-kra
-kra
-awY
-wig
-kra
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -358497,15 +358211,15 @@ cbW
 aPv
 aPv
 smZ
-mqI
-mqI
-mqI
-mqI
-jjU
-kra
-auO
-oEo
-kra
+vND
+vND
+vND
+vND
+vND
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -358691,15 +358405,15 @@ cIN
 aPv
 aPv
 smZ
-mqI
-mqI
-mqI
-mqI
-mqI
-cyI
-xmW
-wig
-kra
+vND
+vND
+vND
+vND
+vND
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -358885,15 +358599,15 @@ cbW
 aPv
 aPv
 smZ
-mqI
-mqI
-mqI
-mqI
-mqI
-cyI
-xmW
-wig
-kra
+vND
+vND
+vND
+vND
+vND
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -359079,15 +358793,15 @@ qUk
 aPv
 aPv
 smZ
-mqI
-mqI
-mqI
-mqI
-mqI
-kra
-bec
-eiX
-kra
+vND
+vND
+vND
+vND
+vND
+cwP
+cwP
+cwP
+cwP
 vND
 vND
 vND
@@ -359273,20 +358987,20 @@ tLd
 vud
 aPv
 smZ
-smZ
-smZ
-smZ
-smZ
-smZ
-kra
-kra
-oVq
-kra
-rlD
-rlD
-rlD
-rlD
-rlD
+vND
+vND
+vND
+vND
+vND
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
+cwP
 vND
 onY
 ubY
@@ -359463,20 +359177,20 @@ gkG
 gkG
 gkG
 fZP
-cbW
-qcj
-aPv
-smZ
-mqI
-mqI
-mqI
-mqI
+nlQ
+auO
+gTQ
+rpC
 fvY
-kra
-oTv
+fvY
+fvY
+fvY
+fvY
 pdz
-pCg
-pCg
+pdz
+pdz
+wMW
+wMW
 wMW
 wMW
 jtl
@@ -359661,19 +359375,19 @@ cbW
 qcj
 aPv
 smZ
-mqI
-mqI
-mqI
-mqI
-mqI
-kra
+wWF
+wWF
+wWF
+wWF
+wWF
+rlD
+rlD
+rlD
 oTv
 oTv
 oTv
-fXM
-nMn
-nlQ
 oTv
+wig
 rlD
 vND
 onY
@@ -359855,18 +359569,18 @@ rst
 qcj
 aPv
 smZ
-mqI
-mqI
-mqI
-mqI
-mqI
-kra
+wWF
+wWF
+wWF
+wWF
+wWF
+rlD
+rlD
+rlD
 oTv
 oTv
 oTv
-fXM
 oTv
-fXM
 oTv
 rlD
 wWF
@@ -360049,18 +359763,18 @@ vdf
 cvm
 qxK
 smZ
-mqI
-mqI
-mqI
-mqI
-mqI
-kra
-jAr
-jnt
+wWF
+wWF
+wWF
+wWF
+wWF
+rlD
+rlD
+rlD
 oTv
 oTv
 oTv
-jnt
+oTv
 oTv
 rlD
 moC
@@ -360243,19 +359957,19 @@ cbW
 qcj
 aPv
 smZ
-mqI
-mqI
-mqI
-mqI
-mqI
-kra
+wWF
+wWF
+wWF
+wWF
+wWF
 rlD
 rlD
 rlD
-rlD
-rlD
-rlD
-rlD
+oTv
+oTv
+oTv
+oTv
+oTv
 sOv
 tvj
 onY
@@ -360437,19 +360151,19 @@ cbW
 qcj
 aPv
 smZ
-mqI
-mqI
-mqI
-mqI
-mqI
-smZ
-vND
-vND
-vND
-vND
-vND
-vND
-vND
+wWF
+wWF
+wWF
+wWF
+wWF
+wWF
+wWF
+wWF
+nWZ
+nWZ
+nWZ
+nWZ
+nWZ
 wuy
 pUP
 onY
@@ -360630,21 +360344,21 @@ fZP
 cbW
 qcj
 aPv
+mtT
+mtT
+mtT
+mtT
 vjT
 vjT
-fRH
-fRH
-fRH
 vjT
 vjT
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-qMP
+vjT
+nUI
+dlE
+dlE
+dlE
+nUI
+nUI
 xPR
 xPd
 vND
@@ -360827,18 +360541,18 @@ aPv
 koc
 uFI
 fRH
-fRH
-fRH
-fRH
-vjT
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-qMP
+fil
+xDQ
+kOl
+cII
+xmW
+cHQ
+qov
+dlE
+qQX
+dlE
+fXM
+nUI
 xPR
 xPd
 vND
@@ -361020,19 +360734,19 @@ qcj
 aPv
 cLW
 pXm
-fRH
 uaF
-fRH
-fRH
+iJh
 vjT
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-qMP
+syz
+pUE
+tve
+cHQ
+jWB
+dlE
+dlE
+dlE
+lCi
+nUI
 xPR
 xPd
 vND
@@ -361216,17 +360930,17 @@ riy
 fqS
 umU
 pHx
-umU
+cjC
 cnH
-vjT
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-qMP
+tve
+tve
+jIa
+bQO
+dlE
+hNX
+dlE
+ofj
+nUI
 xPR
 xPd
 xPd
@@ -361404,23 +361118,23 @@ aPv
 aPv
 aPv
 aPv
-xLG
-lCi
+aPv
+aPv
 mtT
 tSf
-wpo
-oMK
 fRH
-fRH
-vjT
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-qMP
+iJh
+wpZ
+bfr
+pUE
+vOV
+qTu
+rnp
+hNX
+hNX
+hNX
+ofj
+nUI
 xPR
 orQ
 orQ
@@ -361600,21 +361314,21 @@ aPv
 aPv
 aPv
 aPv
-vjT
+mtT
 wWf
-qov
+fRH
 iJh
-fRH
-fRH
 vjT
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-qMP
+jha
+akB
+jnt
+kwE
+qov
+dlE
+hNX
+dlE
+fXM
+nUI
 rEg
 hnJ
 hnJ
@@ -361794,21 +361508,21 @@ gkG
 gkG
 gkG
 gkG
-vjT
-vjT
-qov
+mtT
+kfc
 fRH
-fRH
-fRH
+iJh
 vjT
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-qMP
+cHQ
+cHQ
+cHQ
+vjT
+jWB
+dlE
+dlE
+dlE
+lCi
+nUI
 qMP
 qMP
 qMP
@@ -361988,24 +361702,24 @@ vND
 vND
 vND
 vND
-vND
-vjT
-qTu
-fRH
-fRH
-fRH
-vjT
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
+mtT
+wWf
+uaF
+iJh
+hCv
+rgz
+xLG
+rgz
+kpF
+dlE
+dlE
+qQX
+dlE
+xSK
+mNx
+oTv
+oTv
+oTv
 qMP
 vFk
 vFk
@@ -362182,24 +361896,24 @@ vND
 vND
 vND
 vND
-vND
-vjT
-vjT
-vjT
-vjT
-vjT
-vjT
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
+mtT
+wWf
+fRH
+mqI
+sEV
+sEV
+sEV
+sEV
+nxy
+kKu
+eGr
+kUN
+kUN
+iSr
+nUI
+aAf
+gSA
+oTv
 qMP
 vFk
 vFk
@@ -362376,24 +362090,24 @@ vND
 vND
 vND
 vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
-vND
+mtT
+mtT
+mtT
+mtT
+nUI
+wpo
+wpo
+wpo
+nUI
+nUI
+nUI
+nUI
+nUI
+nUI
+nUI
+rlD
+rlD
+rlD
 qMP
 vFk
 vFk
@@ -362574,11 +362288,11 @@ vND
 vND
 vND
 vND
-vND
-vND
-vND
-vND
-vND
+nUI
+nUI
+nUI
+nUI
+nUI
 vND
 vND
 vND
@@ -395746,15 +395460,15 @@ lPD
 sYl
 nmk
 hNb
-xuH
-xuH
-xuH
-xuH
-xuH
 riS
-tBQ
-tBQ
-tBQ
+riS
+riS
+riS
+riS
+riS
+riS
+riS
+riS
 riS
 viM
 sBd
@@ -395940,15 +395654,15 @@ iyI
 mtJ
 iXB
 hNb
-xuH
-xuH
-xuH
-xuH
-xuH
-tBQ
-tBQ
-jWB
-tBQ
+riS
+riS
+riS
+riS
+riS
+riS
+riS
+riS
+riS
 riS
 kyE
 qta
@@ -396134,15 +395848,15 @@ gbZ
 thL
 ovd
 hNb
-xuH
-xuH
-xuH
-xuH
-xuH
-tBQ
-pUE
-imS
-kpF
+riS
+riS
+riS
+riS
+riS
+riS
+riS
+riS
+riS
 riS
 tGM
 bue
@@ -396328,15 +396042,15 @@ cDj
 ejY
 sXi
 hNb
-xuH
-xuH
-xuH
-xuH
-xuH
 riS
-tBQ
-tBQ
-kKu
+riS
+riS
+riS
+riS
+riS
+riS
+riS
+riS
 riS
 ylz
 ylz
@@ -396528,9 +396242,9 @@ riS
 riS
 riS
 riS
-lsN
-tBQ
-kKu
+riS
+riS
+riS
 riS
 riS
 riS
@@ -396716,18 +396430,18 @@ gTY
 rKB
 kYx
 riS
-xuH
-xuH
-xuH
-xuH
-xuH
+riS
+riS
+riS
+riS
+riS
 riS
 nzv
 qGS
 fAe
 kuy
-cHQ
-cjC
+kuy
+kuy
 eYQ
 riS
 pAR
@@ -396910,18 +396624,18 @@ sdV
 wvr
 qxT
 riS
-xuH
-xuH
-xuH
-xuH
-xuH
 riS
-kwE
-tBQ
-eGr
 riS
+riS
+riS
+riS
+riS
+gXO
+wYv
 xuH
-mNx
+xuH
+xuH
+xuH
 xuH
 riS
 pAR
@@ -397104,16 +396818,16 @@ eLL
 aEk
 mCD
 riS
-xuH
-xuH
-xuH
-xuH
-xuH
 riS
-kwE
-nsQ
-eGr
 riS
+riS
+riS
+riS
+riS
+gXO
+wYv
+xuH
+xuH
 xuH
 xuH
 xuH
@@ -397298,16 +397012,16 @@ bqw
 rKB
 kYx
 riS
-xuH
-xuH
-xuH
-xuH
-xuH
 riS
-evq
-tBQ
-eGr
 riS
+riS
+riS
+riS
+riS
+gXO
+wYv
+xuH
+xuH
 xuH
 xuH
 xuH
@@ -397492,19 +397206,19 @@ bqw
 rKB
 kYx
 riS
-xuH
-xuH
-xuH
-xuH
-xuH
+riS
+riS
+riS
+riS
+riS
 riS
 gXO
-tBQ
-eGr
-riS
-riS
-riS
-riS
+wYv
+xuH
+xuH
+xuH
+xuH
+xuH
 riS
 pAR
 eBR
@@ -397686,20 +397400,20 @@ bqw
 rKB
 kYx
 riS
+riS
+riS
+riS
+riS
+riS
+riS
+gXO
+wYv
 xuH
 xuH
 xuH
 xuH
 xuH
 riS
-jzu
-tBQ
-mBz
-riS
-vND
-vND
-vND
-vND
 pAR
 pAR
 pAR
@@ -397881,17 +397595,17 @@ rKB
 kYx
 riS
 riS
-tBQ
-tBQ
-tBQ
 riS
 riS
-vds
+riS
+riS
+riS
+gXO
 wYv
-gqf
 riS
-riS
-riS
+tBQ
+tBQ
+tBQ
 riS
 riS
 riS
@@ -398081,13 +397795,13 @@ tBQ
 tBQ
 riS
 wDS
+gqf
 tBQ
-eGr
-pnz
-csI
+nsQ
+nsQ
+nsQ
+tBQ
 riS
-ilW
-kKu
 tBQ
 tBQ
 tBQ
@@ -398275,26 +397989,26 @@ ski
 ski
 bZR
 hbv
+iVZ
 ski
-fil
 ski
 ski
-rpC
-hCv
+ski
+ski
 ucG
-hCv
-gSA
-gSA
-gSA
-gSA
+ski
+ski
+ski
+ski
+ski
 fDb
-gSA
+ski
 uZi
 sJe
 kKd
 diJ
 lIL
-tve
+lCz
 vFy
 niT
 gxJ
@@ -398470,11 +398184,11 @@ csq
 lqd
 tFQ
 yhN
-nUI
-qRV
-qRV
-qQX
-jIa
+csq
+csq
+csq
+nul
+nul
 orc
 nul
 csq
@@ -398667,9 +398381,9 @@ fgM
 qlA
 qlA
 qlA
-ryh
 qlA
 qlA
+cdX
 qlA
 qlA
 qlA
@@ -398861,9 +398575,9 @@ rho
 tBQ
 tBQ
 tBQ
-riS
-iSr
+pnH
 tBQ
+riS
 tBQ
 nQD
 tBQ
@@ -399056,7 +398770,7 @@ qjD
 tBQ
 dtt
 riS
-riS
+qRV
 riS
 riS
 riS
@@ -399250,12 +398964,12 @@ tBQ
 tBQ
 pnz
 riS
-vND
-vND
-vND
-wWF
-wWF
-wWF
+mBz
+mBz
+xuH
+xuH
+xuH
+riS
 mOI
 dsI
 prG
@@ -399444,12 +399158,12 @@ cUZ
 xzd
 qrd
 riS
-vND
-vND
-vND
-wWF
-wWF
-wWF
+mBz
+mBz
+xuH
+xuH
+xuH
+riS
 mOI
 wNm
 prG
@@ -399638,12 +399352,12 @@ riS
 riS
 riS
 riS
-vND
-vND
-vND
-wWF
-wWF
-wWF
+riS
+riS
+riS
+riS
+riS
+riS
 mOI
 nwM
 gkq
