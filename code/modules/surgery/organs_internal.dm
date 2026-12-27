@@ -427,6 +427,7 @@
 /decl/surgery_step/internal/pneumothorax/end_step(mob/living/user, mob/living/target, target_zone, obj/item/tool)
 	var/obj/item/organ/internal/lungs/lungs = GET_INTERNAL_ORGAN(target, BP_LUNGS)
 	lungs.ruptured = FALSE
+	lungs.update_skill_effects()
 	if(lungs.chest_tube)
 		lungs.chest_tube.forceMove(target.loc)
 		lungs.chest_tube = null

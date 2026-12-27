@@ -92,6 +92,7 @@
 /obj/item/organ/internal/lungs/update_skill_effects()
 	if(owner)
 		tidal_volume = initial(tidal_volume) * owner.get_skill_value(SKILL_FITNESS)
+		tidal_volume /= 1 + ruptured
 
 /obj/item/organ/internal/lungs/proc/can_drown()
 	return (is_broken() || !has_gills)
@@ -164,6 +165,7 @@
 	if(istype(parent))
 		owner.custom_pain("You feel a stabbing pain in your [parent.name]!", 500, affecting = parent)
 	ruptured = TRUE
+	update_skill_effects()
 
 //exposure to extreme pressures can rupture lungs
 /obj/item/organ/internal/lungs/proc/check_rupturing(breath_pressure)
@@ -195,7 +197,7 @@
 //How much oxygen do the lungs absorb
 #define OXYGEN_ABSORPTION(damage, max_damage) (1 - damage / max_damage) * 0.25
 //oxygen volume = 1641ml per mole
-#define OXYGEN_PRODUCED(inhaling_gas_moles, breath_rate, inhale_efficiency, ruptured) ((inhaling_gas_moles * 1641 * breath_rate * inhale_efficiency / (ruptured + 1)) - (0.015 * breath_rate**2))
+#define OXYGEN_PRODUCED(inhaling_gas_moles, breath_rate, inhale_efficiency) ((inhaling_gas_moles * 1641 * breath_rate * inhale_efficiency) - (0.015 * breath_rate**2))
 //How much hemoglobin can be saturated every 2 seconds in the body.
 #define MAX_OXYGEN_DELTA(mcv, max_oxygen_content) (((mcv / NORMAL_MCV) * max_oxygen_content) / 30)
 
@@ -279,7 +281,7 @@
 	var/failed_breath = failed_inhale || failed_exhale
 
 	if(!failed_breath || forced)
-		owner.add_oxygen(min(OXYGEN_PRODUCED(inhaling_gas_moles, breath_rate, inhale_efficiency, ruptured) * OXYGEN_ABSORPTION(damage, max_damage), MAX_OXYGEN_DELTA(owner.mcv, owner.normal_oxygen_capacity)))
+		owner.add_oxygen(min(OXYGEN_PRODUCED(inhaling_gas_moles, breath_rate, inhale_efficiency) * OXYGEN_ABSORPTION(damage, max_damage), MAX_OXYGEN_DELTA(owner.mcv, owner.normal_oxygen_capacity)))
 		last_successful_breath = world.time
 		owner.adjustOxyLoss(-5 * inhale_efficiency)
 		oxygen_starve(inhaling_ratio * -10)

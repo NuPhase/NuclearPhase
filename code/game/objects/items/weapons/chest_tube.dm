@@ -31,6 +31,7 @@
 		M.custom_pain("You are stabbed in the ribs!", 400, 0, affecting)
 	else
 		lungs.ruptured = TRUE
+		lungs.update_skill_effects()
 		M.visible_message(SPAN_DANGER("[user] installs a [src] into [M]'s chest. Something pops inside of it!"))
 		var/obj/item/organ/external/chest/chest = GET_EXTERNAL_ORGAN(M, BP_CHEST)
 		user.drop_from_inventory(src, M.loc)
