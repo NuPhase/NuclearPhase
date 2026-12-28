@@ -26,8 +26,8 @@
 	max_damage = 80
 	min_broken_damage = 60
 	min_bruised_damage = 30
-	oxygen_deprivation_tick = 1
-	oxygen_deprivation_damage = 0.2
+	oxygen_deprivation_tick = 0.88 // 3 minutes
+	oxygen_deprivation_damage = 0.33 // 8 minutes to full death. 11 in total
 
 /obj/item/organ/internal/brain/getToxLoss()
 	return 0
