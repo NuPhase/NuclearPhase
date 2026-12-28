@@ -266,7 +266,7 @@ var/global/list/_client_preferences_by_type
 	options = list(PREF_SHOW, PREF_HIDE)
 
 /datum/client_preference/russian_translation
-	description = "Russian Translation"
+	description = "EN > RU Translation"
 	key = "RUSSIAN_TRANSLATION"
 	options = list(PREF_NO, PREF_YES)
 
