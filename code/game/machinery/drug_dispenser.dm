@@ -48,13 +48,12 @@
 	. = ..()
 
 /obj/machinery/drug_dispenser/proc/put_in_storage(obj/item/I, mob/user)
-	switch(I.type)
-		if(/obj/item/chems/syringe)
-			syringes_in_storage++
-		if(/obj/item/chems/glass/beaker/vial)
-			syringes_in_storage++
-		if(/obj/item/chems/ivbag)
-			iv_packs_in_storage++
+	if(istype(I, /obj/item/chems/syringe))
+		syringes_in_storage++
+	else if(istype(I, /obj/item/chems/glass/beaker/vial))
+		vials_in_storage++
+	else if(istype(I, /obj/item/chems/ivbag))
+		iv_packs_in_storage++
 	if(I.reagents)
 		for(var/mat_type in I.reagents.reagent_volumes)
 			reagent_volumes[mat_type] += I.reagents.reagent_volumes[mat_type]
