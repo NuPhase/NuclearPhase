@@ -1,4 +1,4 @@
-#define DEFAULT_HUNGER_FACTOR 0.05 // Factor of how fast mob nutrition decreases
+#define DEFAULT_HUNGER_FACTOR 0.025 // Factor of how fast mob nutrition decreases
 #define DEFAULT_THIRST_FACTOR 0.03 // Factor of how fast mob hydration decreases
 
 #define XENOMORPH_HUNGER_FACTOR 0.09 // Larger
