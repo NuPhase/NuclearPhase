@@ -13,6 +13,7 @@ type InputData = {
   saturation: number;
   rhythm: string;
   breath_rate: number;
+  etco2: number;
   tpvr: number;
   mcv: number;
   pulse_alarm: number;
@@ -118,7 +119,7 @@ const MainTab = (props: any) => {
                 RR: <AnimatedNumber value={data.breath_rate}></AnimatedNumber>/m
               </Box>
               <Box>
-                Temp: {toFixed(data.bodytemperature-273.15, 1)}C
+                Temp: {toFixed(data.bodytemperature-273.15, 1)}C     EtCO2: {toFixed(data.etco2, 1)}mmHg
               </Box>
             </Flex.Item>
             <Flex.Item width="70%">

@@ -91,7 +91,7 @@
 
 /obj/item/organ/internal/lungs/update_skill_effects()
 	if(owner)
-		tidal_volume = initial(tidal_volume) * owner.get_skill_value(SKILL_FITNESS)
+		tidal_volume = initial(tidal_volume) + (owner.get_skill_value(SKILL_FITNESS) * 110)
 		tidal_volume /= 1 + ruptured
 
 /obj/item/organ/internal/lungs/proc/can_drown()
@@ -201,6 +201,8 @@
 //How much hemoglobin can be saturated every 2 seconds in the body.
 #define MAX_OXYGEN_DELTA(mcv, max_oxygen_content) (((mcv / NORMAL_MCV) * max_oxygen_content) / 30)
 
+#define CO2_EXPELLED(tidal_volume, breath_rate, co2_coef) (tidal_volume * breath_rate * co2_coef * 0.0025)
+
 /obj/item/organ/internal/lungs/proc/handle_breath(datum/gas_mixture/breath, var/forced, var/forced_breath_rate = 0)
 
 	if(!owner)
@@ -282,6 +284,9 @@
 
 	if(!failed_breath || forced)
 		owner.add_oxygen(min(OXYGEN_PRODUCED(inhaling_gas_moles, breath_rate, inhale_efficiency) * OXYGEN_ABSORPTION(damage, max_damage), MAX_OXYGEN_DELTA(owner.mcv, owner.normal_oxygen_capacity)))
+		var/expelled_co2 = CO2_EXPELLED(tidal_volume, breath_rate, owner.co2_amount / owner.max_co2)
+		owner.co2_amount = max(0, owner.co2_amount - expelled_co2)
+		owner.etco2 = (expelled_co2 / tidal_volume) * 713
 		last_successful_breath = world.time
 		owner.adjustOxyLoss(-5 * inhale_efficiency)
 		oxygen_starve(inhaling_ratio * -10)
@@ -299,6 +304,7 @@
 #undef OXYGEN_ABSORPTION
 #undef OXYGEN_PRODUCED
 #undef MAX_OXYGEN_DELTA
+#undef CO2_EXPELLED
 
 /obj/item/organ/internal/lungs/proc/get_breathing_sound(obj/item/clothing/mask/mask, efficiency)
 	if(!mask || !(mask.item_flags & ITEM_FLAG_AIRTIGHT))
@@ -329,7 +335,8 @@
 	breath_rate -= oxygen_deprivation * 1.65
 	var/breath_rate_deficit = 1 - owner.get_blood_saturation()
 	if(breath_rate_deficit > 0)
-		breath_rate += min(30, (breath_rate_deficit * 100)**1.35)
+		breath_rate += breath_rate_deficit * 20
+	breath_rate += (owner.co2_amount - owner.normal_co2_amount) * 0.1
 	breath_rate = Clamp(breath_rate, 0, 61)
 
 /obj/item/organ/internal/lungs/proc/handle_failed_breath()

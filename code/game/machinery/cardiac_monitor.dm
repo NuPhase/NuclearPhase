@@ -453,8 +453,10 @@
 
 	if(L)
 		data["breath_rate"] = round(L.breath_rate, 1)
+		data["etco2"] = attached.etco2
 	else
 		data["breath_rate"] = 0
+		data["etco2"] = 0
 
 	return data
 

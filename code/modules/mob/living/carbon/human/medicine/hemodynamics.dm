@@ -8,6 +8,8 @@
 {P.S. молиться на адрес 1650, avenue Cedar Montreal, Quebec H3G 1A4}
 */
 
+#define CO2_PER_02 0.8
+
 /mob/living/carbon/human
 	var/bpm = 60
 	var/rand_seed_hemodynamics = 1 // 0.95-1.05
@@ -18,11 +20,21 @@
 	var/meanpressure = 100
 	var/mcv = DEFAULT_MCV //Minute Circulation Volume
 	var/tpvr = 279 //Total Peripherial Vascular Resistance
+
 	var/max_oxygen_capacity = 1450
 	var/normal_oxygen_capacity = 1040
 	var/oxygen_amount = 1200
 	var/available_oxygen = 100 // The amount of oxygen available to organs in the current tick.
 	var/oxygen_demand = 0 // The amount of oxygen consumed in the last tick
+
+	var/co2_amount = 480
+	var/normal_co2_amount = 480
+	var/max_co2 = 900
+	var/etco2 = 13 // partial pressure of CO2 on exhalation
+
+	var/blood_ph = 7.4
+	var/hco3 = 24 //bicarbonate
+
 	var/add_mcv = 0
 	var/blood_perfusion = 1
 	var/systemic_oxygen_saturation = 1 // 0-1, basically reversed oxygen deprivation but for the entire body
@@ -33,6 +45,8 @@
 /mob/living/carbon/human/proc/get_cardiac_output()
 	var/obj/item/organ/internal/heart/heart = get_organ(BP_HEART, /obj/item/organ/internal/heart)
 	. = heart?.cardiac_output
+	if(blood_ph < 7.3)
+		. *= 1 - ((7.3 - blood_ph)*0.6)
 
 /mob/living/carbon/human/proc/get_blood_saturation()
 	if(stat == DEAD)
@@ -52,7 +66,7 @@
 		systemic_oxygen_saturation -= 0.05
 	systemic_oxygen_saturation = min(1, systemic_oxygen_saturation)
 
-#define MCV_COEF(mcv, metabolic_coefficient) mcv / NORMAL_MCV * metabolic_coefficient
+#define MCV_COEF(mcv, metabolic_coefficient) ((mcv / NORMAL_MCV) * metabolic_coefficient)
 
 /mob/living/carbon/human/proc/get_blood_perfusion()
 	return blood_perfusion
@@ -103,6 +117,12 @@
 	tpvr += LAZYACCESS0(chem_effects, CE_PRESSURE) //medication effects
 	tpvr -= getToxLoss() * 0.203 //toxicity dilates vessels
 	tpvr *= systemic_oxygen_saturation //vasoconstriction depends on muscles, muscles need oxygen
+	var/ph_factor = 1
+	if(blood_ph < 7.35)
+		ph_factor = 1.0 - ((7.35 - blood_ph)*0.35)
+	else if(blood_ph > 7.45)
+		ph_factor = 1.0 + ((blood_ph - 7.45)*0.25)
+	tpvr *= ph_factor
 	tpvr = clamp(tpvr, TPVR_MIN, TPVR_MAX) //static friction and elasticity flatline
 
 	var/bpmd = ccp * 0.109 + 0.159
@@ -119,6 +139,7 @@
 
 	write_hemo_log()
 	update_available_oxygen()
+	update_ph()
 
 #undef PULSE_PRESSURE
 #undef MCV_PRESSURE
@@ -136,13 +157,21 @@
 #undef OXYGEN_DELIVERY
 #undef OXYGEN_AVAILABLE
 
-/mob/living/carbon/human/proc/consume_oxygen(amount)
-	if(available_oxygen > amount)
+/mob/living/carbon/human/proc/consume_oxygen(amount, bypass_available)
+	if(available_oxygen > amount || bypass_available)
 		oxygen_amount -= amount
-		available_oxygen -= amount
+		if(!bypass_available)
+			available_oxygen -= amount
 		oxygen_demand += amount
+		co2_amount = min(max_co2, co2_amount + amount * CO2_PER_02)
 		return 1
 	return 0
+
+/mob/living/carbon/human/proc/update_ph()
+	var/pco2 = (co2_amount / normal_co2_amount) * 40
+	pco2 = max(pco2, 1)
+	var/ratio = hco3 / (0.03 * pco2)
+	blood_ph = 6.1 + log(10, ratio)
 
 /mob/living/carbon/human/proc/add_oxygen(amount)
 	oxygen_amount = clamp(oxygen_amount + amount, 0, max_oxygen_capacity)

@@ -80,7 +80,10 @@
 	return oxygen_amount / max_oxygen_capacity * 100
 
 /mob/living/carbon/human/adjust_stamina(var/amt)
-	add_oxygen(amt)
+	if(amt < 0)
+		consume_oxygen(-amt, TRUE)
+	else
+		add_oxygen(amt)
 
 /mob/living/carbon/human/proc/handle_symptoms()
 	if(!length(health_conditions))
@@ -1196,6 +1199,7 @@
 	meanpressure = initial(meanpressure)
 	mcv = initial(mcv)
 	oxygen_amount = normal_oxygen_capacity
+	co2_amount = normal_co2_amount
 
 /mob/living/carbon/human/reset_view(atom/A)
 	..()

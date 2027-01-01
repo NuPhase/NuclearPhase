@@ -217,7 +217,7 @@
 				break
 
 /decl/material/gas/nitrous_oxide
-	name = "sleeping agent"
+	name = "nitrous oxide"
 	uid = "gas_sleeping_agent"
 	gas_symbol = "N2O"
 	gas_symbol_html = "N<sub>2</sub>O"
@@ -245,12 +245,13 @@
 		SET_STATUS_MAX(M, STAT_PARA, 1)
 		SET_STATUS_MAX(M, STAT_DROWSY, 3)
 		SET_STATUS_MAX(M, STAT_SLUR, 3)
-	if(prob(20))
-		M.emote(pick("giggle", "laugh"))
-	M.add_chemical_effect(CE_PULSE, dosage * -0.015)
-	M.add_chemical_effect(CE_PRESSURE, dosage * -0.5)
-	var/obj/item/organ/internal/heart/H = GET_INTERNAL_ORGAN(M, BP_HEART)
-	H.cardiac_output_modifiers[name] = 1 - dosage * 0.00004
+	if(dosage >= 5)
+		if(prob(20))
+			M.emote(pick("giggle", "laugh"))
+		M.add_chemical_effect(CE_PULSE, dosage * -0.015)
+		M.add_chemical_effect(CE_PRESSURE, dosage * -0.5)
+		var/obj/item/organ/internal/heart/H = GET_INTERNAL_ORGAN(M, BP_HEART)
+		H.cardiac_output_modifiers[name] = 1 - dosage * 0.00004
 
 /decl/material/gas/nitrogen
 	name = "nitrogen"

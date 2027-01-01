@@ -54,7 +54,7 @@
 	value_table += get_blood_analysis_line("Erythrocytes", round((rand(444, 500)*0.01)*H.get_blood_volume_hemo(), 0.01), "10*12/l", "4.44-5.61")
 	value_table += get_blood_analysis_line("Potassium", round(0.3 + (chem_data[/decl/material/solid/potassium]/5200), 0.1), "mg/ml", "0.1-3.0")
 	value_table += get_blood_analysis_line("Proteins", round(rand(90, 110)*0.1, 0.1), "mcg/ml", "9-11")
-	value_table += get_blood_analysis_line("pH", round(rand(735, 745) * 0.01, 0.01), "", "7.35-7.45")
+	value_table += get_blood_analysis_line("pH", round(H.blood_ph, 0.01), "", "7.35-7.45")
 	value_table += get_blood_analysis_line("Hematocrit", round(rand(400, 494) * 0.1, 0.01), "%", "40.0-49.4")
 	value_table += get_blood_analysis_line("Troponin-T", rand(0, 5)*0.01 + round(heart.damage * 0.3, 0.01), "mcg/ml", "0-0.04")
 	value_table += get_blood_analysis_line("Bilirubin", rand(171, 205)*0.01 + round(liver.damage * 0.6, 0.01), "mcg/ml", "1.71-20.5")
