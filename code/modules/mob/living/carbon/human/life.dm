@@ -295,7 +295,7 @@
 // >700 mcg/ml. Late stage of infection. Limbs crystallize.
 /mob/living/carbon/human/proc/handle_srec()
 	var/inhibition_factor = GET_CHEMICAL_EFFECT(src, CE_SREC) + 1
-	if(srec_dose > 160 && inhibition_factor < 1.1) //Replicate
+	if(srec_dose > 160 && (inhibition_factor < srec_dose * 0.006 || srec_dose > 700)) //Replicate
 		srec_dose *= 1.001
 
 	if(srec_dose > 80)
