@@ -1026,6 +1026,10 @@
 	name = "Fringe Tail"
 	icon_state = "hair_fringetail_slim"
 
+/decl/sprite_accessory/hair/female/pigtails
+	name = "Pigtails"
+	icon_state = "hair_pigtails_b_slim"
+
 /decl/sprite_accessory/hair/female/grande
 	name = "Grande"
 	icon_state = "hair_grande_slim"
