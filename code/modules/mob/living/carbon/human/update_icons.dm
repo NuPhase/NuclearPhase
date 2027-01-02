@@ -378,7 +378,7 @@ var/global/list/damage_icon_parts = list()
 			for(var/M in part.markings)
 				icon_key += "[M][part.markings[M]]"
 		if(BP_IS_PROSTHETIC(part))
-			icon_key += "2[part.model ? "-[part.model]": ""]"
+			icon_key += "2[part.model ? "-[part.model]-[part.masking]": ""]"
 		else if(part.status & ORGAN_DEAD)
 			icon_key += "3"
 		else
